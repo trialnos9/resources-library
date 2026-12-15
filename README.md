@@ -23,6 +23,10 @@ resoucres-library/
 ├── README.md
 ├── CATALOG.md
 ├── CHANGELOG.md
+├── viewer/                  # Browser-based visual catalogue
+│   ├── index.html
+│   ├── viewer.css
+│   └── viewer.js
 └── resources/
     └── icons/
         ├── README.md
@@ -58,7 +62,15 @@ These are extension examples, not a requirement to create every directory now.
 - `resources/icons/collections/`: source files that intentionally contain a related set of multiple icons. Every icon in a collection still receives its own catalogue entry.
 - `resources/projects/<project-name>/`: optional project-specific bundles when a resource belongs to a particular project or was delivered as a coordinated project asset set. Shared, generally reusable assets should remain in their normal category folders.
 
-## 3. Choosing how to store a resource
+## 3. Visual browser
+
+The `viewer/` directory contains a simple browser-based interface for browsing the catalogue visually. Open `viewer/index.html` through a web server (not by double-clicking the file): it reads `../CATALOG.md`, builds the scrolling resource list from the catalogue entries, and previews supported resource files from their recorded repository paths. The selected resource's catalogue information appears beside the preview. SVG and common image formats are shown visually; source text can be expanded when available.
+
+For GitHub Pages, publish the `main` branch from the repository root in **Settings → Pages**, then open the published site at `/viewer/`. Availability of Pages for a private repository depends on the GitHub plan and repository settings. For local testing, start a static server from the repository root, for example `python -m http.server 8000`, then open `http://localhost:8000/viewer/`.
+
+The viewer is plain HTML, CSS, and JavaScript. It needs no NestJS/Node backend or build step. It reads the catalogue dynamically; when adding a resource, maintain the normal source + catalogue + changelog process and the viewer will pick up the new catalogue entry automatically, provided the entry follows the documented heading and field format.
+
+## 4. Choosing how to store a resource
 
 Use the simplest storage method that makes the asset easy to retrieve and reuse. Do not put everything into one enormous file, and do not split related content unnecessarily.
 
@@ -128,7 +140,7 @@ A project folder must have its own short README explaining what the bundle is fo
 
 If an asset is both project-specific and broadly reusable, store the canonical source in its general category folder and document the project association in the catalogue. Avoid maintaining duplicate copies that can drift apart.
 
-## 4. Naming and permanent asset IDs
+## 5. Naming and permanent asset IDs
 
 ### File and folder names
 
@@ -155,7 +167,7 @@ Introduce a new prefix only when a genuinely new category is added. Before assig
 
 An asset may have multiple equivalent source/export files (for example SVG source plus a PNG preview). Keep these under one asset ID when they represent the same design and version. List every file in that asset's catalogue entry. Give materially different designs or independently selectable variants separate IDs.
 
-## 5. Formats and source preservation
+## 6. Formats and source preservation
 
 - Prefer editable/vector source formats when they are suitable: SVG for general vector artwork and Android Vector Drawable XML for native Android vector assets.
 - Keep raster formats such as PNG when raster output is the actual resource or is needed as a useful export/preview.
@@ -166,7 +178,7 @@ An asset may have multiple equivalent source/export files (for example SVG sourc
 - Record known licensing and attribution details. Never imply that an asset is free for unrestricted use when its licence is unknown.
 - Do not silently change the geometry of an approved asset. A correction or redesign must be documented as a new revision or a distinct asset, with the previous source retained.
 
-## 6. The catalogue: how to read and update it
+## 7. The catalogue: how to read and update it
 
 [CATALOG.md](CATALOG.md) is the authoritative lookup index. Search it by asset name, ID, category, format, project, or tags.
 
@@ -200,7 +212,7 @@ Add the entry to the correct category section in CATALOG.md. Keep entries sorted
 
 A ready-to-copy entry template is provided in CATALOG.md.
 
-## 7. Procedure for adding a new resource
+## 8. Procedure for adding a new resource
 
 Follow this sequence every time a resource is approved for the library:
 
@@ -218,7 +230,7 @@ Follow this sequence every time a resource is approved for the library:
 
 A resource is not considered properly added until its source file, catalogue entry, and changelog entry are all present.
 
-## 8. Updating or correcting an existing resource
+## 9. Updating or correcting an existing resource
 
 - Never overwrite an approved original merely because a new version looks better.
 - For a small technical correction that preserves the same design and identity, retain the previous source in the repository under a clearly named revision/version file or use versioned subfolders, then update the catalogue to identify the current approved version and link to the earlier version.
@@ -229,7 +241,7 @@ A resource is not considered properly added until its source file, catalogue ent
 
 Use clear revision naming such as `reset-v1.svg` and `reset-v2.svg` only when multiple actual revisions need to coexist. The catalogue must explicitly identify which revision is currently recommended.
 
-## 9. Retention and status policy
+## 10. Retention and status policy
 
 This repository is the archive/library itself. **There is no archive or disposal folder, and resources are not routinely archived out of their category folders.**
 
@@ -240,7 +252,7 @@ This repository is the archive/library itself. **There is no archive or disposal
 - If a resource must no longer be used, mark it clearly and point to its replacement where one exists.
 - Remove a file only if the repository owner explicitly requests removal or there is a clear legal/security reason requiring it; update the catalogue and changelog transparently if that happens.
 
-## 10. Changelog rules
+## 11. Changelog rules
 
 CHANGELOG.md is a short chronological record, not an asset index.
 
@@ -260,7 +272,7 @@ Location: resources/icons/svg/reset.svg
 
 Append new entries; do not rewrite or remove earlier entries. Do not copy the full catalogue metadata into the changelog.
 
-## 11. Retrieving a resource for another project
+## 12. Retrieving a resource for another project
 
 When someone requests an asset:
 1. Search CATALOG.md for the requested name or concept and related tags.
@@ -274,7 +286,7 @@ When someone requests an asset:
 
 If a requested item cannot be found, say so. Do not substitute a visually similar resource without making that distinction clear.
 
-## 12. Quality-control checklist
+## 13. Quality-control checklist
 
 Before considering a resource addition complete, verify:
 
@@ -290,6 +302,6 @@ Before considering a resource addition complete, verify:
 - [ ] Earlier resources and changelog entries have not been removed.
 - [ ] The saved result has been checked to the extent claimed.
 
-## 13. Maintenance principle
+## 14. Maintenance principle
 
 Prefer clarity, traceability, and preservation over clever automation or excessive folder complexity. The catalogue should always tell a person exactly what exists and where to find it. The README should always explain how to maintain that system. The changelog should always provide a concise history of additions and changes.
