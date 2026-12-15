@@ -71,3 +71,7 @@ Location: `resource-library.html`
 2026-12-15 20:44 UTC
 Extended the visual SVG editor with individual path-command controls for coordinates, Bézier control points, arc radii, angles, arc flags, and endpoints. Retained the full path-data field for unsupported or advanced cases.
 Location: `resource-library.html`
+
+2026-12-15 20:48 UTC
+Fixed a visual-editor startup error caused by event handlers being attached before dynamically created editor controls existed. Moved those handlers to the persistent detail container so catalogue loading can proceed. Corrected numeric token parsing for SVG path geometry controls.
+Location: `resource-library.html`
