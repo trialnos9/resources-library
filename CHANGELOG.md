@@ -45,3 +45,8 @@ Locations:
 2026-12-15 19:35 UTC
 Added a standalone, self-contained HTML viewer that loads the catalogue and resource files directly from the public repository.
 Location: resource-library.html
+
+
+2026-12-15 19:45 UTC
+Improved the standalone personal HTML viewer: increased text and control sizes, added light/dark theme switching, added an SVG recolour palette, simplified visible metadata, and updated repository links after the repository rename.
+Location: `resource-library.html`
