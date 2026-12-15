@@ -81,7 +81,7 @@ Registered resources are listed below. New resources are added to their relevant
 - **Description:** Minimal circular BMI identity mark combining a central height scale and balanced measurement ticks.
 - **Tags:** bmi, calculator, scale, measurement, app-icon, green, svg
 - **Repository path:** `resources/icons/collections/bmi-calculator.svg`
-- **Internal location:** Lines 4–7; markers `ASSET: IC-0003 START/END`; group ID `IC-0003`.
+- **Internal location:** Lines 4–9; markers `ASSET: IC-0003 START/END`; group ID `IC-0003`.
 - **Format:** SVG collection
 - **Technical details:** 24 × 24 viewBox per icon; stroke `#16865B`, width 1.8, rounded caps and joins.
 - **Source / creation:** Original vector artwork created for the BMI Calculator project on 2026-12-15.
@@ -96,7 +96,7 @@ Registered resources are listed below. New resources are added to their relevant
 - **Description:** Measuring-scale icon representing metric height entry.
 - **Tags:** metric, centimetres, ruler, measurement, bmi, svg
 - **Repository path:** `resources/icons/collections/bmi-calculator.svg`
-- **Internal location:** Lines 9–12; markers `ASSET: IC-0004 START/END`; group ID `IC-0004`.
+- **Internal location:** Lines 10–14; markers `ASSET: IC-0004 START/END`; group ID `IC-0004`.
 - **Format:** SVG collection
 - **Technical details:** 24 × 24 viewBox; stroke `#16865B`, width 1.8.
 - **Source / creation:** Original vector artwork created for the BMI Calculator project on 2026-12-15.
@@ -111,7 +111,7 @@ Registered resources are listed below. New resources are added to their relevant
 - **Description:** Inch-marked ruler icon representing feet-and-inches height entry.
 - **Tags:** imperial, feet, inches, ruler, measurement, bmi, svg
 - **Repository path:** `resources/icons/collections/bmi-calculator.svg`
-- **Internal location:** Lines 14–17; markers `ASSET: IC-0005 START/END`; group ID `IC-0005`.
+- **Internal location:** Lines 15–20; markers `ASSET: IC-0005 START/END`; group ID `IC-0005`.
 - **Format:** SVG collection
 - **Technical details:** 24 × 24 viewBox; stroke `#16865B`, width 1.8.
 - **Source / creation:** Original vector artwork created for the BMI Calculator project on 2026-12-15.
@@ -126,7 +126,7 @@ Registered resources are listed below. New resources are added to their relevant
 - **Description:** Combined measurement arrows representing feet/inches height with metric weight.
 - **Tags:** hybrid, mixed-units, measurement, bmi, svg
 - **Repository path:** `resources/icons/collections/bmi-calculator.svg`
-- **Internal location:** Lines 19–22; markers `ASSET: IC-0006 START/END`; group ID `IC-0006`.
+- **Internal location:** Lines 21–26; markers `ASSET: IC-0006 START/END`; group ID `IC-0006`.
 - **Format:** SVG collection
 - **Technical details:** 24 × 24 viewBox; stroke `#16865B`, width 1.8.
 - **Source / creation:** Original vector artwork created for the BMI Calculator project on 2026-12-15.
@@ -141,7 +141,7 @@ Registered resources are listed below. New resources are added to their relevant
 - **Description:** Simple outlined information symbol for the compact About action.
 - **Tags:** information, about, help, circle-i, bmi, svg
 - **Repository path:** `resources/icons/collections/bmi-calculator.svg`
-- **Internal location:** Lines 24–27; markers `ASSET: IC-0007 START/END`; group ID `IC-0007`.
+- **Internal location:** Lines 27–32; markers `ASSET: IC-0007 START/END`; group ID `IC-0007`.
 - **Format:** SVG collection
 - **Technical details:** 24 × 24 viewBox; stroke `#16865B`, width 1.8.
 - **Source / creation:** Original vector artwork created for the BMI Calculator project on 2026-12-15.
