@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090d0b">
+  <title>Resource Library Viewer</title>
+  <link rel="stylesheet" href="./viewer.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">R</div>
+      <div><strong>Resource Library</strong><span>Visual catalogue</span></div>
+    </div>
+    <div class="top-actions">
+      <span id="asset-count" class="count">Loading library…</span>
+      <a href="../CATALOG.md" target="_blank" rel="noopener">Open full catalogue ↗</a>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <div class="sidebar-heading">
+        <div><span class="eyebrow">BROWSE</span><h1>Library</h1></div>
+      </div>
+      <label class="search-wrap">
+        <span aria-hidden="true">⌕</span>
+        <input id="search" type="search" placeholder="Search name, ID, tags…" autocomplete="off">
+      </label>
+      <nav id="category-filters" class="filters" aria-label="Filter by category"></nav>
+      <div class="list-heading"><span>RESOURCES</span><span id="visible-count"></span></div>
+      <div id="resource-list" class="resource-list" aria-live="polite">
+        <div class="empty">Reading the catalogue…</div>
+      </div>
+      <div class="sidebar-footer">The catalogue is the source of truth.</div>
+    </aside>
+
+    <section class="workspace" aria-label="Resource details">
+      <div id="detail-view" class="detail-view">
+        <div class="welcome">
+          <div class="welcome-symbol">✳</div>
+          <span class="eyebrow">RESOURCE LIBRARY</span>
+          <h2>Your resources, made visual.</h2>
+          <p>Choose an item from the library on the left to see its preview and full catalogue information here.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="./viewer.js"></script>
+</body>
+</html>
