@@ -37,7 +37,7 @@ Assign the next unused number within the relevant prefix. Add new prefixes only 
 
 ## Catalogue entries
 
-The first registered resource is listed below. New resources are added to their relevant category sections as they are approved.
+Registered resources are listed below. New resources are added to their relevant category sections as they are approved.
 
 ---
 
@@ -58,6 +58,21 @@ The first registered resource is listed below. New resources are added to their 
 - **Related assets:** None registered.
 - **Project associations:** Reset control exploration for Full-Screen Clock; reusable across projects.
 
+
+### IC-0002 — Reset (Neon Outline)
+
+- **Status:** Approved
+- **Description:** Neon-green reset/refresh symbol with an open circular stroke and an unfilled, line-based arrowhead.
+- **Tags:** reset, refresh, restart, reload, circular-arrow, outline, line-arrow, neon, green, svg
+- **Repository path:** `resources/icons/svg/reset-outline-neon.svg`
+- **Internal location:** Standalone SVG; complete asset is lines 1–29.
+- **Format:** SVG
+- **Technical details:** `viewBox="0 0 160 160"`; nominal dimensions 220 × 220; no fill; circle stroke `#27E6A1` at 7px; arrow stroke `#27E6A1` at 5px; rounded caps and joins; Gaussian-blur glow with `stdDeviation="5"`.
+- **Source / creation:** Based on the second, outline-arrow reset design displayed in the ChatGPT conversation on 2026-12-15. Circular stroke path: `M43 57 A51 51 0 1 1 34 91`; open arrow path: `M43 27 L43 58 L74 58`.
+- **Licence / attribution:** Original conversational artwork; no separate external licence or third-party source was specified.
+- **Usage notes:** Use this SVG as the canonical source for the outline-arrow variant. Preserve both path geometries, stroke widths, rounded line styling, and glow. Do not convert the arrow into a filled shape.
+- **Related assets:** IC-0001 — Reset (Neon), the filled-arrow variant.
+- **Project associations:** Reset control exploration for Full-Screen Clock; reusable across projects.
 
 ## Background assets
 
