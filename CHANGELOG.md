@@ -63,3 +63,7 @@ Location: `resource-library.html`
 2026-12-15 20:39 UTC
 Adjusted the first path in Reset (Neon Outline) (IC-0002), changing its initial x-coordinate from 43 to 44 as requested.
 Location: `resources/icons/svg/reset-outline-neon.svg`
+
+2026-12-15 20:42 UTC
+Expanded the standalone viewer with a general visual SVG editor: selectable vector elements, geometry and transform controls, fill/stroke/opacity adjustments, direct code editing, undo/redo, reset, copy, and experimental download. All edits remain local to the browser and do not alter original library assets.
+Location: `resource-library.html`
