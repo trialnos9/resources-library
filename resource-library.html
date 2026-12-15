@@ -66,9 +66,11 @@ const $=id=>document.getElementById(id);
 const esc=value=>String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
 const fieldMap={"Status":"status","Description":"description","Tags":"tags","Repository path":"path","Internal location":"location","Format":"format","Technical details":"technical","Source / creation":"source","Licence / attribution":"licence","Usage notes":"usage","Related assets":"related","Project associations":"projects"};
 function parseCatalog(markdown){
- const lines=markdown.split(/\r?\n/),items=[];let category="Resources",current=null;
+ const lines=markdown.split(/\r?\n/),items=[];let category="Resources",current=null,inFence=false;
  const finish=()=>{if(current)items.push(current);current=null;};
  for(const line of lines){
+  if(/^\s*```/.test(line)){inFence=!inFence;continue;}
+  if(inFence)continue;
   const section=line.match(/^##\s+(.+?)\s*$/);
   if(section)category=section[1].replace(/\s+assets$/i,"").replace(/\b\w/g,c=>c.toUpperCase());
   const heading=line.match(/^###\s+([A-Z]{2}-\d{4})\s+[—–-]\s+(.+?)\s*$/);
