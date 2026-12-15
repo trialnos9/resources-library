@@ -17,3 +17,7 @@ Locations:
 - `resources/icons/android-vector/`
 - `resources/icons/png/`
 - `resources/icons/collections/`
+
+2026-12-15 19:16 UTC
+Corrected repository-root documentation links in the icon guide.
+Location: `resources/icons/README.md`
