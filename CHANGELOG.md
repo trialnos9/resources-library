@@ -90,3 +90,8 @@ Location: `resource-library.html`
 2026-12-15 21:28 UTC
 Made the complete updated SVG source-copy action prominent beside the visual editor's Undo/Redo/Reset controls. Clarified that the copied XML includes both edited path geometry and separate transform attributes for position, size, and rotation, so the user can share the complete edited SVG for follow-up changes.
 Location: `resource-library.html`
+
+
+2026-12-15 21:36 UTC
+Corrected the visual-editor layout after review: in Visual Editor mode the preview/editor split now gives substantially more width to the editor instead of leaving it squeezed into the narrower default preview column. Capped the editor panel height at 540px with internal scrolling and kept the header responsive. Restored a single-column layout on narrower screens.
+Location: `resource-library.html`
