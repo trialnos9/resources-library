@@ -32,3 +32,12 @@ Locations:
 - `resources/icons/svg/reset-outline-neon.svg`
 - `CATALOG.md`
 
+2026-12-15 19:25 UTC
+Added a browser-based visual catalogue viewer that reads CATALOG.md and previews resources from their recorded paths.
+Locations:
+- `index.html`
+- `viewer/index.html`
+- `viewer/viewer.css`
+- `viewer/viewer.js`
+- `viewer/README.md`
+- Updated root `README.md` with viewer instructions.
