@@ -86,7 +86,7 @@ Registered resources are listed below. New resources are added to their relevant
 - **Technical details:** 24 × 24 viewBox per icon; stroke `#16865B`, width 1.8, rounded caps and joins.
 - **Source / creation:** Original vector artwork created for the BMI Calculator project on 2026-12-15.
 - **Licence / attribution:** Original conversational artwork; no external source or licence specified.
-- **Usage notes:** Extract the marked group for standalone use. The Android launcher vector is a platform-specific derivative.
+- **Usage notes:** Extract the marked group for standalone use. The Android launcher uses a related, separately catalogued vector (IC-0008).
 - **Related assets:** IC-0004 through IC-0007.
 - **Project associations:** BMI Calculator.
 
