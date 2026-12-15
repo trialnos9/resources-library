@@ -21,3 +21,7 @@ Locations:
 2026-12-15 19:16 UTC
 Corrected repository-root documentation links in the icon guide.
 Location: `resources/icons/README.md`
+
+2026-12-15 19:17 UTC
+Added Reset (Neon) icon (IC-0001).
+Location: `resources/icons/svg/reset-neon.svg`
