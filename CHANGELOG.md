@@ -26,7 +26,7 @@ Location: `resources/icons/README.md`
 Added Reset (Neon) icon (IC-0001).
 Location: `resources/icons/svg/reset-neon.svg`
 
-2026-12-15 19:xx UTC
+2026-12-15 19:21 UTC
 Added Reset (Neon Outline) icon (IC-0002), retaining the open line-based arrow design.
 Locations:
 - `resources/icons/svg/reset-outline-neon.svg`
