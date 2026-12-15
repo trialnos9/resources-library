@@ -31,13 +31,24 @@ body[data-theme="light"]{color-scheme:light;--bg:#f1f4f2;--panel:#fff;--panel2:#
 .load-error{margin:30px auto;max-width:700px;padding:22px;border:1px solid #a47742;background:var(--panel);border-radius:10px;color:var(--text);line-height:1.7;font-size:14px}.load-error code{font-family:var(--mono);font-size:12px}
 @media(max-width:850px){.layout{grid-template-columns:285px minmax(0,1fr)}.preview-panel{grid-template-columns:1fr}.artwork-area{min-height:290px}.palette-area,.editor-area{grid-column:1;grid-row:auto;border-left:0;border-top:1px solid var(--line)}}
 @media(max-width:650px){.topbar{padding:11px 14px;flex-wrap:wrap}.top-actions{gap:8px;flex-wrap:wrap}.resource-count{font-size:10px;padding:7px 9px}.view-switch button{padding:7px 9px;font-size:11px}.layout{grid-template-columns:1fr}.sidebar{height:auto;max-height:50vh;position:relative;top:auto;border-right:0;border-bottom:1px solid var(--line)}.resource-list{max-height:210px}.sidebar-heading{padding:18px 17px 12px}.sidebar-heading h1{font-size:25px}.workspace{padding:23px 13px 40px}.preview-panel{grid-template-columns:1fr}.artwork-area{min-height:250px}.details-grid{grid-template-columns:1fr}.info-card.wide{grid-column:auto}.detail-head{margin-bottom:15px}.swatches{grid-template-columns:repeat(5,minmax(36px,1fr))}}
+
+.visual-editor{display:none;grid-column:2;grid-row:1;min-width:0;padding:18px;background:var(--panel);border-left:1px solid var(--line);gap:13px;flex-direction:column;max-height:650px;overflow:auto}
+.editor-mode .visual-editor{display:flex}.editor-mode .editor-area{display:none}
+.visual-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.visual-head h3{margin:0;font-size:17px}
+.visual-group{border:1px solid var(--line);border-radius:8px;padding:12px;background:var(--bg)}.visual-group h4{margin:0 0 10px;font-size:12px;color:var(--accent);letter-spacing:.5px;text-transform:uppercase}
+.visual-field-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.visual-field{display:flex;flex-direction:column;gap:5px;min-width:0}.visual-field label{font-size:11px;color:var(--muted)}.visual-field input,.visual-field select,.visual-field textarea{width:100%;min-width:0;border:1px solid var(--line);border-radius:6px;padding:8px;background:var(--panel);color:var(--text);font:12px var(--mono)}.visual-field input[type=color]{height:36px;padding:3px}.visual-field input:focus,.visual-field select:focus,.visual-field textarea:focus{outline:1px solid var(--accent);border-color:var(--accent)}
+.visual-help{font-size:11px;color:var(--muted);line-height:1.5}.visual-toolbar{display:flex;gap:6px;flex-wrap:wrap}.visual-toolbar button{border:1px solid var(--line);border-radius:6px;background:var(--panel2);color:var(--text);padding:7px 9px;font:11px var(--sans);cursor:pointer}.visual-toolbar button:hover{border-color:var(--accent)}
+.visual-layers{max-height:125px;overflow:auto;display:flex;flex-direction:column;gap:4px}.visual-layer{border:1px solid var(--line);border-radius:5px;padding:7px 9px;background:var(--panel);color:var(--text);text-align:left;font:11px var(--mono);cursor:pointer}.visual-layer.active{border-color:var(--accent);background:var(--accent-dim);color:var(--accent)}
+.visual-empty{font-size:12px;color:var(--muted);line-height:1.5}
+
 </style>
 </head>
 <body>
 <header class="topbar">
   <div class="brand"><div class="brand-mark">R</div><div><strong>Resource Library</strong><span>Personal visual catalogue</span></div><span id="asset-count" class="resource-count">Loading…</span></div>
   <div class="top-actions">
-    <div class="view-switch" role="group" aria-label="Preview tools"><button id="palette-mode" class="active" type="button">Palette</button><button id="editor-mode" type="button">Code editor</button></div>
+    <div class="view-switch" role="group" aria-label="Preview tools"><button id="palette-mode" class="active" type="button">Palette</button><button id="visual-mode" type="button">Visual editor</button><button id="editor-mode" type="button">Code</button></div>
     <button id="theme-toggle" class="theme-button" type="button">Light theme</button>
     <a href="https://github.com/trialnos9/resources-library/blob/main/CATALOG.md" target="_blank" rel="noopener">Catalogue ↗</a>
   </div>
@@ -61,7 +72,7 @@ body[data-theme="light"]{color-scheme:light;--bg:#f1f4f2;--panel:#fff;--panel2:#
 const REPO_RAW="https://raw.githubusercontent.com/trialnos9/resources-library/main/";
 const CATALOG_URL=REPO_RAW+"CATALOG.md";
 const COLORS=["#39FF14","#27E6A1","#00C8FF","#1677FF","#7B61FF","#C044FF","#FF3D81","#FF4545","#FF8A00","#FFD400","#FFFFFF","#AEB8B1","#707B74","#252A27","#000000"];
-const state={items:[],selectedId:null,category:"All",query:"",color:null,originalSvg:"",pristineSvg:"",blobUrl:null,mode:"palette"};
+const state={items:[],selectedId:null,category:"All",query:"",color:null,originalSvg:"",pristineSvg:"",blobUrl:null,mode:"palette",selectedElement:0,history:[],historyIndex:-1};
 const $=id=>document.getElementById(id);
 const esc=value=>String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
 const fieldMap={"Status":"status","Description":"description","Tags":"tags","Repository path":"path","Internal location":"location","Format":"format","Technical details":"technical","Source / creation":"source","Licence / attribution":"licence","Usage notes":"usage","Related assets":"related","Project associations":"projects"};
@@ -127,7 +138,7 @@ function renderDetails(item){
  const canRecolor=ext==="svg";
  $("detail-view").innerHTML=
   '<div class="detail-head"><div><div class="eyebrow">'+esc(item.category.toUpperCase())+' · '+esc(item.id)+'</div><h2>'+esc(item.name)+'</h2><div class="detail-sub">'+esc(clean(f.format||"Resource"))+'</div></div><span class="status">'+esc(status)+'</span></div>'+
-  '<div class="preview-panel"><div class="artwork-area">'+preview+'<span class="preview-label">RESOURCE PREVIEW</span></div>'+(canRecolor?renderPalette():'<div class="palette-area"><h3>Colour palette</h3><p>Colour preview is available for SVG resources.</p></div>')+(canRecolor?'<div class="editor-area"><div class="editor-head"><h3>SVG code editor</h3><div class="editor-actions"><button type="button" id="reset-code">Reset</button><button type="button" id="copy-code">Copy</button><button type="button" id="download-code">Download</button></div></div><textarea id="code-editor" class="code-editor" spellcheck="false" aria-label="Editable SVG source" placeholder="Loading original SVG source…"></textarea><div class="editor-note">Local experiment only · edits stay in this browser and never change the repository original.</div></div>':'')+'</div>'+
+  '<div class="preview-panel"><div class="artwork-area">'+preview+'<span class="preview-label">RESOURCE PREVIEW</span></div>'+(canRecolor?renderPalette():'<div class="palette-area"><h3>Colour palette</h3><p>Colour preview is available for SVG resources.</p></div>')+(canRecolor?'<div class="visual-editor"><div class="visual-head"><h3>Visual SVG editor</h3><div class="visual-toolbar"><button type="button" id="undo-edit">Undo</button><button type="button" id="redo-edit">Redo</button><button type="button" id="reset-visual">Reset</button></div></div><div class="visual-group"><h4>Artwork elements</h4><div id="visual-layers" class="visual-layers"><div class="visual-empty">Loading SVG elements…</div></div><div class="visual-help">Choose a shape or path to edit it. Each listed item is a separate piece of the artwork.</div></div><div id="visual-inspector"><div class="visual-empty">Select an element to see its controls.</div></div><div class="visual-toolbar"><button type="button" id="visual-download">Download edited SVG</button><button type="button" id="visual-copy">Copy SVG source</button></div><div class="editor-note">All changes are temporary browser experiments. The original resource in GitHub is never changed.</div></div><div class="editor-area"><div class="editor-head"><h3>SVG code editor</h3><div class="editor-actions"><button type="button" id="reset-code">Reset</button><button type="button" id="copy-code">Copy</button><button type="button" id="download-code">Download</button></div></div><textarea id="code-editor" class="code-editor" spellcheck="false" aria-label="Editable SVG source" placeholder="Loading original SVG source…"></textarea><div class="editor-note">Local experiment only · edits stay in this browser and never change the repository original.</div></div>':'')+'</div>'+
   '<div class="details-grid">'+
   infoCard("Description",f.description,true)+
   (tags.length?infoCard("Tags",'<div class="tags">'+tags.map(t=>'<span class="tag">'+esc(t)+'</span>').join("")+'</div>',true,true):"")+
@@ -143,11 +154,52 @@ function renderDetails(item){
   '<a class="action-link" href="https://github.com/trialnos9/resources-library/blob/main/CATALOG.md" target="_blank" rel="noopener">Open catalogue entry ↗</a></div>';
  if(canRecolor){
   fetch(url).then(r=>{if(!r.ok)throw new Error("SVG could not be loaded");return r.text();}).then(source=>{
-   state.originalSvg=source;state.pristineSvg=source;const editor=$("code-editor");if(editor)editor.value=source;paintSvg();
+   state.originalSvg=source;state.pristineSvg=source;const editor=$("code-editor");if(editor)editor.value=source;paintSvg();renderVisualEditor();
   }).catch(()=>{const img=$("asset-preview");if(img)img.alt="SVG preview could not be loaded";});
  }
 }
-function select(id){state.selectedId=id;const item=state.items.find(x=>x.id===id);if(!item)return;renderList();renderDetails(item);}
+
+const DRAWABLE="path,circle,ellipse,rect,line,polyline,polygon";
+function parseSvg(){try{return new DOMParser().parseFromString(state.originalSvg,"image/svg+xml");}catch{return null;}}
+function drawableNodes(doc){return doc?[...doc.querySelectorAll(DRAWABLE)]:[];}
+function saveHistory(){if(state.historyIndex<state.history.length-1)state.history=state.history.slice(0,state.historyIndex+1);state.history.push(state.originalSvg);if(state.history.length>60)state.history.shift();state.historyIndex=state.history.length-1;}
+function applySvgChange(mutator){const doc=parseSvg();if(!doc)return;const nodes=drawableNodes(doc);const el=nodes[state.selectedElement];if(!el)return;saveHistory();mutator(el);state.originalSvg=new XMLSerializer().serializeToString(doc);const ed=$("code-editor");if(ed)ed.value=state.originalSvg;paintSvg();renderVisualEditor();}
+function numField(label,attr,el,step="1"){const raw=el.getAttribute(attr);return '<div class="visual-field"><label>'+esc(label)+'</label><input type="number" step="'+step+'" data-attr="'+attr+'" value="'+esc(raw??"0")+'"></div>';}
+function colorField(label,attr,el){let v=el.getAttribute(attr)|| (attr==="fill"?"#39ff14":"#000000");if(v==="none"||!/^#[0-9a-f]{3,8}$/i.test(v))return "";return '<div class="visual-field"><label>'+esc(label)+'</label><input type="color" data-attr="'+attr+'" value="'+esc(v)+'"></div>';}
+function renderVisualEditor(){
+ const doc=parseSvg(),nodes=drawableNodes(doc),layers=$("visual-layers"),ins=$("visual-inspector");if(!layers||!ins)return;
+ if(!nodes.length){layers.innerHTML='<div class="visual-empty">No editable vector shapes were found. This SVG may use embedded images, symbols or external references.</div>';ins.innerHTML="";return;}
+ if(state.selectedElement>=nodes.length)state.selectedElement=0;
+ layers.innerHTML=nodes.map((el,i)=>'<button type="button" class="visual-layer '+(i===state.selectedElement?"active":"")+'" data-layer="'+i+'">'+(i+1)+'. '+el.tagName+(el.id?' · #'+esc(el.id):'')+'</button>').join("");
+ const el=nodes[state.selectedElement],tag=el.tagName;
+ let geometry="";
+ const attrs={path:[],circle:["cx","cy","r"],ellipse:["cx","cy","rx","ry"],rect:["x","y","width","height","rx","ry"],line:["x1","y1","x2","y2"],polyline:[],polygon:[]};
+ if(tag==="path")geometry='<div class="visual-field"><label>Path shape data (advanced)</label><textarea data-attr="d" rows="5">'+esc(el.getAttribute("d")||"")+'</textarea></div><div class="visual-help">This path contains its own curve, corner and arc instructions. You can edit the path data directly in Code mode; the visual controls below adjust its overall placement and appearance.</div>';
+ else if(tag==="polyline"||tag==="polygon")geometry='<div class="visual-field"><label>Points (advanced)</label><textarea data-attr="points" rows="4">'+esc(el.getAttribute("points")||"")+'</textarea></div>';
+ else geometry=attrs[tag].map(a=>numField(({cx:"Center X",cy:"Center Y",r:"Radius",rx:"Horizontal radius",ry:"Vertical radius",x:"Left position",y:"Top position",width:"Width",height:"Height",x1:"Start X",y1:"Start Y",x2:"End X",y2:"End Y"})[a]||a,a,el,"0.1")).join("");
+ const styles=colorField("Fill colour","fill",el)+colorField("Outline colour","stroke",el)+numField("Outline thickness","stroke-width",el,"0.1")+numField("Opacity (0–1)","opacity",el,"0.05");
+ const transform='<div class="visual-group"><h4>Position and size</h4><div class="visual-field-grid">'+numField("Move X","data-ui-x",el)+numField("Move Y","data-ui-y",el)+numField("Scale X","data-ui-sx",el,"0.05")+numField("Scale Y","data-ui-sy",el,"0.05")+numField("Rotation (degrees)","data-ui-rotate",el)+'</div><div class="visual-help">These controls apply an overall transform without rewriting the shape itself.</div></div>';
+ ins.innerHTML=transform+'<div class="visual-group"><h4>Shape geometry · '+esc(tag)+'</h4><div class="visual-field-grid">'+geometry+'</div></div><div class="visual-group"><h4>Colour and appearance</h4><div class="visual-field-grid">'+styles+'</div></div>';
+}
+function applyVisualField(input){
+ const attr=input.dataset.attr;if(!attr)return;
+ if(attr.startsWith("data-ui-")){
+  const key=attr.slice(8),val=input.value;
+  applySvgChange(el=>{let [x,y,sx,sy,rot]=[el.dataset.uiX||0,el.dataset.uiY||0,el.dataset.uiSx||1,el.dataset.uiSy||1,el.dataset.uiRotate||0];if(key==="x")x=val;if(key==="y")y=val;if(key==="sx")sx=val;if(key==="sy")sy=val;if(key==="rotate")rot=val;el.setAttribute("transform","translate("+x+" "+y+") rotate("+rot+") scale("+sx+" "+sy+")");el.dataset.uiX=x;el.dataset.uiY=y;el.dataset.uiSx=sx;el.dataset.uiSy=sy;el.dataset.uiRotate=rot;});
+ }else applySvgChange(el=>{if(input.value==="")el.removeAttribute(attr);else el.setAttribute(attr,input.value);});
+}
+$("visual-layers").addEventListener("click",e=>{const b=e.target.closest("[data-layer]");if(!b)return;state.selectedElement=Number(b.dataset.layer);renderVisualEditor();});
+$("visual-inspector").addEventListener("change",e=>{if(e.target.matches("[data-attr]"))applyVisualField(e.target);});
+$("visual-inspector").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.matches("input[data-attr]")){e.preventDefault();e.target.blur();}});
+function restoreHistory(index){if(index<0||index>=state.history.length)return;state.historyIndex=index;state.originalSvg=state.history[index];const ed=$("code-editor");if(ed)ed.value=state.originalSvg;paintSvg();renderVisualEditor();}
+$("undo-edit").addEventListener("click",()=>restoreHistory(state.historyIndex-1));
+$("redo-edit").addEventListener("click",()=>restoreHistory(state.historyIndex+1));
+$("reset-visual").addEventListener("click",()=>{state.originalSvg=state.pristineSvg;state.history=[];state.historyIndex=-1;state.selectedElement=0;const ed=$("code-editor");if(ed)ed.value=state.pristineSvg;paintSvg();renderVisualEditor();});
+function downloadEdited(){const blob=new Blob([state.originalSvg],{type:"image/svg+xml"}),u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=(state.selectedId||"svg")+"_experiment.svg";a.click();URL.revokeObjectURL(u);}
+$("visual-download").addEventListener("click",downloadEdited);
+$("visual-copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(state.originalSvg);$("visual-copy").textContent="Copied";}catch{$("visual-copy").textContent="Clipboard unavailable";}});
+
+function select(id){state.history=[];state.historyIndex=-1;state.selectedElement=0;state.selectedId=id;const item=state.items.find(x=>x.id===id);if(!item)return;renderList();renderDetails(item);}
 $("search").addEventListener("input",e=>{state.query=e.target.value;renderList();});
 $("category-filters").addEventListener("click",e=>{const button=e.target.closest("[data-category]");if(!button)return;state.category=button.dataset.category;renderFilters();renderList();});
 $("detail-view").addEventListener("click",e=>{
@@ -157,7 +209,8 @@ $("detail-view").addEventListener("click",e=>{
 
 $("palette-mode").addEventListener("click",()=>setMode("palette"));
 $("editor-mode").addEventListener("click",()=>setMode("editor"));
-function setMode(mode){state.mode=mode;document.body.classList.toggle("editor-mode",mode==="editor");$("palette-mode").classList.toggle("active",mode==="palette");$("editor-mode").classList.toggle("active",mode==="editor");}
+$("visual-mode").addEventListener("click",()=>setMode("visual"));
+function setMode(mode){state.mode=mode;document.body.classList.toggle("editor-mode",mode!=="palette");document.body.classList.toggle("code-mode",mode==="editor");$("palette-mode").classList.toggle("active",mode==="palette");$("visual-mode").classList.toggle("active",mode==="visual");$("editor-mode").classList.toggle("active",mode==="editor");document.querySelector(".visual-editor").style.display=mode==="visual"?"flex":"none";document.querySelector(".editor-area").style.display=mode==="editor"?"flex":"none";document.querySelector(".palette-area").style.display=mode==="palette"?"flex":"none";if(mode==="visual")renderVisualEditor();}
 $("detail-view").addEventListener("input",e=>{if(e.target.id!=="code-editor")return;state.originalSvg=e.target.value;state.color=null;paintSvg();const label=$("palette-value");if(label)label.textContent="Select a colour";});
 $("detail-view").addEventListener("click",async e=>{
  const b=e.target.closest("button");if(!b)return;
