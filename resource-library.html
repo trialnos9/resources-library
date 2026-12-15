@@ -166,6 +166,24 @@ function saveHistory(){if(state.historyIndex<state.history.length-1)state.histor
 function applySvgChange(mutator){const doc=parseSvg();if(!doc)return;const nodes=drawableNodes(doc);const el=nodes[state.selectedElement];if(!el)return;if(state.historyIndex<0){state.history=[state.originalSvg];state.historyIndex=0;}else if(state.historyIndex<state.history.length-1)state.history=state.history.slice(0,state.historyIndex+1);mutator(el);state.originalSvg=new XMLSerializer().serializeToString(doc);state.history.push(state.originalSvg);state.historyIndex=state.history.length-1;if(state.history.length>60){state.history.shift();state.historyIndex--;}const ed=$("code-editor");if(ed)ed.value=state.originalSvg;paintSvg();renderVisualEditor();}
 function numField(label,attr,el,step="1"){const raw=el.getAttribute(attr);return '<div class="visual-field"><label>'+esc(label)+'</label><input type="number" step="'+step+'" data-attr="'+attr+'" value="'+esc(raw??"0")+'"></div>';}
 function colorField(label,attr,el){let v=el.getAttribute(attr)|| (attr==="fill"?"#39ff14":"#000000");if(v==="none"||!/^#[0-9a-f]{3,8}$/i.test(v))return "";return '<div class="visual-field"><label>'+esc(label)+'</label><input type="color" data-attr="'+attr+'" value="'+esc(v)+'"></div>';}
+
+function pathTokenModel(d){
+ const tokens=d.match(/[a-zA-Z]|[-+]?(?:\\d*\\.)?\\d+(?:e[-+]?\\d+)?/gi)||[];
+ const arity={M:2,L:2,H:1,V:1,C:6,S:4,Q:4,T:2,A:7,Z:0};
+ const labels={M:["X","Y"],L:["X","Y"],H:["X"],V:["Y"],C:["Control 1 X","Control 1 Y","Control 2 X","Control 2 Y","End X","End Y"],S:["Control X","Control Y","End X","End Y"],Q:["Control X","Control Y","End X","End Y"],T:["End X","End Y"],A:["Radius X","Radius Y","Axis angle","Large arc (0/1)","Sweep (0/1)","End X","End Y"]};
+ let segments=[],cmd="",i=0;
+ while(i<tokens.length){if(/^[a-z]$/i.test(tokens[i])){cmd=tokens[i++];if(cmd.toUpperCase()==="Z"){segments.push({cmd,index:i-1,values:[]});continue;}}
+  const n=arity[cmd.toUpperCase()];if(!n||i+n>tokens.length)break;
+  segments.push({cmd,index:i,values:tokens.slice(i,i+n),labels:labels[cmd.toUpperCase()]||[]});i+=n;
+ }
+ return {tokens,segments};
+}
+function pathCommandControls(d){
+ const model=pathTokenModel(d);
+ if(!model.segments.length)return '<div class="visual-help">This path format could not be broken into editable commands. Use Code mode for this path.</div>';
+ return '<div>'+model.segments.map((seg,i)=>seg.values.length?'<div class="visual-group"><h4>Path segment '+(i+1)+' · '+esc(seg.cmd)+'</h4><div class="visual-field-grid">'+seg.values.map((v,j)=>'<div class="visual-field"><label>'+esc(seg.labels[j]||('Value '+(j+1)))+'</label><input type="number" step="0.1" data-path-token="'+(seg.index+j)+'" value="'+esc(v)+'"></div>').join('')+'</div></div>':'').join('')+'</div>';
+}
+
 function renderVisualEditor(){
  const doc=parseSvg(),nodes=drawableNodes(doc),layers=$("visual-layers"),ins=$("visual-inspector");if(!layers||!ins)return;
  if(!nodes.length){layers.innerHTML='<div class="visual-empty">No editable vector shapes were found. This SVG may use embedded images, symbols or external references.</div>';ins.innerHTML="";return;}
@@ -174,7 +192,7 @@ function renderVisualEditor(){
  const el=nodes[state.selectedElement],tag=el.tagName;
  let geometry="";
  const attrs={path:[],circle:["cx","cy","r"],ellipse:["cx","cy","rx","ry"],rect:["x","y","width","height","rx","ry"],line:["x1","y1","x2","y2"],polyline:[],polygon:[]};
- if(tag==="path")geometry='<div class="visual-field"><label>Path shape data (advanced)</label><textarea data-attr="d" rows="5">'+esc(el.getAttribute("d")||"")+'</textarea></div><div class="visual-help">This path contains its own curve, corner and arc instructions. You can edit the path data directly in Code mode; the visual controls below adjust its overall placement and appearance.</div>';
+ if(tag==="path")geometry=pathCommandControls(el.getAttribute("d")||"")+'<div class="visual-field"><label>Full path data (advanced)</label><textarea data-attr="d" rows="4">'+esc(el.getAttribute("d")||"")+'</textarea></div><div class="visual-help">Adjust points, curve handles, arc radii, angles and endpoints above. For unusual path syntax, use the full path data or Code mode.</div>';
  else if(tag==="polyline"||tag==="polygon")geometry='<div class="visual-field"><label>Points (advanced)</label><textarea data-attr="points" rows="4">'+esc(el.getAttribute("points")||"")+'</textarea></div>';
  else geometry=attrs[tag].map(a=>numField(({cx:"Center X",cy:"Center Y",r:"Radius",rx:"Horizontal radius",ry:"Vertical radius",x:"Left position",y:"Top position",width:"Width",height:"Height",x1:"Start X",y1:"Start Y",x2:"End X",y2:"End Y"})[a]||a,a,el,"0.1")).join("");
  const styles=colorField("Fill colour","fill",el)+colorField("Outline colour","stroke",el)+numField("Outline thickness","stroke-width",el,"0.1")+numField("Opacity (0–1)","opacity",el,"0.05");
@@ -189,7 +207,7 @@ function applyVisualField(input){
  }else applySvgChange(el=>{if(input.value==="")el.removeAttribute(attr);else el.setAttribute(attr,input.value);});
 }
 $("visual-layers").addEventListener("click",e=>{const b=e.target.closest("[data-layer]");if(!b)return;state.selectedElement=Number(b.dataset.layer);renderVisualEditor();});
-$("visual-inspector").addEventListener("change",e=>{if(e.target.matches("[data-attr]"))applyVisualField(e.target);});
+$("visual-inspector").addEventListener("change",e=>{if(e.target.matches("[data-path-token]")){const tokenIndex=Number(e.target.dataset.pathToken),value=e.target.value;applySvgChange(el=>{const model=pathTokenModel(el.getAttribute("d")||"");if(tokenIndex<model.tokens.length){model.tokens[tokenIndex]=value;el.setAttribute("d",model.tokens.join(" "));}});return;}if(e.target.matches("[data-attr]"))applyVisualField(e.target);});
 $("visual-inspector").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.matches("input[data-attr]")){e.preventDefault();e.target.blur();}});
 function restoreHistory(index){if(index<0||index>=state.history.length)return;state.historyIndex=index;state.originalSvg=state.history[index];const ed=$("code-editor");if(ed)ed.value=state.originalSvg;paintSvg();renderVisualEditor();}
 $("undo-edit").addEventListener("click",()=>restoreHistory(state.historyIndex-1));
