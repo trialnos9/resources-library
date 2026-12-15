@@ -75,3 +75,8 @@ Location: `resource-library.html`
 2026-12-15 20:48 UTC
 Fixed a visual-editor startup error caused by event handlers being attached before dynamically created editor controls existed. Moved those handlers to the persistent detail container so catalogue loading can proceed. Corrected numeric token parsing for SVG path geometry controls.
 Location: `resource-library.html`
+
+
+2026-12-15 20:56 UTC
+Improved standalone viewer catalogue startup reliability: added a 12-second request timeout, a secondary jsDelivr catalogue source, cache bypass for the primary GitHub Raw request, and clearer connection diagnostics if both sources fail.
+Location: `resource-library.html`
