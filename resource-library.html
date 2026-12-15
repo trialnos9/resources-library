@@ -32,15 +32,26 @@ body[data-theme="light"]{color-scheme:light;--bg:#f1f4f2;--panel:#fff;--panel2:#
 @media(max-width:850px){.layout{grid-template-columns:285px minmax(0,1fr)}.preview-panel{grid-template-columns:1fr}.artwork-area{min-height:290px}.palette-area,.editor-area{grid-column:1;grid-row:auto;border-left:0;border-top:1px solid var(--line)}}
 @media(max-width:650px){.topbar{padding:11px 14px;flex-wrap:wrap}.top-actions{gap:8px;flex-wrap:wrap}.resource-count{font-size:10px;padding:7px 9px}.view-switch button{padding:7px 9px;font-size:11px}.layout{grid-template-columns:1fr}.sidebar{height:auto;max-height:50vh;position:relative;top:auto;border-right:0;border-bottom:1px solid var(--line)}.resource-list{max-height:210px}.sidebar-heading{padding:18px 17px 12px}.sidebar-heading h1{font-size:25px}.workspace{padding:23px 13px 40px}.preview-panel{grid-template-columns:1fr}.artwork-area{min-height:250px}.details-grid{grid-template-columns:1fr}.info-card.wide{grid-column:auto}.detail-head{margin-bottom:15px}.swatches{grid-template-columns:repeat(5,minmax(36px,1fr))}}
 
-.visual-editor{display:none;grid-column:2;grid-row:1;min-width:0;padding:18px;background:var(--panel);border-left:1px solid var(--line);gap:13px;flex-direction:column;max-height:650px;overflow:auto}
+.workspace{padding:26px clamp(12px,2vw,30px) 44px}.detail-view{max-width:1540px}
+.visual-editor{display:none;grid-column:2;grid-row:1;min-width:0;padding:12px;background:var(--panel);border-left:1px solid var(--line);gap:9px;flex-direction:column;max-height:610px;overflow:auto}
 .editor-mode .visual-editor{display:flex}.editor-mode .editor-area{display:none}
-.visual-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.visual-head h3{margin:0;font-size:17px}
-.visual-group{border:1px solid var(--line);border-radius:8px;padding:12px;background:var(--bg)}.visual-group h4{margin:0 0 10px;font-size:12px;color:var(--accent);letter-spacing:.5px;text-transform:uppercase}
-.visual-field-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-.visual-field{display:flex;flex-direction:column;gap:5px;min-width:0}.visual-field label{font-size:11px;color:var(--muted)}.visual-field input,.visual-field select,.visual-field textarea{width:100%;min-width:0;border:1px solid var(--line);border-radius:6px;padding:8px;background:var(--panel);color:var(--text);font:12px var(--mono)}.visual-field input[type=color]{height:36px;padding:3px}.visual-field input:focus,.visual-field select:focus,.visual-field textarea:focus{outline:1px solid var(--accent);border-color:var(--accent)}
-.visual-help{font-size:11px;color:var(--muted);line-height:1.5}.visual-toolbar{display:flex;gap:6px;flex-wrap:wrap}.visual-toolbar button{border:1px solid var(--line);border-radius:6px;background:var(--panel2);color:var(--text);padding:7px 9px;font:11px var(--sans);cursor:pointer}.visual-toolbar button:hover{border-color:var(--accent)}
-.visual-layers{max-height:125px;overflow:auto;display:flex;flex-direction:column;gap:4px}.visual-layer{border:1px solid var(--line);border-radius:5px;padding:7px 9px;background:var(--panel);color:var(--text);text-align:left;font:11px var(--mono);cursor:pointer}.visual-layer.active{border-color:var(--accent);background:var(--accent-dim);color:var(--accent)}
-.visual-empty{font-size:12px;color:var(--muted);line-height:1.5}
+.visual-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.visual-head h3{margin:0;font-size:16px}
+.visual-group{border:1px solid var(--line);border-radius:7px;padding:9px;background:var(--bg);min-width:0}.visual-group h4{margin:0 0 8px;font-size:11px;color:var(--accent);letter-spacing:.45px;text-transform:uppercase}
+.visual-field-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.visual-field{display:flex;flex-direction:column;gap:3px;min-width:0}.visual-field label{font-size:10px;color:var(--muted)}.visual-field input,.visual-field select,.visual-field textarea{width:100%;min-width:0;border:1px solid var(--line);border-radius:5px;padding:6px;background:var(--panel);color:var(--text);font:11px var(--mono)}.visual-field input[type=color]{height:30px;padding:2px}.visual-field input:focus,.visual-field select:focus,.visual-field textarea:focus{outline:1px solid var(--accent);border-color:var(--accent)}
+.visual-help{font-size:10px;color:var(--muted);line-height:1.4;margin-top:6px}.visual-toolbar{display:flex;gap:5px;flex-wrap:wrap}.visual-toolbar button{border:1px solid var(--line);border-radius:5px;background:var(--panel2);color:var(--text);padding:6px 8px;font:10px var(--sans);cursor:pointer}.visual-toolbar button:hover{border-color:var(--accent)}
+.visual-layers{max-height:76px;overflow:auto;display:flex;flex-direction:row;flex-wrap:wrap;gap:5px}.visual-layer{border:1px solid var(--line);border-radius:5px;padding:6px 8px;background:var(--panel);color:var(--text);text-align:left;font:10px var(--mono);cursor:pointer}.visual-layer.active{border-color:var(--accent);background:var(--accent-dim);color:var(--accent)}
+.visual-empty{font-size:11px;color:var(--muted);line-height:1.4}
+#visual-inspector{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:start}
+#visual-inspector>.geometry-group{grid-column:1/-1}
+#visual-inspector .transform-group .visual-field-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+#visual-inspector .appearance-group .visual-field-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+#visual-inspector .geometry-group .visual-field-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.path-command-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.path-segment{padding:7px}.path-segment h4{margin-bottom:6px}.path-segment .visual-field-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.raw-path-details{margin-top:8px;border-top:1px solid var(--line);padding-top:7px}.raw-path-details summary{font-size:10px;color:var(--muted);cursor:pointer}.raw-path-details textarea{margin-top:7px;width:100%;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:5px;padding:7px;font:10px/1.4 var(--mono)}
+@media(max-width:1150px){#visual-inspector{grid-template-columns:1fr}.#visual-inspector>.geometry-group{grid-column:auto}.path-command-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:850px){.visual-editor{max-height:none}.path-command-list{grid-template-columns:1fr}.#visual-inspector .transform-group .visual-field-grid,#visual-inspector .appearance-group .visual-field-grid,#visual-inspector .geometry-group .visual-field-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 </style>
 </head>
@@ -188,16 +199,16 @@ function renderVisualEditor(){
  const doc=parseSvg(),nodes=drawableNodes(doc),layers=$("visual-layers"),ins=$("visual-inspector");if(!layers||!ins)return;
  if(!nodes.length){layers.innerHTML='<div class="visual-empty">No editable vector shapes were found. This SVG may use embedded images, symbols or external references.</div>';ins.innerHTML="";return;}
  if(state.selectedElement>=nodes.length)state.selectedElement=0;
- layers.innerHTML=nodes.map((el,i)=>'<button type="button" class="visual-layer '+(i===state.selectedElement?"active":"")+'" data-layer="'+i+'">'+(i+1)+'. '+el.tagName+(el.id?' · #'+esc(el.id):'')+'</button>').join("");
+ layers.innerHTML=nodes.map((el,i)=>{const tag=el.tagName.toLowerCase(),pathModel=tag==="path"?pathTokenModel(el.getAttribute("d")||""):null;const summary=pathModel?pathModel.segments.map(x=>x.cmd).join(" → "):tag;const label=tag==="path"?"Path "+(nodes.slice(0,i+1).filter(x=>x.tagName.toLowerCase()==="path").length):tag.charAt(0).toUpperCase()+tag.slice(1);return '<button type="button" class="visual-layer '+(i===state.selectedElement?"active":"")+'" data-layer="'+i+'" title="'+esc(label+" · "+summary)+'">'+(i+1)+'. '+esc(label)+(el.id?' · #'+esc(el.id):'')+(pathModel?' · '+pathModel.segments.length+' cmds':'')+'</button>';}).join("");
  const el=nodes[state.selectedElement],tag=el.tagName;
  let geometry="";
  const attrs={path:[],circle:["cx","cy","r"],ellipse:["cx","cy","rx","ry"],rect:["x","y","width","height","rx","ry"],line:["x1","y1","x2","y2"],polyline:[],polygon:[]};
- if(tag==="path")geometry=pathCommandControls(el.getAttribute("d")||"")+'<div class="visual-field"><label>Full path data (advanced)</label><textarea data-attr="d" rows="4">'+esc(el.getAttribute("d")||"")+'</textarea></div><div class="visual-help">Adjust points, curve handles, arc radii, angles and endpoints above. For unusual path syntax, use the full path data or Code mode.</div>';
+ if(tag==="path")geometry='<div class="path-command-list">'+pathCommandControls(el.getAttribute("d")||"")+'</div><details class="raw-path-details"><summary>Raw path data (advanced) · normally you can ignore this</summary><textarea data-attr="d" rows="3">'+esc(el.getAttribute("d")||"")+'</textarea></details>';
  else if(tag==="polyline"||tag==="polygon")geometry='<div class="visual-field"><label>Points (advanced)</label><textarea data-attr="points" rows="4">'+esc(el.getAttribute("points")||"")+'</textarea></div>';
  else geometry=attrs[tag].map(a=>numField(({cx:"Center X",cy:"Center Y",r:"Radius",rx:"Horizontal radius",ry:"Vertical radius",x:"Left position",y:"Top position",width:"Width",height:"Height",x1:"Start X",y1:"Start Y",x2:"End X",y2:"End Y"})[a]||a,a,el,"0.1")).join("");
  const styles=colorField("Fill colour","fill",el)+colorField("Outline colour","stroke",el)+numField("Outline thickness","stroke-width",el,"0.1")+numField("Opacity (0–1)","opacity",el,"0.05");
  const transform='<div class="visual-group"><h4>Position and size</h4><div class="visual-field-grid">'+numField("Move X","data-ui-x",el)+numField("Move Y","data-ui-y",el)+numField("Scale X","data-ui-sx",el,"0.05")+numField("Scale Y","data-ui-sy",el,"0.05")+numField("Rotation (degrees)","data-ui-rotate",el)+'</div><div class="visual-help">These controls apply an overall transform without rewriting the shape itself.</div></div>';
- ins.innerHTML=transform+'<div class="visual-group"><h4>Shape geometry · '+esc(tag)+'</h4><div class="visual-field-grid">'+geometry+'</div></div><div class="visual-group"><h4>Colour and appearance</h4><div class="visual-field-grid">'+styles+'</div></div>';
+ ins.innerHTML=transform.replace('class="visual-group"','class="visual-group transform-group"')+'<div class="visual-group geometry-group"><h4>Shape geometry · '+esc(tag)+'</h4><div class="visual-field-grid">'+geometry+'</div><div class="visual-help">Change the selected shape here; the preview updates after you finish editing a value.</div></div><div class="visual-group appearance-group"><h4>Colour and appearance</h4><div class="visual-field-grid">'+styles+'</div></div>';
 }
 function applyVisualField(input){
  const attr=input.dataset.attr;if(!attr)return;
