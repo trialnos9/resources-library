@@ -1,0 +1,148 @@
+# Resource Catalogue
+
+**Purpose:** This is the authoritative index of every individually retrievable resource stored in this repository. Use this file to discover an asset and locate its exact source. The README explains repository operation; the CHANGELOG records when additions and changes happened. This catalogue records what each resource is and where it currently lives.
+
+No resource is considered fully registered until its source file and its catalogue entry both exist.
+
+## How to search
+
+Use GitHub's file search or your editor's Find function to search for:
+- Asset ID (for example `IC-0001`)
+- Name or synonyms (for example `reset`, `refresh`, `restart`)
+- Tags
+- Category, format, or project name
+
+For each result, use the **Repository path** to open the physical file. If the file contains several assets, use the **Internal location** to find the exact item. Do not assume the first item in a collection is the requested one.
+
+## Status definitions
+
+- **Approved** — reviewed and accepted for normal reuse.
+- **Experimental** — retained for evaluation; not yet approved.
+- **Superseded** — an approved or historical resource with a newer recommended replacement. Keep it available and link to the replacement.
+- **Deprecated** — retained for reference but should not be selected for new work unless specifically requested.
+
+Status does not determine whether a file is retained. Resources and their history remain in this library.
+
+## ID conventions
+
+IDs are permanent and never reused:
+- `IC-####` — icons
+- `BG-####` — backgrounds
+- `FN-####` — fonts
+- `IL-####` — illustrations
+- `UI-####` — UI components
+- `SD-####` — sounds
+
+Assign the next unused number within the relevant prefix. Add new prefixes only when a new category is introduced and document the prefix here.
+
+## Catalogue entries
+
+No assets have been registered yet. The initial repository structure and documentation are in place; the first approved resource will begin the inventory.
+
+---
+
+## Icon assets
+
+_No registered icon assets yet._
+
+## Background assets
+
+_No registered background assets yet._
+
+## Font assets
+
+_No registered font assets yet._
+
+## Illustration assets
+
+_No registered illustration assets yet._
+
+## UI component assets
+
+_No registered UI component assets yet._
+
+## Sound assets
+
+_No registered sound assets yet._
+
+## Project-specific bundles
+
+_Project bundles are listed here when created. Individual assets inside a bundle must also appear in their relevant category section above._
+
+---
+
+## Entry templates
+
+Copy the appropriate template into its category section. Replace every placeholder with verified information; remove fields that genuinely do not apply rather than inventing values.
+
+### Standalone resource template
+
+```markdown
+### IC-0001 — Resource name
+
+- **Status:** Approved
+- **Description:** What it is and what it does.
+- **Tags:** tag-one, tag-two, synonym
+- **Repository path:** `resources/icons/svg/resource-name.svg`
+- **Internal location:** Entire file (standalone asset)
+- **Format:** SVG
+- **Technical details:** viewBox, dimensions, colour, platform notes, etc.
+- **Source / creation:** Original source or how it was created.
+- **Licence / attribution:** Known licence or "Not established; verify before external distribution."
+- **Usage notes:** Integration notes and constraints.
+- **Related assets:** None, or linked asset IDs.
+- **Project associations:** None, or project names.
+```
+
+### Multi-asset collection item template
+
+```markdown
+### IC-0002 — Resource name
+
+- **Status:** Approved
+- **Description:** What this individual item represents.
+- **Tags:** tag-one, tag-two, synonym
+- **Repository path:** `resources/icons/collections/collection-name.svg`
+- **Internal location:** Lines 25–48; markers `ASSET: IC-0002 START/END`; element ID if present.
+- **Format:** SVG (collection source)
+- **Technical details:** Per-item dimensions/viewBox/colour as applicable.
+- **Source / creation:** Original source or how it was created.
+- **Licence / attribution:** Known licence or verification note.
+- **Usage notes:** Exact extraction instructions, if needed.
+- **Related assets:** Other IDs in the same collection.
+- **Project associations:** None, or project names.
+```
+
+### Binary resource template
+
+For binary files, line numbers do not apply. Record the exact path and useful file metadata instead.
+
+```markdown
+### BG-0001 — Resource name
+
+- **Status:** Approved
+- **Description:** What it contains and intended use.
+- **Tags:** tag-one, tag-two
+- **Repository path:** `resources/backgrounds/resource-name.png`
+- **Internal location:** Binary file; no line range.
+- **Format:** PNG
+- **Technical details:** Pixel dimensions, colour profile if known, transparency, file size.
+- **Source / creation:** Original source or how it was created.
+- **Licence / attribution:** Known licence or verification note.
+- **Usage notes:** Scaling/cropping/platform constraints.
+- **Related assets:** Related IDs, if any.
+- **Project associations:** None, or project names.
+```
+
+## Catalogue maintenance rules
+
+1. Keep entries sorted by asset ID within each category.
+2. Never reuse an ID or silently remove an existing entry.
+3. Every independent item inside a collection gets its own entry.
+4. Every entry must point to a real, committed repository path.
+5. For collection files, record exact line ranges and stable markers or element identifiers.
+6. Recalculate affected line ranges whenever a text file changes.
+7. For multiple equivalent representations of one design, list every file under the same ID. Use separate IDs for materially different designs or independently selectable variants.
+8. When a resource is superseded or deprecated, retain its entry, update its status, and link to the recommended replacement.
+9. Keep historical revisions findable; clearly identify the current recommended revision.
+10. Keep the CHANGELOG concise. Do not duplicate full catalogue entries there.
