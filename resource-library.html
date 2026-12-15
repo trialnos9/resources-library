@@ -33,6 +33,13 @@ body[data-theme="light"]{color-scheme:light;--bg:#f1f4f2;--panel:#fff;--panel2:#
 @media(max-width:650px){.topbar{padding:11px 14px;flex-wrap:wrap}.top-actions{gap:8px;flex-wrap:wrap}.resource-count{font-size:10px;padding:7px 9px}.view-switch button{padding:7px 9px;font-size:11px}.layout{grid-template-columns:1fr}.sidebar{height:auto;max-height:50vh;position:relative;top:auto;border-right:0;border-bottom:1px solid var(--line)}.resource-list{max-height:210px}.sidebar-heading{padding:18px 17px 12px}.sidebar-heading h1{font-size:25px}.workspace{padding:23px 13px 40px}.preview-panel{grid-template-columns:1fr}.artwork-area{min-height:250px}.details-grid{grid-template-columns:1fr}.info-card.wide{grid-column:auto}.detail-head{margin-bottom:15px}.swatches{grid-template-columns:repeat(5,minmax(36px,1fr))}}
 
 .workspace{padding:26px clamp(12px,2vw,30px) 44px}.detail-view{max-width:1540px}
+/* Give the visual editor room instead of squeezing it into the narrow preview column. */
+body.visual-mode .preview-panel{grid-template-columns:minmax(280px,.78fr) minmax(0,1.22fr)}
+body.visual-mode .visual-editor{max-height:540px;min-height:0}
+body.visual-mode .visual-head{flex-wrap:wrap}
+body.visual-mode .visual-head .visual-toolbar{flex:0 0 auto}
+@media(max-width:850px){body.visual-mode .preview-panel{grid-template-columns:1fr}}
+
 .visual-editor{display:none;grid-column:2;grid-row:1;min-width:0;padding:12px;background:var(--panel);border-left:1px solid var(--line);gap:9px;flex-direction:column;max-height:610px;overflow:auto}
 .editor-mode .visual-editor{display:flex}.editor-mode .editor-area{display:none}
 .visual-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.visual-head h3{margin:0;font-size:16px}
@@ -244,7 +251,7 @@ $("detail-view").addEventListener("click",e=>{
 $("palette-mode").addEventListener("click",()=>setMode("palette"));
 $("editor-mode").addEventListener("click",()=>setMode("editor"));
 $("visual-mode").addEventListener("click",()=>setMode("visual"));
-function setMode(mode){state.mode=mode;document.body.classList.toggle("editor-mode",mode!=="palette");document.body.classList.toggle("code-mode",mode==="editor");$("palette-mode").classList.toggle("active",mode==="palette");$("visual-mode").classList.toggle("active",mode==="visual");$("editor-mode").classList.toggle("active",mode==="editor");document.querySelector(".visual-editor").style.display=mode==="visual"?"flex":"none";document.querySelector(".editor-area").style.display=mode==="editor"?"flex":"none";document.querySelector(".palette-area").style.display=mode==="palette"?"flex":"none";if(mode==="visual")renderVisualEditor();}
+function setMode(mode){state.mode=mode;document.body.classList.toggle("editor-mode",mode!=="palette");document.body.classList.toggle("code-mode",mode==="editor");document.body.classList.toggle("visual-mode",mode==="visual");$("palette-mode").classList.toggle("active",mode==="palette");$("visual-mode").classList.toggle("active",mode==="visual");$("editor-mode").classList.toggle("active",mode==="editor");document.querySelector(".visual-editor").style.display=mode==="visual"?"flex":"none";document.querySelector(".editor-area").style.display=mode==="editor"?"flex":"none";document.querySelector(".palette-area").style.display=mode==="palette"?"flex":"none";if(mode==="visual")renderVisualEditor();}
 $("detail-view").addEventListener("input",e=>{if(e.target.id!=="code-editor")return;state.originalSvg=e.target.value;state.color=null;paintSvg();const label=$("palette-value");if(label)label.textContent="Select a colour";});
 $("detail-view").addEventListener("click",async e=>{
  const b=e.target.closest("button");if(!b)return;
