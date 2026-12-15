@@ -168,7 +168,7 @@ function numField(label,attr,el,step="1"){const raw=el.getAttribute(attr);return
 function colorField(label,attr,el){let v=el.getAttribute(attr)|| (attr==="fill"?"#39ff14":"#000000");if(v==="none"||!/^#[0-9a-f]{3,8}$/i.test(v))return "";return '<div class="visual-field"><label>'+esc(label)+'</label><input type="color" data-attr="'+attr+'" value="'+esc(v)+'"></div>';}
 
 function pathTokenModel(d){
- const tokens=d.match(/[a-zA-Z]|[-+]?(?:\\d*\\.)?\\d+(?:e[-+]?\\d+)?/gi)||[];
+ const tokens=d.match(/[a-zA-Z]|[-+]?(?:\d*\\.)?\d+(?:e[-+]?\d+)?/gi)||[];
  const arity={M:2,L:2,H:1,V:1,C:6,S:4,Q:4,T:2,A:7,Z:0};
  const labels={M:["X","Y"],L:["X","Y"],H:["X"],V:["Y"],C:["Control 1 X","Control 1 Y","Control 2 X","Control 2 Y","End X","End Y"],S:["Control X","Control Y","End X","End Y"],Q:["Control X","Control Y","End X","End Y"],T:["End X","End Y"],A:["Radius X","Radius Y","Axis angle","Large arc (0/1)","Sweep (0/1)","End X","End Y"]};
  let segments=[],cmd="",i=0;
