@@ -55,3 +55,7 @@ Location: `resource-library.html`
 2026-12-15 19:46 UTC
 Fixed catalogue parsing so example entries inside fenced documentation templates are ignored; the viewer now lists only registered resources and no longer creates duplicate selections from template examples.
 Location: `resource-library.html`
+
+2026-12-15 20:28 UTC
+Added a local live SVG code editor beside the resource preview, with Palette / Code Editor switching, reset-to-original, copy, and experimental SVG download. Moved the resource count into a rounded status capsule beside the library identity. Editor changes remain in the browser and do not modify library assets.
+Location: `resource-library.html`
