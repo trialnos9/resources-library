@@ -206,16 +206,21 @@ function applyVisualField(input){
   applySvgChange(el=>{let [x,y,sx,sy,rot]=[el.dataset.uiX||0,el.dataset.uiY||0,el.dataset.uiSx||1,el.dataset.uiSy||1,el.dataset.uiRotate||0];if(key==="x")x=val;if(key==="y")y=val;if(key==="sx")sx=val;if(key==="sy")sy=val;if(key==="rotate")rot=val;el.setAttribute("transform","translate("+x+" "+y+") rotate("+rot+") scale("+sx+" "+sy+")");el.dataset.uiX=x;el.dataset.uiY=y;el.dataset.uiSx=sx;el.dataset.uiSy=sy;el.dataset.uiRotate=rot;});
  }else applySvgChange(el=>{if(input.value==="")el.removeAttribute(attr);else el.setAttribute(attr,input.value);});
 }
-$("visual-layers").addEventListener("click",e=>{const b=e.target.closest("[data-layer]");if(!b)return;state.selectedElement=Number(b.dataset.layer);renderVisualEditor();});
-$("visual-inspector").addEventListener("change",e=>{if(e.target.matches("[data-path-token]")){const tokenIndex=Number(e.target.dataset.pathToken),value=e.target.value;applySvgChange(el=>{const model=pathTokenModel(el.getAttribute("d")||"");if(tokenIndex<model.tokens.length){model.tokens[tokenIndex]=value;el.setAttribute("d",model.tokens.join(" "));}});return;}if(e.target.matches("[data-attr]"))applyVisualField(e.target);});
-$("visual-inspector").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.matches("input[data-attr]")){e.preventDefault();e.target.blur();}});
 function restoreHistory(index){if(index<0||index>=state.history.length)return;state.historyIndex=index;state.originalSvg=state.history[index];const ed=$("code-editor");if(ed)ed.value=state.originalSvg;paintSvg();renderVisualEditor();}
-$("undo-edit").addEventListener("click",()=>restoreHistory(state.historyIndex-1));
-$("redo-edit").addEventListener("click",()=>restoreHistory(state.historyIndex+1));
-$("reset-visual").addEventListener("click",()=>{state.originalSvg=state.pristineSvg;state.history=[];state.historyIndex=-1;state.selectedElement=0;const ed=$("code-editor");if(ed)ed.value=state.pristineSvg;paintSvg();renderVisualEditor();});
 function downloadEdited(){const blob=new Blob([state.originalSvg],{type:"image/svg+xml"}),u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=(state.selectedId||"svg")+"_experiment.svg";a.click();URL.revokeObjectURL(u);}
-$("visual-download").addEventListener("click",downloadEdited);
-$("visual-copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(state.originalSvg);$("visual-copy").textContent="Copied";}catch{$("visual-copy").textContent="Clipboard unavailable";}});
+$("detail-view").addEventListener("click",async e=>{
+ const layer=e.target.closest("[data-layer]");if(layer){state.selectedElement=Number(layer.dataset.layer);renderVisualEditor();return;}
+ if(e.target.closest("#undo-edit")){restoreHistory(state.historyIndex-1);return;}
+ if(e.target.closest("#redo-edit")){restoreHistory(state.historyIndex+1);return;}
+ if(e.target.closest("#reset-visual")){state.originalSvg=state.pristineSvg;state.history=[];state.historyIndex=-1;state.selectedElement=0;const ed=$("code-editor");if(ed)ed.value=state.pristineSvg;paintSvg();renderVisualEditor();return;}
+ if(e.target.closest("#visual-download")){downloadEdited();return;}
+ if(e.target.closest("#visual-copy")){try{await navigator.clipboard.writeText(state.originalSvg);$("visual-copy").textContent="Copied";}catch{$("visual-copy").textContent="Clipboard unavailable";}return;}
+});
+$("detail-view").addEventListener("change",e=>{
+ if(e.target.matches("[data-path-token]")){const tokenIndex=Number(e.target.dataset.pathToken),value=e.target.value;applySvgChange(el=>{const model=pathTokenModel(el.getAttribute("d")||"");if(tokenIndex<model.tokens.length){model.tokens[tokenIndex]=value;el.setAttribute("d",model.tokens.join(" "));}});return;}
+ if(e.target.matches("[data-attr]"))applyVisualField(e.target);
+});
+$("detail-view").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.matches("input[data-attr]")){e.preventDefault();e.target.blur();}});
 
 function select(id){state.history=[];state.historyIndex=-1;state.selectedElement=0;state.selectedId=id;const item=state.items.find(x=>x.id===id);if(!item)return;renderList();renderDetails(item);}
 $("search").addEventListener("input",e=>{state.query=e.target.value;renderList();});
