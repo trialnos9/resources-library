@@ -59,3 +59,7 @@ Location: `resource-library.html`
 2026-12-15 20:28 UTC
 Added a local live SVG code editor beside the resource preview, with Palette / Code Editor switching, reset-to-original, copy, and experimental SVG download. Moved the resource count into a rounded status capsule beside the library identity. Editor changes remain in the browser and do not modify library assets.
 Location: `resource-library.html`
+
+2026-12-15 20:39 UTC
+Adjusted the first path in Reset (Neon Outline) (IC-0002), changing its initial x-coordinate from 43 to 44 as requested.
+Location: `resources/icons/svg/reset-outline-neon.svg`
