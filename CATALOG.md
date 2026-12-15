@@ -74,6 +74,82 @@ Registered resources are listed below. New resources are added to their relevant
 - **Related assets:** IC-0001 — Reset (Neon), the filled-arrow variant.
 - **Project associations:** Reset control exploration for Full-Screen Clock; reusable across projects.
 
+
+### IC-0003 — BMI Calculator Mark
+
+- **Status:** Approved
+- **Description:** Minimal circular BMI identity mark combining a central height scale and balanced measurement ticks.
+- **Tags:** bmi, calculator, scale, measurement, app-icon, green, svg
+- **Repository path:** `resources/icons/collections/bmi-calculator.svg`
+- **Internal location:** Lines 4–7; markers `ASSET: IC-0003 START/END`; group ID `IC-0003`.
+- **Format:** SVG collection
+- **Technical details:** 24 × 24 viewBox per icon; stroke `#16865B`, width 1.8, rounded caps and joins.
+- **Source / creation:** Original vector artwork created for the BMI Calculator project on 2026-12-15.
+- **Licence / attribution:** Original conversational artwork; no external source or licence specified.
+- **Usage notes:** Extract the marked group for standalone use. The Android launcher vector is a platform-specific derivative.
+- **Related assets:** IC-0004 through IC-0007.
+- **Project associations:** BMI Calculator.
+
+### IC-0004 — Metric
+
+- **Status:** Approved
+- **Description:** Measuring-scale icon representing metric height entry.
+- **Tags:** metric, centimetres, ruler, measurement, bmi, svg
+- **Repository path:** `resources/icons/collections/bmi-calculator.svg`
+- **Internal location:** Lines 9–12; markers `ASSET: IC-0004 START/END`; group ID `IC-0004`.
+- **Format:** SVG collection
+- **Technical details:** 24 × 24 viewBox; stroke `#16865B`, width 1.8.
+- **Source / creation:** Original vector artwork created for the BMI Calculator project on 2026-12-15.
+- **Licence / attribution:** Original conversational artwork; no external source or licence specified.
+- **Usage notes:** Extract the marked group for standalone use.
+- **Related assets:** IC-0003, IC-0005, IC-0006.
+- **Project associations:** BMI Calculator.
+
+### IC-0005 — Imperial
+
+- **Status:** Approved
+- **Description:** Inch-marked ruler icon representing feet-and-inches height entry.
+- **Tags:** imperial, feet, inches, ruler, measurement, bmi, svg
+- **Repository path:** `resources/icons/collections/bmi-calculator.svg`
+- **Internal location:** Lines 14–17; markers `ASSET: IC-0005 START/END`; group ID `IC-0005`.
+- **Format:** SVG collection
+- **Technical details:** 24 × 24 viewBox; stroke `#16865B`, width 1.8.
+- **Source / creation:** Original vector artwork created for the BMI Calculator project on 2026-12-15.
+- **Licence / attribution:** Original conversational artwork; no external source or licence specified.
+- **Usage notes:** Extract the marked group for standalone use.
+- **Related assets:** IC-0003, IC-0004, IC-0006.
+- **Project associations:** BMI Calculator.
+
+### IC-0006 — Hybrid
+
+- **Status:** Approved
+- **Description:** Combined measurement arrows representing feet/inches height with metric weight.
+- **Tags:** hybrid, mixed-units, measurement, bmi, svg
+- **Repository path:** `resources/icons/collections/bmi-calculator.svg`
+- **Internal location:** Lines 19–22; markers `ASSET: IC-0006 START/END`; group ID `IC-0006`.
+- **Format:** SVG collection
+- **Technical details:** 24 × 24 viewBox; stroke `#16865B`, width 1.8.
+- **Source / creation:** Original vector artwork created for the BMI Calculator project on 2026-12-15.
+- **Licence / attribution:** Original conversational artwork; no external source or licence specified.
+- **Usage notes:** Extract the marked group for standalone use.
+- **Related assets:** IC-0003, IC-0004, IC-0005.
+- **Project associations:** BMI Calculator.
+
+### IC-0007 — Information
+
+- **Status:** Approved
+- **Description:** Simple outlined information symbol for the compact About action.
+- **Tags:** information, about, help, circle-i, bmi, svg
+- **Repository path:** `resources/icons/collections/bmi-calculator.svg`
+- **Internal location:** Lines 24–27; markers `ASSET: IC-0007 START/END`; group ID `IC-0007`.
+- **Format:** SVG collection
+- **Technical details:** 24 × 24 viewBox; stroke `#16865B`, width 1.8.
+- **Source / creation:** Original vector artwork created for the BMI Calculator project on 2026-12-15.
+- **Licence / attribution:** Original conversational artwork; no external source or licence specified.
+- **Usage notes:** Extract the marked group for standalone use.
+- **Related assets:** IC-0003.
+- **Project associations:** BMI Calculator.
+
 ## Background assets
 
 _No registered background assets yet._
