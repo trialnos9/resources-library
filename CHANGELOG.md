@@ -85,3 +85,8 @@ Location: `resource-library.html`
 2026-12-15 21:14 UTC
 Reworked the standalone SVG visual editor into a more compact workbench: widened the content area, arranged transform and appearance controls in columns, compacted geometry and path-command fields, made element selectors horizontal and more descriptive, and tucked raw path data into a collapsed advanced section. Added responsive layouts for narrower screens.
 Location: `resource-library.html`
+
+
+2026-12-15 21:28 UTC
+Made the complete updated SVG source-copy action prominent beside the visual editor's Undo/Redo/Reset controls. Clarified that the copied XML includes both edited path geometry and separate transform attributes for position, size, and rotation, so the user can share the complete edited SVG for follow-up changes.
+Location: `resource-library.html`
