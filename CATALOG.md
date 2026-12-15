@@ -43,7 +43,21 @@ No assets have been registered yet. The initial repository structure and documen
 
 ## Icon assets
 
-_No registered icon assets yet._
+### IC-0001 — Reset (Neon)
+
+- **Status:** Approved
+- **Description:** Neon-green reset/refresh symbol with a circular return arrow and integrated arrowhead.
+- **Tags:** reset, refresh, restart, reload, circular-arrow, neon, green, svg
+- **Repository path:** `resources/icons/svg/reset-neon.svg`
+- **Internal location:** Standalone SVG; complete asset is lines 1–30.
+- **Format:** SVG
+- **Technical details:** `viewBox="0 0 100 100"`; nominal dimensions 96 × 96; fill `#39FF14`; SVG Gaussian-blur glow filter with `stdDeviation="3"`. The filter expands beyond the nominal icon bounds.
+- **Source / creation:** Original SVG source authored in the ChatGPT conversation on 2026-12-15. The user identified the top design in the two-icon comparison as the one whose code they wanted. Source stored directly; geometry has not been redrawn.
+- **Licence / attribution:** Original conversational artwork; no separate external licence or third-party source was specified.
+- **Usage notes:** Use the SVG source as the canonical original. Preserve its path geometry and filter when reusing. For platforms that do not support SVG filters, create a separately documented compatible export; do not alter this original.
+- **Related assets:** None registered.
+- **Project associations:** Reset control exploration for Full-Screen Clock; reusable across projects.
+
 
 ## Background assets
 
