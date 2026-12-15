@@ -150,6 +150,22 @@ Registered resources are listed below. New resources are added to their relevant
 - **Related assets:** IC-0003.
 - **Project associations:** BMI Calculator.
 
+
+### IC-0008 — BMI Calculator Launcher Icon
+
+- **Status:** Approved
+- **Description:** Android launcher icon with a green circular field and a white height-measurement scale motif.
+- **Tags:** bmi, calculator, launcher, android, app-icon, vector-drawable, green
+- **Repository path:** `resources/icons/android-vector/bmi-calculator-launcher.xml`
+- **Internal location:** Standalone Android Vector Drawable; complete asset is the entire file.
+- **Format:** Android Vector Drawable XML
+- **Technical details:** 48 × 48 dp; 48 × 48 viewport; green `#16865B` background circle and white scale geometry.
+- **Source / creation:** Original vector artwork created for the BMI Calculator Android app on 2026-12-15; exact source copied from the app's launcher drawable.
+- **Licence / attribution:** Original conversational artwork; no external source or licence specified.
+- **Usage notes:** Native Android Vector Drawable. Preserve the viewport and paths when reusing.
+- **Related assets:** IC-0003 — BMI Calculator Mark.
+- **Project associations:** BMI Calculator.
+
 ## Background assets
 
 _No registered background assets yet._
