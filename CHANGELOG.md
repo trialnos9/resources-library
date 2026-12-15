@@ -50,3 +50,8 @@ Location: resource-library.html
 2026-12-15 19:45 UTC
 Improved the standalone personal HTML viewer: increased text and control sizes, added light/dark theme switching, added an SVG recolour palette, simplified visible metadata, and updated repository links after the repository rename.
 Location: `resource-library.html`
+
+
+2026-12-15 19:46 UTC
+Fixed catalogue parsing so example entries inside fenced documentation templates are ignored; the viewer now lists only registered resources and no longer creates duplicate selections from template examples.
+Location: `resource-library.html`
