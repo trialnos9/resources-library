@@ -95,3 +95,8 @@ Location: `resource-library.html`
 2026-12-15 21:36 UTC
 Corrected the visual-editor layout after review: in Visual Editor mode the preview/editor split now gives substantially more width to the editor instead of leaving it squeezed into the narrower default preview column. Capped the editor panel height at 540px with internal scrolling and kept the header responsive. Restored a single-column layout on narrower screens.
 Location: `resource-library.html`
+
+
+2026-12-15 21:16 UTC
+Added the BMI Calculator icon collection (IC-0003–IC-0007), including the app identity, Metric, Imperial, Hybrid, and Information symbols.
+Location: `resources/icons/collections/bmi-calculator.svg`
