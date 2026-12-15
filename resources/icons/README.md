@@ -1,6 +1,6 @@
 # Icon Resources
 
-This directory stores reusable icon assets. The repository-level [README.md](../../../README.md) contains the full maintenance procedure. The root [CATALOG.md](../../../CATALOG.md) is the authoritative index: every individual icon must have its own entry, even when it is stored inside a multi-icon collection.
+This directory stores reusable icon assets. The repository-level [README.md](../../README.md) contains the full maintenance procedure. The root [CATALOG.md](../../CATALOG.md) is the authoritative index: every individual icon must have its own entry, even when it is stored inside a multi-icon collection.
 
 ## Format folders
 
