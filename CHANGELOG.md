@@ -41,3 +41,7 @@ Locations:
 - `viewer/viewer.js`
 - `viewer/README.md`
 - Updated root `README.md` with viewer instructions.
+
+2026-12-15 19:35 UTC
+Added a standalone, self-contained HTML viewer that loads the catalogue and resource files directly from the public repository.
+Location: resource-library.html
