@@ -37,7 +37,7 @@ Assign the next unused number within the relevant prefix. Add new prefixes only 
 
 ## Catalogue entries
 
-No assets have been registered yet. The initial repository structure and documentation are in place; the first approved resource will begin the inventory.
+The first registered resource is listed below. New resources are added to their relevant category sections as they are approved.
 
 ---
 
