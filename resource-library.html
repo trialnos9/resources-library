@@ -246,12 +246,28 @@ $("theme-toggle").addEventListener("click",()=>{
  document.body.dataset.theme=light?"light":"dark";
  $("theme-toggle").textContent=light?"Dark theme":"Light theme";
 });
-fetch(CATALOG_URL).then(r=>{if(!r.ok)throw new Error("Catalogue request returned "+r.status);return r.text();}).then(markdown=>{
- state.items=parseCatalog(markdown);if(!state.items.length)throw new Error("No catalogue entries were found. Check the asset heading format in CATALOG.md.");
+async function fetchCatalogueText(url){
+ const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),12000);
+ try{const response=await fetch(url,{cache:"no-store",signal:controller.signal});if(!response.ok)throw new Error("Request returned HTTP "+response.status);return await response.text();}
+ finally{clearTimeout(timeout);}
+}
+async function loadCatalogue(){
+ const endpoints=[
+  CATALOG_URL+"?viewer="+Date.now(),
+  "https://cdn.jsdelivr.net/gh/trialnos9/resources-library@main/CATALOG.md"
+ ];
+ const attempts=await Promise.allSettled(endpoints.map(fetchCatalogueText));
+ const success=attempts.find(x=>x.status==="fulfilled");
+ if(success)return success.value;
+ throw new Error("Both catalogue sources failed. "+attempts.map((x,i)=>(i===0?"GitHub Raw: ":"CDN: ")+(x.reason?.name==="AbortError"?"connection timed out":x.reason?.message||"request failed")).join(" | "));
+}
+$("asset-count").textContent="Connecting…";
+loadCatalogue().then(markdown=>{
+ state.items=parseCatalog(markdown);if(!state.items.length)throw new Error("The catalogue loaded, but no resource entries were recognised. Check the CATALOG.md heading format.");
  renderFilters();renderList();select(state.items[0].id);
 }).catch(error=>{
  $("asset-count").textContent="Catalogue unavailable";$("resource-list").innerHTML='<div class="empty">The catalogue could not be loaded.</div>';
- $("detail-view").innerHTML='<div class="load-error"><strong>Could not load the library catalogue.</strong><br>'+esc(error.message)+'<br><br>This viewer needs an internet connection to read the public GitHub catalogue and resource files. Check the repository address and try again.</div>';
+ $("detail-view").innerHTML='<div class="load-error"><strong>Could not load the library catalogue.</strong><br>'+esc(error.message)+'<br><br>Check that Chrome is online, then reopen this viewer. The viewer tried both the GitHub and CDN catalogue addresses.</div>';
 });
 })();
 </script>
