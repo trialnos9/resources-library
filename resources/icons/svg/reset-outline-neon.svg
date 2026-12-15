@@ -21,7 +21,7 @@
      stroke-linecap="round"
      stroke-linejoin="round"
      filter="url(#reset-outline-glow)">
-    <path d="M43 57 A51 51 0 1 1 34 91"
+    <path d="M44 57 A51 51 0 1 1 34 91"
           stroke-width="7"/>
     <path d="M43 27 L43 58 L74 58"
           stroke-width="5"/>
