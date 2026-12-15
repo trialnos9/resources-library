@@ -80,3 +80,8 @@ Location: `resource-library.html`
 2026-12-15 20:56 UTC
 Improved standalone viewer catalogue startup reliability: added a 12-second request timeout, a secondary jsDelivr catalogue source, cache bypass for the primary GitHub Raw request, and clearer connection diagnostics if both sources fail.
 Location: `resource-library.html`
+
+
+2026-12-15 21:14 UTC
+Reworked the standalone SVG visual editor into a more compact workbench: widened the content area, arranged transform and appearance controls in columns, compacted geometry and path-command fields, made element selectors horizontal and more descriptive, and tucked raw path data into a collapsed advanced section. Added responsive layouts for narrower screens.
+Location: `resource-library.html`
