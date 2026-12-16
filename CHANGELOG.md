@@ -179,3 +179,15 @@ Old-to-new paths:
 - `resources/icons/android-vector/refresh-cw.xml` → `resources/icons/android-vector/20261216T010400Z-02 (refresh-cw).xml`
 - IC-0031 extracted from `resources/icons/collections/things-to-buy-icons.svg` → `resources/icons/android-vector/20261216T121800Z (things-to-buy-launcher-cart).xml`
 Updated locations: `README.md`, `resources/icons/README.md`, `CATALOG.md`, and the listed resource files.
+
+
+2026-12-16 12:33 UTC
+Timestamp precision correction for the icon filename standardisation: filenames now use the exact original Git commit timestamps of the source assets, rather than minute-rounded changelog times. This also resolves the same-second collision for the two Password Generator drawables with -01 and -02 suffixes.
+Corrected paths:
+- `resources/icons/svg/20261215T191733Z (reset-neon).svg`
+- `resources/icons/svg/20261215T204008Z (reset-outline-neon).svg`
+- `resources/icons/android-vector/20261215T212808Z (bmi-calculator-launcher).xml`
+- `resources/icons/android-vector/20261216T010512Z-01 (password-generator-app-mark).xml`
+- `resources/icons/android-vector/20261216T010512Z-02 (refresh-cw).xml`
+- `resources/icons/android-vector/20261216T121023Z (things-to-buy-launcher-cart).xml`
+Updated: `CATALOG.md` and the corresponding resource paths.
