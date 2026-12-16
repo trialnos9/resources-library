@@ -11,7 +11,7 @@ This directory stores reusable icon assets. The repository-level [README.md](../
 
 ## Storage rule
 
-Use one file per independently reusable icon by default. Use a collection only when the icons form a coherent set or are maintained together. Each item in a collection must have a permanent asset ID and its own catalogue entry with exact internal location markers and line references where supported.
+Use one file per independently reusable icon by default. Use a collection only when the icons form a coherent set or are maintained together. Each item in a collection must have a permanent asset ID and its own catalogue entry with exact internal location markers and line references where supported. Standalone files must follow the UTC timestamp-first filename convention in the root README; collections retain descriptive project or set names. Keep each file's genuine native format.
 
 Do not save an icon here without also:
 1. Assigning its permanent ID.
