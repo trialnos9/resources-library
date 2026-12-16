@@ -139,3 +139,7 @@ Location: `resource-library.html`
 2026-12-16 12:18 UTC
 Added Things to Buy Launcher Cart (IC-0031), preserving its Android Vector Drawable XML source as a clearly tagged text section inside the existing Things to Buy icon collection file.
 Location: `resources/icons/collections/things-to-buy-icons.svg`; catalogue entry in `CATALOG.md`.
+
+2026-12-16 12:20 UTC
+Verified the archived IC-0031 Android Vector Drawable source against the committed Things to Buy app drawable and corrected the archived text to match the app source exactly.
+Location: `resources/icons/collections/things-to-buy-icons.svg`.
