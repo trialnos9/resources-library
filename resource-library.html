@@ -90,7 +90,7 @@ body.visual-mode .visual-head .visual-toolbar{flex:0 0 auto}
 const REPO_RAW="https://raw.githubusercontent.com/trialnos9/resources-library/main/";
 const CATALOG_URL=REPO_RAW+"CATALOG.md";
 const COLORS=["#39FF14","#27E6A1","#00C8FF","#1677FF","#7B61FF","#C044FF","#FF3D81","#FF4545","#FF8A00","#FFD400","#FFFFFF","#AEB8B1","#707B74","#252A27","#000000"];
-const state={items:[],selectedId:null,category:"All",query:"",color:null,originalSvg:"",pristineSvg:"",blobUrl:null,mode:"palette",selectedElement:0,history:[],historyIndex:-1};
+const state={items:[],selectedId:null,category:"All",query:"",color:null,originalSvg:"",pristineSvg:"",blobUrl:null,previewBlobUrl:null,mode:"palette",selectedElement:0,history:[],historyIndex:-1};
 const $=id=>document.getElementById(id);
 const esc=value=>String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
 const fieldMap={"Status":"status","Description":"description","Tags":"tags","Repository path":"path","Internal location":"location","Format":"format","Technical details":"technical","Source / creation":"source","Licence / attribution":"licence","Usage notes":"usage","Related assets":"related","Project associations":"projects"};
@@ -150,7 +150,8 @@ function renderDetails(item){
  const f=item.fields,path=pathFor(item),url=assetUrl(item),ext=(path.split(".").pop()||"").toLowerCase(),tags=tagsFor(item),status=clean(f.status||"Unspecified");
  state.originalSvg="";state.pristineSvg="";state.color=null;revokePreview();
  let preview='<div class="preview-fallback">No visual preview is available for this file type.</div>';
- if(url&&["svg","png","jpg","jpeg","webp","gif","avif"].includes(ext))preview='<img id="asset-preview" src="'+esc(url)+'" alt="'+esc(item.name)+' preview">';
+ if(url&&["svg","xml"].includes(ext))preview='<img id="asset-preview" alt="'+esc(item.name)+' preview" style="max-width:min(85%,500px);max-height:340px;object-fit:contain">';
+ else if(url&&["png","jpg","jpeg","webp","gif","avif"].includes(ext))preview='<img id="asset-preview" src="'+esc(url)+'" alt="'+esc(item.name)+' preview">';
  else if(url&&["mp3","wav","ogg"].includes(ext))preview='<audio controls src="'+esc(url)+'"></audio>';
  else if(url&&["mp4","webm"].includes(ext))preview='<video controls style="max-width:100%;max-height:340px" src="'+esc(url)+'"></video>';
  const canRecolor=ext==="svg";
@@ -170,11 +171,58 @@ function renderDetails(item){
   '</div>'+
   '<div class="actions">'+(url?'<a class="action-link primary" href="'+esc(url)+'" target="_blank" rel="noopener">Open original resource ↗</a>':"")+
   '<a class="action-link" href="https://github.com/trialnos9/resources-library/blob/main/CATALOG.md" target="_blank" rel="noopener">Open catalogue entry ↗</a></div>';
- if(canRecolor){
-  fetch(url).then(r=>{if(!r.ok)throw new Error("SVG could not be loaded");return r.text();}).then(source=>{
-   state.originalSvg=source;state.pristineSvg=source;const editor=$("code-editor");if(editor)editor.value=source;paintSvg();renderVisualEditor();
-  }).catch(()=>{const img=$("asset-preview");if(img)img.alt="SVG preview could not be loaded";});
+ if(["svg","xml"].includes(ext)){
+  fetch(url).then(r=>{if(!r.ok)throw new Error("Resource could not be loaded");return r.text();}).then(source=>{
+   const visual=ext==="svg"?extractSvgResource(source,item.id):androidVectorToSvg(source);
+   if(!visual)throw new Error("Could not create a preview for "+item.id+".");
+   if(ext==="svg"){state.originalSvg=visual;state.pristineSvg=visual;const editor=$("code-editor");if(editor)editor.value=visual;paintSvg();renderVisualEditor();}
+   else setPreviewSvg(visual);
+  }).catch(error=>{const img=$("asset-preview");if(img){img.removeAttribute("src");const note=document.createElement("div");note.className="preview-fallback";note.textContent="Preview unavailable: "+error.message;img.parentElement.insertBefore(note,img);}});
  }
+}
+
+
+function extractSvgResource(source,id){
+ const doc=new DOMParser().parseFromString(source,"image/svg+xml"),root=doc.documentElement;
+ if(doc.querySelector("parsererror")||!root)return null;
+ const target=[...root.querySelectorAll("[id]")].find(el=>{const v=el.getAttribute("id").toLowerCase();return v===id.toLowerCase()||v.startsWith(id.toLowerCase()+"-");});
+ if(!target)return null;
+ const ns="http://www.w3.org/2000/svg",out=document.createElementNS(ns,"svg");
+ out.setAttribute("xmlns",ns);out.setAttribute("viewBox",target.getAttribute("viewBox")||root.getAttribute("viewBox")||"0 0 100 100");
+ for(const a of ["width","height"])if(root.hasAttribute(a))out.setAttribute(a,root.getAttribute(a));
+ if(target.localName==="symbol"){
+  for(const a of ["fill","stroke","stroke-width","stroke-linecap","stroke-linejoin","opacity"])if(target.hasAttribute(a))out.setAttribute(a,target.getAttribute(a));
+  for(const child of [...target.childNodes])out.appendChild(child.cloneNode(true));
+ }else{
+  const defs=root.querySelector("defs");if(defs)out.appendChild(defs.cloneNode(true));
+  const chain=[];let n=target;while(n&&n!==root){chain.unshift(n);n=n.parentElement;}
+  let parent=out;chain.forEach((original,i)=>{const clone=original.cloneNode(false);if(i===chain.length-1)for(const child of [...original.childNodes])clone.appendChild(child.cloneNode(true));parent.appendChild(clone);parent=clone;});
+ }
+ return new XMLSerializer().serializeToString(out);
+}
+function setPreviewSvg(source){
+ const img=$("asset-preview");if(!img)return;
+ if(state.previewBlobUrl)URL.revokeObjectURL(state.previewBlobUrl);
+ state.previewBlobUrl=URL.createObjectURL(new Blob([source],{type:"image/svg+xml"}));img.src=state.previewBlobUrl;
+}
+function androidVectorToSvg(source){
+ const doc=new DOMParser().parseFromString(source,"application/xml"),v=doc.documentElement;
+ if(doc.querySelector("parsererror")||v.localName!=="vector")return null;
+ const ns="http://www.w3.org/2000/svg",out=document.createElementNS(ns,"svg"),dim=x=>parseFloat(x)||48;
+ out.setAttribute("xmlns",ns);out.setAttribute("viewBox","0 0 "+dim(v.getAttribute("android:viewportWidth"))+" "+dim(v.getAttribute("android:viewportHeight")));
+ out.setAttribute("width",dim(v.getAttribute("android:width")));out.setAttribute("height",dim(v.getAttribute("android:height")));
+ const color=x=>x==="@android:color/transparent"?"none":x;
+ function walk(node,parent){
+  if(node.localName==="group"){const g=document.createElementNS(ns,"g"),r=Number(node.getAttribute("android:rotation"))||0,px=Number(node.getAttribute("android:pivotX"))||0,py=Number(node.getAttribute("android:pivotY"))||0,tx=Number(node.getAttribute("android:translateX"))||0,ty=Number(node.getAttribute("android:translateY"))||0,sx=Number(node.getAttribute("android:scaleX"))||1,sy=Number(node.getAttribute("android:scaleY"))||1;g.setAttribute("transform","translate("+tx+" "+ty+") translate("+px+" "+py+") rotate("+r+") scale("+sx+" "+sy+") translate("+(-px)+" "+(-py)+")");parent.appendChild(g);[...node.children].forEach(ch=>walk(ch,g));return;}
+  if(node.localName!=="path")return;
+  const p=document.createElementNS(ns,"path"),d=node.getAttribute("android:pathData");if(d)p.setAttribute("d",d);
+  const fill=node.getAttribute("android:fillColor"),stroke=node.getAttribute("android:strokeColor");
+  if(fill)p.setAttribute("fill",color(fill));if(stroke)p.setAttribute("stroke",color(stroke));
+  for(const [from,to] of [["strokeWidth","stroke-width"],["strokeLineCap","stroke-linecap"],["strokeLineJoin","stroke-linejoin"]]){const x=node.getAttribute("android:"+from);if(x)p.setAttribute(to,x);}
+  const fa=node.getAttribute("android:fillAlpha"),sa=node.getAttribute("android:strokeAlpha");if(fa)p.setAttribute("fill-opacity",fa);if(sa)p.setAttribute("stroke-opacity",sa);
+  parent.appendChild(p);
+ }
+ [...v.children].forEach(ch=>walk(ch,out));return new XMLSerializer().serializeToString(out);
 }
 
 const DRAWABLE="path,circle,ellipse,rect,line,polyline,polygon";
