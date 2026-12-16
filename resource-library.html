@@ -93,7 +93,7 @@ const COLORS=["#39FF14","#27E6A1","#00C8FF","#1677FF","#7B61FF","#C044FF","#FF3D
 const state={items:[],selectedId:null,category:"All",query:"",color:null,originalSvg:"",pristineSvg:"",blobUrl:null,previewBlobUrl:null,mode:"palette",selectedElement:0,history:[],historyIndex:-1};
 const $=id=>document.getElementById(id);
 const esc=value=>String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
-const fieldMap={"Status":"status","Description":"description","Tags":"tags","Repository path":"path","Internal location":"location","Format":"format","Technical details":"technical","Source / creation":"source","Licence / attribution":"licence","Usage notes":"usage","Related assets":"related","Project associations":"projects"};
+const fieldMap={"Status":"status","Description":"description","Tags":"tags","Repository path":"path","Internal location":"location","Image region":"imageRegion","Format":"format","Technical details":"technical","Source / creation":"source","Licence / attribution":"licence","Usage notes":"usage","Related assets":"related","Project associations":"projects"};
 function parseCatalog(markdown){
  const lines=markdown.split(/\r?\n/),items=[];let category="Resources",current=null,inFence=false;
  const finish=()=>{if(current)items.push(current);current=null;};
@@ -163,6 +163,7 @@ function renderDetails(item){
   (tags.length?infoCard("Tags",'<div class="tags">'+tags.map(t=>'<span class="tag">'+esc(t)+'</span>').join("")+'</div>',true,true):"")+
   infoCard("Repository location",'<span class="path">'+esc(path||"Not specified")+'</span>',true,true)+
   infoCard("Technical details",f.technical,true)+
+  (f.imageRegion?infoCard("Image region",f.imageRegion,true,true):"")+
   // The following catalogue fields are intentionally retained in the data model but hidden from this personal viewer:
   // infoCard("Internal location",f.location,true)+
   // infoCard("Source / creation",f.source,true)+
@@ -171,6 +172,13 @@ function renderDetails(item){
   '</div>'+
   '<div class="actions">'+(url?'<a class="action-link primary" href="'+esc(url)+'" target="_blank" rel="noopener">Open original resource ↗</a>':"")+
   '<a class="action-link" href="https://github.com/trialnos9/resources-library/blob/main/CATALOG.md" target="_blank" rel="noopener">Open catalogue entry ↗</a></div>';
+ if(["png","jpg","jpeg","webp","gif","avif"].includes(ext)&&f.imageRegion){
+  const image=$("asset-preview");
+  if(image){
+   image.addEventListener("load",()=>cropRasterPreview(image,f.imageRegion),{once:true});
+   if(image.complete&&image.naturalWidth)cropRasterPreview(image,f.imageRegion);
+  }
+ }
  if(["svg","xml"].includes(ext)){
   fetch(url).then(r=>{if(!r.ok)throw new Error("Resource could not be loaded");return r.text();}).then(source=>{
    let itemSource=source,itemFormat=ext==="svg"?"SVG":ext==="xml"?"ANDROID-VECTOR-DRAWABLE":"";
@@ -186,6 +194,19 @@ function renderDetails(item){
 }
 
 
+function cropRasterPreview(image,regionText){
+ const values={};
+ String(regionText||"").replace(/(x|y|width|height)\\s*[:=]\\s*(\\d+(?:\\.\\d+)?)/gi,(_,key,value)=>values[key.toLowerCase()]=Number(value));
+ const {x,y,width,height}=values;
+ if(![x,y,width,height].every(Number.isFinite)||width<=0||height<=0||x<0||y<0||x+width>image.naturalWidth||y+height>image.naturalHeight)return;
+ try{
+  const canvas=document.createElement("canvas");canvas.width=Math.round(width);canvas.height=Math.round(height);
+  const context=canvas.getContext("2d");context.drawImage(image,x,y,width,height,0,0,canvas.width,canvas.height);
+  image.dataset.originalSrc=image.dataset.originalSrc||image.src;
+  image.src=canvas.toDataURL("image/png");
+  image.style.maxWidth="min(85%,500px)";image.style.maxHeight="340px";image.style.objectFit="contain";
+ }catch(error){console.warn("Could not crop raster collection preview",error);}
+}
 
 function extractBundleResource(source,id){
  const lines=source.replace(/\r/g,"").split("\n");
