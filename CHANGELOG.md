@@ -167,3 +167,15 @@ Locations:
 2026-12-16 13:14 UTC
 Corrected viewer parsing for raster crop coordinates and ensured neutral .txt drawable bundles are fetched and previewed through the bundle parser.
 Location: `resource-library.html`
+
+
+2026-12-16 13:25 UTC
+Standardised the existing standalone icon filenames using their recorded original creation/push timestamps. Extracted IC-0031 from the Things to Buy SVG archive into its own native Android Vector Drawable XML file, leaving the collection as an SVG-only collection. Updated catalogue paths and descriptions; artwork geometry and existing asset IDs were preserved.
+Old-to-new paths:
+- `resources/icons/svg/reset-neon.svg` → `resources/icons/svg/20261215T191700Z (reset-neon).svg`
+- `resources/icons/svg/reset-outline-neon.svg` → `resources/icons/svg/20261215T192100Z (reset-outline-neon).svg`
+- `resources/icons/android-vector/bmi-calculator-launcher.xml` → `resources/icons/android-vector/20261215T211600Z (bmi-calculator-launcher).xml`
+- `resources/icons/android-vector/password-generator-app-mark.xml` → `resources/icons/android-vector/20261216T010400Z-01 (password-generator-app-mark).xml`
+- `resources/icons/android-vector/refresh-cw.xml` → `resources/icons/android-vector/20261216T010400Z-02 (refresh-cw).xml`
+- IC-0031 extracted from `resources/icons/collections/things-to-buy-icons.svg` → `resources/icons/android-vector/20261216T121800Z (things-to-buy-launcher-cart).xml`
+Updated locations: `README.md`, `resources/icons/README.md`, `CATALOG.md`, and the listed resource files.
