@@ -125,3 +125,8 @@ Timestamp clarification for the Things to Buy icon submission above: the GitHub 
 2026-12-16 10:22 UTC
 Consolidated the Things to Buy icon set (IC-0011–IC-0030) into one marked SVG collection; updated catalogue paths, symbol identifiers, and line references; removed the former standalone copies.
 Location: `resources/icons/collections/things-to-buy-icons.svg`
+
+
+2026-12-16 11:42 UTC
+Fixed the SVG visual editor's path geometry layout: path command cards now occupy the full geometry area in a two-column grid instead of being constrained inside one cell of a nested three-column grid. Simplified artwork element selectors to Path 1, Path 2, etc., and corrected an invalid responsive CSS selector.
+Location: `resource-library.html`
