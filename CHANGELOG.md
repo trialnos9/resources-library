@@ -111,3 +111,10 @@ Locations:
 - `resources/icons/android-vector/password-generator-app-mark.xml`
 - `resources/icons/android-vector/refresh-cw.xml`
 - `CATALOG.md`
+
+2026-12-16 09:35 UTC
+Added 20 Lucide v0.456.0 SVG icons selected for the Things to Buy interface concepts (IC-0011–IC-0030), with source attribution and ISC licence notice.
+Locations:
+- `resources/icons/svg/` (20 standalone SVG files)
+- `resources/icons/LUCIDE-LICENSE.txt`
+- `CATALOG.md`
