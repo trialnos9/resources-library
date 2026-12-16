@@ -210,7 +210,7 @@ function renderVisualEditor(){
  const el=nodes[state.selectedElement],tag=el.tagName;
  let geometry="";
  const attrs={path:[],circle:["cx","cy","r"],ellipse:["cx","cy","rx","ry"],rect:["x","y","width","height","rx","ry"],line:["x1","y1","x2","y2"],polyline:[],polygon:[]};
- if(tag==="path")geometry='<div class="path-command-list">'+pathCommandControls(el.getAttribute("d")||"")+'</div><details class="raw-path-details"><summary>Raw path data (advanced) · normally you can ignore this</summary><textarea data-attr="d" rows="3">'+esc(el.getAttribute("d")||"")+'</textarea></details>';
+ if(tag==="path")geometry=pathCommandControls(el.getAttribute("d")||"")+'<details class="raw-path-details"><summary>Raw path data (advanced) · normally you can ignore this</summary><textarea data-attr="d" rows="3">'+esc(el.getAttribute("d")||"")+'</textarea></details>';
  else if(tag==="polyline"||tag==="polygon")geometry='<div class="visual-field"><label>Points (advanced)</label><textarea data-attr="points" rows="4">'+esc(el.getAttribute("points")||"")+'</textarea></div>';
  else geometry=attrs[tag].map(a=>numField(({cx:"Center X",cy:"Center Y",r:"Radius",rx:"Horizontal radius",ry:"Vertical radius",x:"Left position",y:"Top position",width:"Width",height:"Height",x1:"Start X",y1:"Start Y",x2:"End X",y2:"End Y"})[a]||a,a,el,"0.1")).join("");
  const styles=colorField("Fill colour","fill",el)+colorField("Outline colour","stroke",el)+numField("Outline thickness","stroke-width",el,"0.1")+numField("Opacity (0–1)","opacity",el,"0.05");
