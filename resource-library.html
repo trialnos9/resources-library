@@ -196,7 +196,7 @@ function renderDetails(item){
 
 function cropRasterPreview(image,regionText){
  const values={};
- String(regionText||"").replace(/(x|y|width|height)\s*[:=]\s*(\d+(?:\\.\d+)?)/gi,(_,key,value)=>values[key.toLowerCase()]=Number(value));
+ String(regionText||"").replace(/(x|y|width|height)\s*[:=]\s*(\d+(?:\.\d+)?)/gi,(_,key,value)=>values[key.toLowerCase()]=Number(value));
  const {x,y,width,height}=values;
  if(![x,y,width,height].every(Number.isFinite)||width<=0||height<=0||x<0||y<0||x+width>image.naturalWidth||y+height>image.naturalHeight)return;
  try{
