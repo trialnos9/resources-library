@@ -143,3 +143,10 @@ Location: `resources/icons/collections/things-to-buy-icons.svg`; catalogue entry
 2026-12-16 12:20 UTC
 Verified the archived IC-0031 Android Vector Drawable source against the committed Things to Buy app drawable and corrected the archived text to match the app source exactly.
 Location: `resources/icons/collections/things-to-buy-icons.svg`.
+
+2026-12-16 12:45 UTC
+Standardized resource naming and mixed-format collection storage: standalone resources use UTC timestamp-first filenames with a parenthesized descriptor and their genuine extension; mixed-format text drawable collections use descriptively named .txt bundles with per-item ID, name, FORMAT declaration, and content boundaries. Updated operating instructions and catalogue collection template. Existing collection files and all resource assets were left unchanged.
+Locations:
+- `README.md`
+- `CATALOG.md`
+- `CHANGELOG.md`
