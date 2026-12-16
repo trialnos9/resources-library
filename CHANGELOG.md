@@ -121,3 +121,7 @@ Locations:
 
 2026-12-16 10:15 UTC
 Timestamp clarification for the Things to Buy icon submission above: the GitHub commit records completion at 10:15 UTC. The earlier 09:35 UTC entry records the session start time, not the final push time.
+
+2026-12-16 10:xx UTC
+Consolidated the Things to Buy icon set (IC-0011–IC-0030) into one marked SVG collection; updated catalogue paths, symbol identifiers, and line references; removed the former standalone copies.
+Location: `resources/icons/collections/things-to-buy-icons.svg`
