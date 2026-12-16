@@ -150,3 +150,7 @@ Locations:
 - `README.md`
 - `CATALOG.md`
 - `CHANGELOG.md`
+
+2026-12-16 12:52 UTC
+Updated the standalone viewer to recognize the neutral RESOURCE-BUNDLE text format, retrieve an individual item by permanent ID, read its declared FORMAT, and preview SVG or Android Vector Drawable content without modifying the source bundle. Existing legacy collections remain supported.
+Location: `resource-library.html`
