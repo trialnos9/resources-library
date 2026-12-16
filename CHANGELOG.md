@@ -162,3 +162,8 @@ Locations:
 - `README.md`
 - `CATALOG.md`
 - `resource-library.html`
+
+
+2026-12-16 13:14 UTC
+Corrected viewer parsing for raster crop coordinates and ensured neutral .txt drawable bundles are fetched and previewed through the bundle parser.
+Location: `resource-library.html`
