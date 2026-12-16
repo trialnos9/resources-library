@@ -130,3 +130,8 @@ Location: `resources/icons/collections/things-to-buy-icons.svg`
 2026-12-16 11:42 UTC
 Fixed the SVG visual editor's path geometry layout: path command cards now occupy the full geometry area in a two-column grid instead of being constrained inside one cell of a nested three-column grid. Simplified artwork element selectors to Path 1, Path 2, etc., and corrected an invalid responsive CSS selector.
 Location: `resource-library.html`
+
+
+2026-12-16 11:44 UTC
+Follow-up correction: removed a second, nested path-command grid wrapper that was still constraining the command cards to one narrow grid cell. The path command grid now has a single layout container.
+Location: `resource-library.html`
