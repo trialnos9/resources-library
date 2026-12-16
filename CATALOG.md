@@ -508,7 +508,7 @@ Registered resources are listed below. New resources are added to their relevant
 - **Technical details:** 24 × 24 viewport; 108dp nominal drawable; white filled cart path, scaled to 0.76 around viewport centre. Intended for use over the app's green launcher background.
 - **Source / creation:** Custom vector path created for the Things to Buy Android launcher icon in this ChatGPT project. The original drawable source has been extracted from the former mixed-content SVG archive into its own native XML file; its path geometry and attributes are preserved.
 - **Licence / attribution:** Original project artwork; no third-party icon source used.
-- **Usage notes:** Extract the XML between the IC-0031 markers and save it as an Android drawable XML resource. This entry is separate from IC-0011, the Lucide outline shopping-cart interface icon.
+- **Usage notes:** Use the standalone Android Vector Drawable XML directly as a native Android drawable resource. This entry is separate from IC-0011, the Lucide outline shopping-cart interface icon.
 - **Related assets:** IC-0011 — Lucide Shopping Cart.
 - **Project associations:** Things to Buy.
 
