@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 100 100"
+     width="96"
+     height="96">
+  <defs>
+    <filter id="reset-neon"
+            x="-60%"
+            y="-60%"
+            width="220%"
+            height="220%">
+      <feGaussianBlur stdDeviation="3" result="glow"/>
+      <feMerge>
+        <feMergeNode in="glow"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <path
+    d="M50 13
+       A37 37 0 1 0 87 50
+       H77
+       A27 27 0 1 1 69.1 30.9
+       L55 45
+       H91 V9
+       L77.1 22.9
+       A37 37 0 0 0 50 13 Z"
+    fill="#39FF14"
+    filter="url(#reset-neon)"/>
+</svg>
