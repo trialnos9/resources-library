@@ -48,7 +48,7 @@ Registered resources are listed below. New resources are added to their relevant
 - **Status:** Approved
 - **Description:** Neon-green reset/refresh symbol with a circular return arrow and integrated arrowhead.
 - **Tags:** reset, refresh, restart, reload, circular-arrow, neon, green, svg
-- **Repository path:** `resources/icons/svg/reset-neon.svg`
+- **Repository path:** `resources/icons/svg/20261215T191700Z (reset-neon).svg`
 - **Internal location:** Standalone SVG; complete asset is lines 1–30.
 - **Format:** SVG
 - **Technical details:** `viewBox="0 0 100 100"`; nominal dimensions 96 × 96; fill `#39FF14`; SVG Gaussian-blur glow filter with `stdDeviation="3"`. The filter expands beyond the nominal icon bounds.
@@ -64,7 +64,7 @@ Registered resources are listed below. New resources are added to their relevant
 - **Status:** Approved
 - **Description:** Neon-green reset/refresh symbol with an open circular stroke and an unfilled, line-based arrowhead.
 - **Tags:** reset, refresh, restart, reload, circular-arrow, outline, line-arrow, neon, green, svg
-- **Repository path:** `resources/icons/svg/reset-outline-neon.svg`
+- **Repository path:** `resources/icons/svg/20261215T192100Z (reset-outline-neon).svg`
 - **Internal location:** Standalone SVG; complete asset is lines 1–29.
 - **Format:** SVG
 - **Technical details:** `viewBox="0 0 160 160"`; nominal dimensions 220 × 220; no fill; circle stroke `#27E6A1` at 7px; arrow stroke `#27E6A1` at 5px; rounded caps and joins; Gaussian-blur glow with `stdDeviation="5"`.
@@ -156,7 +156,7 @@ Registered resources are listed below. New resources are added to their relevant
 - **Status:** Approved
 - **Description:** Android launcher icon with a green circular field and a white height-measurement scale motif.
 - **Tags:** bmi, calculator, launcher, android, app-icon, vector-drawable, green
-- **Repository path:** `resources/icons/android-vector/bmi-calculator-launcher.xml`
+- **Repository path:** `resources/icons/android-vector/20261215T211600Z (bmi-calculator-launcher).xml`
 - **Internal location:** Standalone Android Vector Drawable; complete asset is the entire file.
 - **Format:** Android Vector Drawable XML
 - **Technical details:** 48 × 48 dp; 48 × 48 viewport; green `#16865B` background circle and white scale geometry.
@@ -172,7 +172,7 @@ Registered resources are listed below. New resources are added to their relevant
 - **Status:** Approved
 - **Description:** Android vector identity mark for the Password Generator app, combining a dark green square field, a white padlock body and shackle, and a green keyhole.
 - **Tags:** password, generator, security, lock, app-mark, android, vector-drawable, green
-- **Repository path:** `resources/icons/android-vector/password-generator-app-mark.xml`
+- **Repository path:** `resources/icons/android-vector/20261216T010400Z-01 (password-generator-app-mark).xml`
 - **Internal location:** Standalone Android Vector Drawable; complete asset is the entire file.
 - **Format:** Android Vector Drawable XML
 - **Technical details:** 108 × 108 dp; 108 × 108 viewport. Background paths use `#071D13` and `#063D24` (the latter at alpha 0.35); lock shackle uses `#F4F7F4` with 8px stroke; lock body uses `#F4F7F4`; keyhole uses `#159B58`.
@@ -187,7 +187,7 @@ Registered resources are listed below. New resources are added to their relevant
 - **Status:** Approved
 - **Description:** Compact outline refresh/reload icon with two curved directional arrows.
 - **Tags:** refresh, reload, regenerate, repeat, arrows, outline, android, vector-drawable
-- **Repository path:** `resources/icons/android-vector/refresh-cw.xml`
+- **Repository path:** `resources/icons/android-vector/20261216T010400Z-02 (refresh-cw).xml`
 - **Internal location:** Standalone Android Vector Drawable; complete asset is the entire file.
 - **Format:** Android Vector Drawable XML
 - **Technical details:** 24 × 24 dp; 24 × 24 viewport; transparent fill; white stroke `#FFFFFFFF`, width 2, rounded line caps and joins. Uses a two-part circular refresh path with opposing arrowheads.
@@ -502,11 +502,11 @@ Registered resources are listed below. New resources are added to their relevant
 - **Status:** Approved
 - **Description:** The custom shopping-cart launcher mark created for the Things to Buy Android app.
 - **Tags:** shopping cart, launcher icon, app icon, android, vector drawable, xml, things-to-buy, cart
-- **Repository path:** `resources/icons/collections/things-to-buy-icons.svg`
-- **Internal location:** Lines 119–138; markers `ASSET: IC-0031 START/END`. Android Vector Drawable XML source is preserved as text inside an XML comment in the collection archive.
-- **Format:** Android Vector Drawable XML (archived within the Things to Buy icon collection; not a Lucide SVG symbol).
+- **Repository path:** `resources/icons/android-vector/20261216T121800Z (things-to-buy-launcher-cart).xml`
+- **Internal location:** Standalone Android Vector Drawable; complete asset is the entire file.
+- **Format:** Android Vector Drawable XML.
 - **Technical details:** 24 × 24 viewport; 108dp nominal drawable; white filled cart path, scaled to 0.76 around viewport centre. Intended for use over the app's green launcher background.
-- **Source / creation:** Custom vector path created for the Things to Buy Android launcher icon in this ChatGPT project. The XML is retained verbatim as source text in the project collection file.
+- **Source / creation:** Custom vector path created for the Things to Buy Android launcher icon in this ChatGPT project. The original drawable source has been extracted from the former mixed-content SVG archive into its own native XML file; its path geometry and attributes are preserved.
 - **Licence / attribution:** Original project artwork; no third-party icon source used.
 - **Usage notes:** Extract the XML between the IC-0031 markers and save it as an Android drawable XML resource. This entry is separate from IC-0011, the Lucide outline shopping-cart interface icon.
 - **Related assets:** IC-0011 — Lucide Shopping Cart.
