@@ -166,6 +166,37 @@ Registered resources are listed below. New resources are added to their relevant
 - **Related assets:** IC-0003 — BMI Calculator Mark.
 - **Project associations:** BMI Calculator.
 
+
+### IC-0009 — Password Generator App Mark
+
+- **Status:** Approved
+- **Description:** Android vector identity mark for the Password Generator app, combining a dark green square field, a white padlock body and shackle, and a green keyhole.
+- **Tags:** password, generator, security, lock, app-mark, android, vector-drawable, green
+- **Repository path:** `resources/icons/android-vector/password-generator-app-mark.xml`
+- **Internal location:** Standalone Android Vector Drawable; complete asset is the entire file.
+- **Format:** Android Vector Drawable XML
+- **Technical details:** 108 × 108 dp; 108 × 108 viewport. Background paths use `#071D13` and `#063D24` (the latter at alpha 0.35); lock shackle uses `#F4F7F4` with 8px stroke; lock body uses `#F4F7F4`; keyhole uses `#159B58`.
+- **Source / creation:** Exact source copied from `app/src/main/res/drawable/ic_app_logo.xml` in the Password Generator Android project; original vector authored in the ChatGPT project conversation.
+- **Licence / attribution:** Original conversational artwork; no separate external licence or third-party source was specified.
+- **Usage notes:** Native Android Vector Drawable. Preserve its 108 × 108 viewport and path geometry when reusing. Designed as the app identity mark and suitable for Android UI contexts that support Vector Drawables.
+- **Related assets:** None registered.
+- **Project associations:** Password Generator; reusable security/password application identity mark.
+
+### IC-0010 — Refresh (Outline)
+
+- **Status:** Approved
+- **Description:** Compact outline refresh/reload icon with two curved directional arrows.
+- **Tags:** refresh, reload, regenerate, repeat, arrows, outline, android, vector-drawable
+- **Repository path:** `resources/icons/android-vector/refresh-cw.xml`
+- **Internal location:** Standalone Android Vector Drawable; complete asset is the entire file.
+- **Format:** Android Vector Drawable XML
+- **Technical details:** 24 × 24 dp; 24 × 24 viewport; transparent fill; white stroke `#FFFFFFFF`, width 2, rounded line caps and joins. Uses a two-part circular refresh path with opposing arrowheads.
+- **Source / creation:** Exact source copied from `app/src/main/res/drawable/ic_refresh.xml` in the Password Generator Android project; original vector authored in the ChatGPT project conversation.
+- **Licence / attribution:** Original conversational artwork; no separate external licence or third-party source was specified.
+- **Usage notes:** The source stroke is white and is intended to be tinted by the Android UI as needed. Preserve the path geometry and rounded stroke styling.
+- **Related assets:** None registered.
+- **Project associations:** Password Generator; reusable refresh/regenerate control.
+
 ## Background assets
 
 _No registered background assets yet._

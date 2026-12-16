@@ -104,3 +104,10 @@ Location: `resources/icons/collections/bmi-calculator.svg`
 2026-12-15 21:16 UTC
 Added the BMI Calculator Android launcher Vector Drawable (IC-0008).
 Location: `resources/icons/android-vector/bmi-calculator-launcher.xml`
+
+2026-12-16 01:04 UTC
+Added Password Generator App Mark (IC-0009) and Refresh (Outline) (IC-0010), copied unchanged from the Password Generator Android project.
+Locations:
+- `resources/icons/android-vector/password-generator-app-mark.xml`
+- `resources/icons/android-vector/refresh-cw.xml`
+- `CATALOG.md`
