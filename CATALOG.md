@@ -497,6 +497,21 @@ Registered resources are listed below. New resources are added to their relevant
 - **Related assets:** None registered.
 - **Project associations:** Things to Buy.
 
+### IC-0031 — Things to Buy Launcher Cart
+
+- **Status:** Approved
+- **Description:** The custom shopping-cart launcher mark created for the Things to Buy Android app.
+- **Tags:** shopping cart, launcher icon, app icon, android, vector drawable, xml, things-to-buy, cart
+- **Repository path:** `resources/icons/collections/things-to-buy-icons.svg`
+- **Internal location:** Lines 119–138; markers `ASSET: IC-0031 START/END`. Android Vector Drawable XML source is preserved as text inside an XML comment in the collection archive.
+- **Format:** Android Vector Drawable XML (archived within the Things to Buy icon collection; not a Lucide SVG symbol).
+- **Technical details:** 24 × 24 viewport; 108dp nominal drawable; white filled cart path, scaled to 0.76 around viewport centre. Intended for use over the app's green launcher background.
+- **Source / creation:** Custom vector path created for the Things to Buy Android launcher icon in this ChatGPT project. The XML is retained verbatim as source text in the project collection file.
+- **Licence / attribution:** Original project artwork; no third-party icon source used.
+- **Usage notes:** Extract the XML between the IC-0031 markers and save it as an Android drawable XML resource. This entry is separate from IC-0011, the Lucide outline shopping-cart interface icon.
+- **Related assets:** IC-0011 — Lucide Shopping Cart.
+- **Project associations:** Things to Buy.
+
 ## Background assets
 
 _No registered background assets yet._

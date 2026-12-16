@@ -135,3 +135,7 @@ Location: `resource-library.html`
 2026-12-16 11:44 UTC
 Follow-up correction: removed a second, nested path-command grid wrapper that was still constraining the command cards to one narrow grid cell. The path command grid now has a single layout container.
 Location: `resource-library.html`
+
+2026-12-16 12:18 UTC
+Added Things to Buy Launcher Cart (IC-0031), preserving its Android Vector Drawable XML source as a clearly tagged text section inside the existing Things to Buy icon collection file.
+Location: `resources/icons/collections/things-to-buy-icons.svg`; catalogue entry in `CATALOG.md`.
