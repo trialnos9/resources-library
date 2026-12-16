@@ -19,7 +19,7 @@ The repository root contains documentation. All reusable resource files live und
 Current and intended layout:
 
 ```text
-resoucres-library/
+resources-library/
 ├── README.md
 ├── CATALOG.md
 ├── CHANGELOG.md
@@ -80,9 +80,9 @@ Prefer an individual file when an asset is independently useful, likely to be re
 
 Examples:
 
-- `resources/icons/svg/reset.svg`
-- `resources/icons/svg/save.svg`
-- `resources/icons/android-vector/timer.xml`
+- `resources/icons/svg/20261216T143025Z (reset).svg`
+- `resources/icons/svg/20261216T143130Z (save).svg`
+- `resources/icons/android-vector/20261216T143245Z (timer).xml`
 
 Advantages:
 - The catalogue points directly to the exact file.
@@ -137,7 +137,7 @@ Bundle rules:
 
 This neutral bundle convention allows different drawable formats to coexist without mislabelling the entire collection. The viewer must read each item's `FORMAT` and render/convert only the selected item's content. It must never modify the original bundle.
 
-Legacy collections already stored as SVG or XML are retained as-is until deliberately migrated. Do not convert or rename existing files as part of an unrelated resource submission.
+Legacy collections already stored as SVG or XML remain unchanged during unrelated submissions. A deliberate standardisation pass may migrate them when needed, provided the artwork is preserved, catalogue paths and internal locators are updated, and the old-to-new path mapping is recorded in the append-only changelog.
 
 ### C. Project-specific resource bundles
 
