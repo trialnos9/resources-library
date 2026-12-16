@@ -202,13 +202,13 @@ Registered resources are listed below. New resources are added to their relevant
 - **Status:** Approved
 - **Description:** Lucide outline icon selected for the Things to Buy interface concepts.
 - **Tags:** shopping cart, trolley, basket, purchase, lucide, things-to-buy, svg, outline
-- **Repository path:** `resources/icons/svg/shopping-cart.svg`
-- **Internal location:** Standalone SVG; complete asset is the entire file.
-- **Format:** SVG
+- **Repository path:** `resources/icons/collections/things-to-buy-icons.svg`
+- **Internal location:** Lines 5–10; markers `ASSET: IC-0011 START/END`; symbol ID `ic-0011-shopping-cart`.
+- **Format:** SVG collection
 - **Technical details:** 24 × 24 viewBox; 24 × 24 nominal dimensions; no fill; `currentColor` stroke, width 2; rounded line caps and joins. 
 - **Source / creation:** Original Lucide SVG source from version 0.456.0, retrieved from `lucide-icons/lucide` (`icons/shopping-cart.svg`) and retained without geometry changes. Selected for the Things to Buy UI concepts in this ChatGPT conversation.
 - **Licence / attribution:** Lucide contributors; ISC License. Full notice: `resources/icons/LUCIDE-LICENSE.txt`. Upstream source: https://github.com/lucide-icons/lucide/tree/0.456.0/icons
-- **Usage notes:** Reusable monochrome vector. In Android, tint the stroke through the vector import or UI theme as appropriate. Preserve the 24 × 24 geometry.
+- **Usage notes:** Extract the `<symbol>` with ID `ic-0011-shopping-cart` for standalone SVG or Android Vector Drawable use. Preserve its 24 × 24 viewBox and Lucide geometry.
 - **Related assets:** None registered.
 - **Project associations:** Things to Buy.
 
@@ -217,13 +217,13 @@ Registered resources are listed below. New resources are added to their relevant
 - **Status:** Approved
 - **Description:** Lucide outline icon selected for the Things to Buy interface concepts.
 - **Tags:** archive, archived lists, history, storage, lucide, things-to-buy, svg, outline
-- **Repository path:** `resources/icons/svg/archive.svg`
-- **Internal location:** Standalone SVG; complete asset is the entire file.
-- **Format:** SVG
+- **Repository path:** `resources/icons/collections/things-to-buy-icons.svg`
+- **Internal location:** Lines 12–17; markers `ASSET: IC-0012 START/END`; symbol ID `ic-0012-archive`.
+- **Format:** SVG collection
 - **Technical details:** 24 × 24 viewBox; 24 × 24 nominal dimensions; no fill; `currentColor` stroke, width 2; rounded line caps and joins. 
 - **Source / creation:** Original Lucide SVG source from version 0.456.0, retrieved from `lucide-icons/lucide` (`icons/archive.svg`) and retained without geometry changes. Selected for the Things to Buy UI concepts in this ChatGPT conversation.
 - **Licence / attribution:** Lucide contributors; ISC License. Full notice: `resources/icons/LUCIDE-LICENSE.txt`. Upstream source: https://github.com/lucide-icons/lucide/tree/0.456.0/icons
-- **Usage notes:** Reusable monochrome vector. In Android, tint the stroke through the vector import or UI theme as appropriate. Preserve the 24 × 24 geometry.
+- **Usage notes:** Extract the `<symbol>` with ID `ic-0012-archive` for standalone SVG or Android Vector Drawable use. Preserve its 24 × 24 viewBox and Lucide geometry.
 - **Related assets:** None registered.
 - **Project associations:** Things to Buy.
 
@@ -232,13 +232,13 @@ Registered resources are listed below. New resources are added to their relevant
 - **Status:** Approved
 - **Description:** Lucide outline icon selected for the Things to Buy interface concepts.
 - **Tags:** library, item library, collection, lucide, things-to-buy, svg, outline
-- **Repository path:** `resources/icons/svg/library.svg`
-- **Internal location:** Standalone SVG; complete asset is the entire file.
-- **Format:** SVG
+- **Repository path:** `resources/icons/collections/things-to-buy-icons.svg`
+- **Internal location:** Lines 19–25; markers `ASSET: IC-0013 START/END`; symbol ID `ic-0013-library`.
+- **Format:** SVG collection
 - **Technical details:** 24 × 24 viewBox; 24 × 24 nominal dimensions; no fill; `currentColor` stroke, width 2; rounded line caps and joins. 
 - **Source / creation:** Original Lucide SVG source from version 0.456.0, retrieved from `lucide-icons/lucide` (`icons/library.svg`) and retained without geometry changes. Selected for the Things to Buy UI concepts in this ChatGPT conversation.
 - **Licence / attribution:** Lucide contributors; ISC License. Full notice: `resources/icons/LUCIDE-LICENSE.txt`. Upstream source: https://github.com/lucide-icons/lucide/tree/0.456.0/icons
-- **Usage notes:** Reusable monochrome vector. In Android, tint the stroke through the vector import or UI theme as appropriate. Preserve the 24 × 24 geometry.
+- **Usage notes:** Extract the `<symbol>` with ID `ic-0013-library` for standalone SVG or Android Vector Drawable use. Preserve its 24 × 24 viewBox and Lucide geometry.
 - **Related assets:** None registered.
 - **Project associations:** Things to Buy.
 
@@ -247,13 +247,13 @@ Registered resources are listed below. New resources are added to their relevant
 - **Status:** Approved
 - **Description:** Lucide outline icon selected for the Things to Buy interface concepts.
 - **Tags:** check-circle-2, completed, done, checked, purchased, lucide, things-to-buy, svg, outline
-- **Repository path:** `resources/icons/svg/circle-check.svg`
-- **Internal location:** Standalone SVG; complete asset is the entire file.
-- **Format:** SVG
+- **Repository path:** `resources/icons/collections/things-to-buy-icons.svg`
+- **Internal location:** Lines 27–31; markers `ASSET: IC-0014 START/END`; symbol ID `ic-0014-circle-check`.
+- **Format:** SVG collection
 - **Technical details:** 24 × 24 viewBox; 24 × 24 nominal dimensions; no fill; `currentColor` stroke, width 2; rounded line caps and joins. Rendered in this conversation using the `check-circle-2` alias.
 - **Source / creation:** Original Lucide SVG source from version 0.456.0, retrieved from `lucide-icons/lucide` (`icons/circle-check.svg`) and retained without geometry changes. Selected for the Things to Buy UI concepts in this ChatGPT conversation.
 - **Licence / attribution:** Lucide contributors; ISC License. Full notice: `resources/icons/LUCIDE-LICENSE.txt`. Upstream source: https://github.com/lucide-icons/lucide/tree/0.456.0/icons
-- **Usage notes:** Reusable monochrome vector. In Android, tint the stroke through the vector import or UI theme as appropriate. Preserve the 24 × 24 geometry.
+- **Usage notes:** Extract the `<symbol>` with ID `ic-0014-circle-check` for standalone SVG or Android Vector Drawable use. Preserve its 24 × 24 viewBox and Lucide geometry.
 - **Related assets:** None registered.
 - **Project associations:** Things to Buy.
 
@@ -262,13 +262,13 @@ Registered resources are listed below. New resources are added to their relevant
 - **Status:** Approved
 - **Description:** Lucide outline icon selected for the Things to Buy interface concepts.
 - **Tags:** unchecked, incomplete, item status, lucide, things-to-buy, svg, outline
-- **Repository path:** `resources/icons/svg/circle.svg`
-- **Internal location:** Standalone SVG; complete asset is the entire file.
-- **Format:** SVG
+- **Repository path:** `resources/icons/collections/things-to-buy-icons.svg`
+- **Internal location:** Lines 33–36; markers `ASSET: IC-0015 START/END`; symbol ID `ic-0015-circle`.
+- **Format:** SVG collection
 - **Technical details:** 24 × 24 viewBox; 24 × 24 nominal dimensions; no fill; `currentColor` stroke, width 2; rounded line caps and joins. 
 - **Source / creation:** Original Lucide SVG source from version 0.456.0, retrieved from `lucide-icons/lucide` (`icons/circle.svg`) and retained without geometry changes. Selected for the Things to Buy UI concepts in this ChatGPT conversation.
 - **Licence / attribution:** Lucide contributors; ISC License. Full notice: `resources/icons/LUCIDE-LICENSE.txt`. Upstream source: https://github.com/lucide-icons/lucide/tree/0.456.0/icons
-- **Usage notes:** Reusable monochrome vector. In Android, tint the stroke through the vector import or UI theme as appropriate. Preserve the 24 × 24 geometry.
+- **Usage notes:** Extract the `<symbol>` with ID `ic-0015-circle` for standalone SVG or Android Vector Drawable use. Preserve its 24 × 24 viewBox and Lucide geometry.
 - **Related assets:** None registered.
 - **Project associations:** Things to Buy.
 
@@ -277,13 +277,13 @@ Registered resources are listed below. New resources are added to their relevant
 - **Status:** Approved
 - **Description:** Lucide outline icon selected for the Things to Buy interface concepts.
 - **Tags:** more-vertical, overflow, options, menu, lucide, things-to-buy, svg, outline
-- **Repository path:** `resources/icons/svg/ellipsis-vertical.svg`
-- **Internal location:** Standalone SVG; complete asset is the entire file.
-- **Format:** SVG
+- **Repository path:** `resources/icons/collections/things-to-buy-icons.svg`
+- **Internal location:** Lines 38–43; markers `ASSET: IC-0016 START/END`; symbol ID `ic-0016-ellipsis-vertical`.
+- **Format:** SVG collection
 - **Technical details:** 24 × 24 viewBox; 24 × 24 nominal dimensions; no fill; `currentColor` stroke, width 2; rounded line caps and joins. Rendered in this conversation using the `more-vertical` alias.
 - **Source / creation:** Original Lucide SVG source from version 0.456.0, retrieved from `lucide-icons/lucide` (`icons/ellipsis-vertical.svg`) and retained without geometry changes. Selected for the Things to Buy UI concepts in this ChatGPT conversation.
 - **Licence / attribution:** Lucide contributors; ISC License. Full notice: `resources/icons/LUCIDE-LICENSE.txt`. Upstream source: https://github.com/lucide-icons/lucide/tree/0.456.0/icons
-- **Usage notes:** Reusable monochrome vector. In Android, tint the stroke through the vector import or UI theme as appropriate. Preserve the 24 × 24 geometry.
+- **Usage notes:** Extract the `<symbol>` with ID `ic-0016-ellipsis-vertical` for standalone SVG or Android Vector Drawable use. Preserve its 24 × 24 viewBox and Lucide geometry.
 - **Related assets:** None registered.
 - **Project associations:** Things to Buy.
 
@@ -292,13 +292,13 @@ Registered resources are listed below. New resources are added to their relevant
 - **Status:** Approved
 - **Description:** Lucide outline icon selected for the Things to Buy interface concepts.
 - **Tags:** plus-circle, add, create, new item, lucide, things-to-buy, svg, outline
-- **Repository path:** `resources/icons/svg/circle-plus.svg`
-- **Internal location:** Standalone SVG; complete asset is the entire file.
-- **Format:** SVG
+- **Repository path:** `resources/icons/collections/things-to-buy-icons.svg`
+- **Internal location:** Lines 45–50; markers `ASSET: IC-0017 START/END`; symbol ID `ic-0017-circle-plus`.
+- **Format:** SVG collection
 - **Technical details:** 24 × 24 viewBox; 24 × 24 nominal dimensions; no fill; `currentColor` stroke, width 2; rounded line caps and joins. Rendered in this conversation using the `plus-circle` alias.
 - **Source / creation:** Original Lucide SVG source from version 0.456.0, retrieved from `lucide-icons/lucide` (`icons/circle-plus.svg`) and retained without geometry changes. Selected for the Things to Buy UI concepts in this ChatGPT conversation.
 - **Licence / attribution:** Lucide contributors; ISC License. Full notice: `resources/icons/LUCIDE-LICENSE.txt`. Upstream source: https://github.com/lucide-icons/lucide/tree/0.456.0/icons
-- **Usage notes:** Reusable monochrome vector. In Android, tint the stroke through the vector import or UI theme as appropriate. Preserve the 24 × 24 geometry.
+- **Usage notes:** Extract the `<symbol>` with ID `ic-0017-circle-plus` for standalone SVG or Android Vector Drawable use. Preserve its 24 × 24 viewBox and Lucide geometry.
 - **Related assets:** None registered.
 - **Project associations:** Things to Buy.
 
@@ -307,13 +307,13 @@ Registered resources are listed below. New resources are added to their relevant
 - **Status:** Approved
 - **Description:** Lucide outline icon selected for the Things to Buy interface concepts.
 - **Tags:** search, find, filter, lucide, things-to-buy, svg, outline
-- **Repository path:** `resources/icons/svg/search.svg`
-- **Internal location:** Standalone SVG; complete asset is the entire file.
-- **Format:** SVG
+- **Repository path:** `resources/icons/collections/things-to-buy-icons.svg`
+- **Internal location:** Lines 52–56; markers `ASSET: IC-0018 START/END`; symbol ID `ic-0018-search`.
+- **Format:** SVG collection
 - **Technical details:** 24 × 24 viewBox; 24 × 24 nominal dimensions; no fill; `currentColor` stroke, width 2; rounded line caps and joins. 
 - **Source / creation:** Original Lucide SVG source from version 0.456.0, retrieved from `lucide-icons/lucide` (`icons/search.svg`) and retained without geometry changes. Selected for the Things to Buy UI concepts in this ChatGPT conversation.
 - **Licence / attribution:** Lucide contributors; ISC License. Full notice: `resources/icons/LUCIDE-LICENSE.txt`. Upstream source: https://github.com/lucide-icons/lucide/tree/0.456.0/icons
-- **Usage notes:** Reusable monochrome vector. In Android, tint the stroke through the vector import or UI theme as appropriate. Preserve the 24 × 24 geometry.
+- **Usage notes:** Extract the `<symbol>` with ID `ic-0018-search` for standalone SVG or Android Vector Drawable use. Preserve its 24 × 24 viewBox and Lucide geometry.
 - **Related assets:** None registered.
 - **Project associations:** Things to Buy.
 
@@ -322,13 +322,13 @@ Registered resources are listed below. New resources are added to their relevant
 - **Status:** Approved
 - **Description:** Lucide outline icon selected for the Things to Buy interface concepts.
 - **Tags:** chevron-right, navigation, forward, lucide, things-to-buy, svg, outline
-- **Repository path:** `resources/icons/svg/chevron-right.svg`
-- **Internal location:** Standalone SVG; complete asset is the entire file.
-- **Format:** SVG
+- **Repository path:** `resources/icons/collections/things-to-buy-icons.svg`
+- **Internal location:** Lines 58–61; markers `ASSET: IC-0019 START/END`; symbol ID `ic-0019-chevron-right`.
+- **Format:** SVG collection
 - **Technical details:** 24 × 24 viewBox; 24 × 24 nominal dimensions; no fill; `currentColor` stroke, width 2; rounded line caps and joins. 
 - **Source / creation:** Original Lucide SVG source from version 0.456.0, retrieved from `lucide-icons/lucide` (`icons/chevron-right.svg`) and retained without geometry changes. Selected for the Things to Buy UI concepts in this ChatGPT conversation.
 - **Licence / attribution:** Lucide contributors; ISC License. Full notice: `resources/icons/LUCIDE-LICENSE.txt`. Upstream source: https://github.com/lucide-icons/lucide/tree/0.456.0/icons
-- **Usage notes:** Reusable monochrome vector. In Android, tint the stroke through the vector import or UI theme as appropriate. Preserve the 24 × 24 geometry.
+- **Usage notes:** Extract the `<symbol>` with ID `ic-0019-chevron-right` for standalone SVG or Android Vector Drawable use. Preserve its 24 × 24 viewBox and Lucide geometry.
 - **Related assets:** None registered.
 - **Project associations:** Things to Buy.
 
@@ -337,13 +337,13 @@ Registered resources are listed below. New resources are added to their relevant
 - **Status:** Approved
 - **Description:** Lucide outline icon selected for the Things to Buy interface concepts.
 - **Tags:** copy, duplicate, clone, lucide, things-to-buy, svg, outline
-- **Repository path:** `resources/icons/svg/copy.svg`
-- **Internal location:** Standalone SVG; complete asset is the entire file.
-- **Format:** SVG
+- **Repository path:** `resources/icons/collections/things-to-buy-icons.svg`
+- **Internal location:** Lines 63–67; markers `ASSET: IC-0020 START/END`; symbol ID `ic-0020-copy`.
+- **Format:** SVG collection
 - **Technical details:** 24 × 24 viewBox; 24 × 24 nominal dimensions; no fill; `currentColor` stroke, width 2; rounded line caps and joins. 
 - **Source / creation:** Original Lucide SVG source from version 0.456.0, retrieved from `lucide-icons/lucide` (`icons/copy.svg`) and retained without geometry changes. Selected for the Things to Buy UI concepts in this ChatGPT conversation.
 - **Licence / attribution:** Lucide contributors; ISC License. Full notice: `resources/icons/LUCIDE-LICENSE.txt`. Upstream source: https://github.com/lucide-icons/lucide/tree/0.456.0/icons
-- **Usage notes:** Reusable monochrome vector. In Android, tint the stroke through the vector import or UI theme as appropriate. Preserve the 24 × 24 geometry.
+- **Usage notes:** Extract the `<symbol>` with ID `ic-0020-copy` for standalone SVG or Android Vector Drawable use. Preserve its 24 × 24 viewBox and Lucide geometry.
 - **Related assets:** None registered.
 - **Project associations:** Things to Buy.
 
@@ -352,13 +352,13 @@ Registered resources are listed below. New resources are added to their relevant
 - **Status:** Approved
 - **Description:** Lucide outline icon selected for the Things to Buy interface concepts.
 - **Tags:** calendar-days, date, schedule, lucide, things-to-buy, svg, outline
-- **Repository path:** `resources/icons/svg/calendar-days.svg`
-- **Internal location:** Standalone SVG; complete asset is the entire file.
-- **Format:** SVG
+- **Repository path:** `resources/icons/collections/things-to-buy-icons.svg`
+- **Internal location:** Lines 69–73; markers `ASSET: IC-0021 START/END`; symbol ID `ic-0021-calendar-days`.
+- **Format:** SVG collection
 - **Technical details:** 24 × 24 viewBox; 24 × 24 nominal dimensions; no fill; `currentColor` stroke, width 2; rounded line caps and joins. 
 - **Source / creation:** Original Lucide SVG source from version 0.456.0, retrieved from `lucide-icons/lucide` (`icons/calendar-days.svg`) and retained without geometry changes. Selected for the Things to Buy UI concepts in this ChatGPT conversation.
 - **Licence / attribution:** Lucide contributors; ISC License. Full notice: `resources/icons/LUCIDE-LICENSE.txt`. Upstream source: https://github.com/lucide-icons/lucide/tree/0.456.0/icons
-- **Usage notes:** Reusable monochrome vector. In Android, tint the stroke through the vector import or UI theme as appropriate. Preserve the 24 × 24 geometry.
+- **Usage notes:** Extract the `<symbol>` with ID `ic-0021-calendar-days` for standalone SVG or Android Vector Drawable use. Preserve its 24 × 24 viewBox and Lucide geometry.
 - **Related assets:** None registered.
 - **Project associations:** Things to Buy.
 
@@ -367,13 +367,13 @@ Registered resources are listed below. New resources are added to their relevant
 - **Status:** Approved
 - **Description:** Lucide outline icon selected for the Things to Buy interface concepts.
 - **Tags:** pin, pinned, favourite, keep at top, lucide, things-to-buy, svg, outline
-- **Repository path:** `resources/icons/svg/pin.svg`
-- **Internal location:** Standalone SVG; complete asset is the entire file.
-- **Format:** SVG
+- **Repository path:** `resources/icons/collections/things-to-buy-icons.svg`
+- **Internal location:** Lines 75–78; markers `ASSET: IC-0022 START/END`; symbol ID `ic-0022-pin`.
+- **Format:** SVG collection
 - **Technical details:** 24 × 24 viewBox; 24 × 24 nominal dimensions; no fill; `currentColor` stroke, width 2; rounded line caps and joins. 
 - **Source / creation:** Original Lucide SVG source from version 0.456.0, retrieved from `lucide-icons/lucide` (`icons/pin.svg`) and retained without geometry changes. Selected for the Things to Buy UI concepts in this ChatGPT conversation.
 - **Licence / attribution:** Lucide contributors; ISC License. Full notice: `resources/icons/LUCIDE-LICENSE.txt`. Upstream source: https://github.com/lucide-icons/lucide/tree/0.456.0/icons
-- **Usage notes:** Reusable monochrome vector. In Android, tint the stroke through the vector import or UI theme as appropriate. Preserve the 24 × 24 geometry.
+- **Usage notes:** Extract the `<symbol>` with ID `ic-0022-pin` for standalone SVG or Android Vector Drawable use. Preserve its 24 × 24 viewBox and Lucide geometry.
 - **Related assets:** None registered.
 - **Project associations:** Things to Buy.
 
@@ -382,13 +382,13 @@ Registered resources are listed below. New resources are added to their relevant
 - **Status:** Approved
 - **Description:** Lucide outline icon selected for the Things to Buy interface concepts.
 - **Tags:** undo-2, undo, restore, reverse, lucide, things-to-buy, svg, outline
-- **Repository path:** `resources/icons/svg/undo-2.svg`
-- **Internal location:** Standalone SVG; complete asset is the entire file.
-- **Format:** SVG
+- **Repository path:** `resources/icons/collections/things-to-buy-icons.svg`
+- **Internal location:** Lines 80–83; markers `ASSET: IC-0023 START/END`; symbol ID `ic-0023-undo-2`.
+- **Format:** SVG collection
 - **Technical details:** 24 × 24 viewBox; 24 × 24 nominal dimensions; no fill; `currentColor` stroke, width 2; rounded line caps and joins. 
 - **Source / creation:** Original Lucide SVG source from version 0.456.0, retrieved from `lucide-icons/lucide` (`icons/undo-2.svg`) and retained without geometry changes. Selected for the Things to Buy UI concepts in this ChatGPT conversation.
 - **Licence / attribution:** Lucide contributors; ISC License. Full notice: `resources/icons/LUCIDE-LICENSE.txt`. Upstream source: https://github.com/lucide-icons/lucide/tree/0.456.0/icons
-- **Usage notes:** Reusable monochrome vector. In Android, tint the stroke through the vector import or UI theme as appropriate. Preserve the 24 × 24 geometry.
+- **Usage notes:** Extract the `<symbol>` with ID `ic-0023-undo-2` for standalone SVG or Android Vector Drawable use. Preserve its 24 × 24 viewBox and Lucide geometry.
 - **Related assets:** None registered.
 - **Project associations:** Things to Buy.
 
@@ -397,13 +397,13 @@ Registered resources are listed below. New resources are added to their relevant
 - **Status:** Approved
 - **Description:** Lucide outline icon selected for the Things to Buy interface concepts.
 - **Tags:** shopping-basket, shopping, basket, lucide, things-to-buy, svg, outline
-- **Repository path:** `resources/icons/svg/shopping-basket.svg`
-- **Internal location:** Standalone SVG; complete asset is the entire file.
-- **Format:** SVG
+- **Repository path:** `resources/icons/collections/things-to-buy-icons.svg`
+- **Internal location:** Lines 85–88; markers `ASSET: IC-0024 START/END`; symbol ID `ic-0024-shopping-basket`.
+- **Format:** SVG collection
 - **Technical details:** 24 × 24 viewBox; 24 × 24 nominal dimensions; no fill; `currentColor` stroke, width 2; rounded line caps and joins. 
 - **Source / creation:** Original Lucide SVG source from version 0.456.0, retrieved from `lucide-icons/lucide` (`icons/shopping-basket.svg`) and retained without geometry changes. Selected for the Things to Buy UI concepts in this ChatGPT conversation.
 - **Licence / attribution:** Lucide contributors; ISC License. Full notice: `resources/icons/LUCIDE-LICENSE.txt`. Upstream source: https://github.com/lucide-icons/lucide/tree/0.456.0/icons
-- **Usage notes:** Reusable monochrome vector. In Android, tint the stroke through the vector import or UI theme as appropriate. Preserve the 24 × 24 geometry.
+- **Usage notes:** Extract the `<symbol>` with ID `ic-0024-shopping-basket` for standalone SVG or Android Vector Drawable use. Preserve its 24 × 24 viewBox and Lucide geometry.
 - **Related assets:** None registered.
 - **Project associations:** Things to Buy.
 
@@ -412,13 +412,13 @@ Registered resources are listed below. New resources are added to their relevant
 - **Status:** Approved
 - **Description:** Lucide outline icon selected for the Things to Buy interface concepts.
 - **Tags:** x, close, cancel, dismiss, lucide, things-to-buy, svg, outline
-- **Repository path:** `resources/icons/svg/x.svg`
-- **Internal location:** Standalone SVG; complete asset is the entire file.
-- **Format:** SVG
+- **Repository path:** `resources/icons/collections/things-to-buy-icons.svg`
+- **Internal location:** Lines 90–93; markers `ASSET: IC-0025 START/END`; symbol ID `ic-0025-x`.
+- **Format:** SVG collection
 - **Technical details:** 24 × 24 viewBox; 24 × 24 nominal dimensions; no fill; `currentColor` stroke, width 2; rounded line caps and joins. 
 - **Source / creation:** Original Lucide SVG source from version 0.456.0, retrieved from `lucide-icons/lucide` (`icons/x.svg`) and retained without geometry changes. Selected for the Things to Buy UI concepts in this ChatGPT conversation.
 - **Licence / attribution:** Lucide contributors; ISC License. Full notice: `resources/icons/LUCIDE-LICENSE.txt`. Upstream source: https://github.com/lucide-icons/lucide/tree/0.456.0/icons
-- **Usage notes:** Reusable monochrome vector. In Android, tint the stroke through the vector import or UI theme as appropriate. Preserve the 24 × 24 geometry.
+- **Usage notes:** Extract the `<symbol>` with ID `ic-0025-x` for standalone SVG or Android Vector Drawable use. Preserve its 24 × 24 viewBox and Lucide geometry.
 - **Related assets:** None registered.
 - **Project associations:** Things to Buy.
 
@@ -427,13 +427,13 @@ Registered resources are listed below. New resources are added to their relevant
 - **Status:** Approved
 - **Description:** Lucide outline icon selected for the Things to Buy interface concepts.
 - **Tags:** plus, add, create, lucide, things-to-buy, svg, outline
-- **Repository path:** `resources/icons/svg/plus.svg`
-- **Internal location:** Standalone SVG; complete asset is the entire file.
-- **Format:** SVG
+- **Repository path:** `resources/icons/collections/things-to-buy-icons.svg`
+- **Internal location:** Lines 95–98; markers `ASSET: IC-0026 START/END`; symbol ID `ic-0026-plus`.
+- **Format:** SVG collection
 - **Technical details:** 24 × 24 viewBox; 24 × 24 nominal dimensions; no fill; `currentColor` stroke, width 2; rounded line caps and joins. 
 - **Source / creation:** Original Lucide SVG source from version 0.456.0, retrieved from `lucide-icons/lucide` (`icons/plus.svg`) and retained without geometry changes. Selected for the Things to Buy UI concepts in this ChatGPT conversation.
 - **Licence / attribution:** Lucide contributors; ISC License. Full notice: `resources/icons/LUCIDE-LICENSE.txt`. Upstream source: https://github.com/lucide-icons/lucide/tree/0.456.0/icons
-- **Usage notes:** Reusable monochrome vector. In Android, tint the stroke through the vector import or UI theme as appropriate. Preserve the 24 × 24 geometry.
+- **Usage notes:** Extract the `<symbol>` with ID `ic-0026-plus` for standalone SVG or Android Vector Drawable use. Preserve its 24 × 24 viewBox and Lucide geometry.
 - **Related assets:** None registered.
 - **Project associations:** Things to Buy.
 
@@ -442,13 +442,13 @@ Registered resources are listed below. New resources are added to their relevant
 - **Status:** Approved
 - **Description:** Lucide outline icon selected for the Things to Buy interface concepts.
 - **Tags:** arrow-up-circle, submit, send, add item, lucide, things-to-buy, svg, outline
-- **Repository path:** `resources/icons/svg/circle-arrow-up.svg`
-- **Internal location:** Standalone SVG; complete asset is the entire file.
-- **Format:** SVG
+- **Repository path:** `resources/icons/collections/things-to-buy-icons.svg`
+- **Internal location:** Lines 100–103; markers `ASSET: IC-0027 START/END`; symbol ID `ic-0027-circle-arrow-up`.
+- **Format:** SVG collection
 - **Technical details:** 24 × 24 viewBox; 24 × 24 nominal dimensions; no fill; `currentColor` stroke, width 2; rounded line caps and joins. Rendered in this conversation using the `arrow-up-circle` alias.
 - **Source / creation:** Original Lucide SVG source from version 0.456.0, retrieved from `lucide-icons/lucide` (`icons/circle-arrow-up.svg`) and retained without geometry changes. Selected for the Things to Buy UI concepts in this ChatGPT conversation.
 - **Licence / attribution:** Lucide contributors; ISC License. Full notice: `resources/icons/LUCIDE-LICENSE.txt`. Upstream source: https://github.com/lucide-icons/lucide/tree/0.456.0/icons
-- **Usage notes:** Reusable monochrome vector. In Android, tint the stroke through the vector import or UI theme as appropriate. Preserve the 24 × 24 geometry.
+- **Usage notes:** Extract the `<symbol>` with ID `ic-0027-circle-arrow-up` for standalone SVG or Android Vector Drawable use. Preserve its 24 × 24 viewBox and Lucide geometry.
 - **Related assets:** None registered.
 - **Project associations:** Things to Buy.
 
@@ -457,13 +457,13 @@ Registered resources are listed below. New resources are added to their relevant
 - **Status:** Approved
 - **Description:** Lucide outline icon selected for the Things to Buy interface concepts.
 - **Tags:** trash-2, delete, remove, bin, lucide, things-to-buy, svg, outline
-- **Repository path:** `resources/icons/svg/trash-2.svg`
-- **Internal location:** Standalone SVG; complete asset is the entire file.
-- **Format:** SVG
+- **Repository path:** `resources/icons/collections/things-to-buy-icons.svg`
+- **Internal location:** Lines 105–108; markers `ASSET: IC-0028 START/END`; symbol ID `ic-0028-trash-2`.
+- **Format:** SVG collection
 - **Technical details:** 24 × 24 viewBox; 24 × 24 nominal dimensions; no fill; `currentColor` stroke, width 2; rounded line caps and joins. 
 - **Source / creation:** Original Lucide SVG source from version 0.456.0, retrieved from `lucide-icons/lucide` (`icons/trash-2.svg`) and retained without geometry changes. Selected for the Things to Buy UI concepts in this ChatGPT conversation.
 - **Licence / attribution:** Lucide contributors; ISC License. Full notice: `resources/icons/LUCIDE-LICENSE.txt`. Upstream source: https://github.com/lucide-icons/lucide/tree/0.456.0/icons
-- **Usage notes:** Reusable monochrome vector. In Android, tint the stroke through the vector import or UI theme as appropriate. Preserve the 24 × 24 geometry.
+- **Usage notes:** Extract the `<symbol>` with ID `ic-0028-trash-2` for standalone SVG or Android Vector Drawable use. Preserve its 24 × 24 viewBox and Lucide geometry.
 - **Related assets:** None registered.
 - **Project associations:** Things to Buy.
 
@@ -472,13 +472,13 @@ Registered resources are listed below. New resources are added to their relevant
 - **Status:** Approved
 - **Description:** Lucide outline icon selected for the Things to Buy interface concepts.
 - **Tags:** minus, decrease, decrement, lucide, things-to-buy, svg, outline
-- **Repository path:** `resources/icons/svg/minus.svg`
-- **Internal location:** Standalone SVG; complete asset is the entire file.
-- **Format:** SVG
+- **Repository path:** `resources/icons/collections/things-to-buy-icons.svg`
+- **Internal location:** Lines 110–113; markers `ASSET: IC-0029 START/END`; symbol ID `ic-0029-minus`.
+- **Format:** SVG collection
 - **Technical details:** 24 × 24 viewBox; 24 × 24 nominal dimensions; no fill; `currentColor` stroke, width 2; rounded line caps and joins. 
 - **Source / creation:** Original Lucide SVG source from version 0.456.0, retrieved from `lucide-icons/lucide` (`icons/minus.svg`) and retained without geometry changes. Selected for the Things to Buy UI concepts in this ChatGPT conversation.
 - **Licence / attribution:** Lucide contributors; ISC License. Full notice: `resources/icons/LUCIDE-LICENSE.txt`. Upstream source: https://github.com/lucide-icons/lucide/tree/0.456.0/icons
-- **Usage notes:** Reusable monochrome vector. In Android, tint the stroke through the vector import or UI theme as appropriate. Preserve the 24 × 24 geometry.
+- **Usage notes:** Extract the `<symbol>` with ID `ic-0029-minus` for standalone SVG or Android Vector Drawable use. Preserve its 24 × 24 viewBox and Lucide geometry.
 - **Related assets:** None registered.
 - **Project associations:** Things to Buy.
 
@@ -487,13 +487,13 @@ Registered resources are listed below. New resources are added to their relevant
 - **Status:** Approved
 - **Description:** Lucide outline icon selected for the Things to Buy interface concepts.
 - **Tags:** list, lists, shopping lists, lucide, things-to-buy, svg, outline
-- **Repository path:** `resources/icons/svg/list.svg`
-- **Internal location:** Standalone SVG; complete asset is the entire file.
-- **Format:** SVG
+- **Repository path:** `resources/icons/collections/things-to-buy-icons.svg`
+- **Internal location:** Lines 115–118; markers `ASSET: IC-0030 START/END`; symbol ID `ic-0030-list`.
+- **Format:** SVG collection
 - **Technical details:** 24 × 24 viewBox; 24 × 24 nominal dimensions; no fill; `currentColor` stroke, width 2; rounded line caps and joins. 
 - **Source / creation:** Original Lucide SVG source from version 0.456.0, retrieved from `lucide-icons/lucide` (`icons/list.svg`) and retained without geometry changes. Selected for the Things to Buy UI concepts in this ChatGPT conversation.
 - **Licence / attribution:** Lucide contributors; ISC License. Full notice: `resources/icons/LUCIDE-LICENSE.txt`. Upstream source: https://github.com/lucide-icons/lucide/tree/0.456.0/icons
-- **Usage notes:** Reusable monochrome vector. In Android, tint the stroke through the vector import or UI theme as appropriate. Preserve the 24 × 24 geometry.
+- **Usage notes:** Extract the `<symbol>` with ID `ic-0030-list` for standalone SVG or Android Vector Drawable use. Preserve its 24 × 24 viewBox and Lucide geometry.
 - **Related assets:** None registered.
 - **Project associations:** Things to Buy.
 
