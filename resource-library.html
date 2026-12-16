@@ -54,11 +54,11 @@ body.visual-mode .visual-head .visual-toolbar{flex:0 0 auto}
 #visual-inspector .transform-group .visual-field-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
 #visual-inspector .appearance-group .visual-field-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
 #visual-inspector .geometry-group .visual-field-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-.path-command-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.path-command-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;min-width:0}
 .path-segment{padding:7px}.path-segment h4{margin-bottom:6px}.path-segment .visual-field-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
 .raw-path-details{margin-top:8px;border-top:1px solid var(--line);padding-top:7px}.raw-path-details summary{font-size:10px;color:var(--muted);cursor:pointer}.raw-path-details textarea{margin-top:7px;width:100%;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:5px;padding:7px;font:10px/1.4 var(--mono)}
 @media(max-width:1150px){#visual-inspector{grid-template-columns:1fr}#visual-inspector>.geometry-group{grid-column:auto}.path-command-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:850px){.visual-editor{max-height:none}.path-command-list{grid-template-columns:1fr}.#visual-inspector .transform-group .visual-field-grid,#visual-inspector .appearance-group .visual-field-grid,#visual-inspector .geometry-group .visual-field-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:850px){.visual-editor{max-height:none}.path-command-list{grid-template-columns:1fr}#visual-inspector .transform-group .visual-field-grid,#visual-inspector .appearance-group .visual-field-grid,#visual-inspector .geometry-group .visual-field-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 </style>
 </head>
@@ -199,14 +199,14 @@ function pathTokenModel(d){
 function pathCommandControls(d){
  const model=pathTokenModel(d);
  if(!model.segments.length)return '<div class="visual-help">This path format could not be broken into editable commands. Use Code mode for this path.</div>';
- return '<div>'+model.segments.map((seg,i)=>seg.values.length?'<div class="visual-group path-segment"><h4>Path segment '+(i+1)+' · '+esc(seg.cmd)+'</h4><div class="visual-field-grid">'+seg.values.map((v,j)=>'<div class="visual-field"><label>'+esc(seg.labels[j]||('Value '+(j+1)))+'</label><input type="number" step="0.1" data-path-token="'+(seg.index+j)+'" value="'+esc(v)+'"></div>').join('')+'</div></div>':'').join('')+'</div>';
+ return '<div class="path-command-list">'+model.segments.map((seg,i)=>seg.values.length?'<div class="visual-group path-segment"><h4>Path segment '+(i+1)+' · '+esc(seg.cmd)+'</h4><div class="visual-field-grid">'+seg.values.map((v,j)=>'<div class="visual-field"><label>'+esc(seg.labels[j]||('Value '+(j+1)))+'</label><input type="number" step="0.1" data-path-token="'+(seg.index+j)+'" value="'+esc(v)+'"></div>').join('')+'</div></div>':'').join('')+'</div>';
 }
 
 function renderVisualEditor(){
  const doc=parseSvg(),nodes=drawableNodes(doc),layers=$("visual-layers"),ins=$("visual-inspector");if(!layers||!ins)return;
  if(!nodes.length){layers.innerHTML='<div class="visual-empty">No editable vector shapes were found. This SVG may use embedded images, symbols or external references.</div>';ins.innerHTML="";return;}
  if(state.selectedElement>=nodes.length)state.selectedElement=0;
- layers.innerHTML=nodes.map((el,i)=>{const tag=el.tagName.toLowerCase(),pathModel=tag==="path"?pathTokenModel(el.getAttribute("d")||""):null;const summary=pathModel?pathModel.segments.map(x=>x.cmd).join(" → "):tag;const label=tag==="path"?"Path "+(nodes.slice(0,i+1).filter(x=>x.tagName.toLowerCase()==="path").length):tag.charAt(0).toUpperCase()+tag.slice(1);return '<button type="button" class="visual-layer '+(i===state.selectedElement?"active":"")+'" data-layer="'+i+'" title="'+esc(label+" · "+summary)+'">'+(i+1)+'. '+esc(label)+(el.id?' · #'+esc(el.id):'')+(pathModel?' · '+pathModel.segments.length+' cmds':'')+'</button>';}).join("");
+ layers.innerHTML=nodes.map((el,i)=>{const tag=el.tagName.toLowerCase();const label=tag==="path"?"Path "+(nodes.slice(0,i+1).filter(x=>x.tagName.toLowerCase()==="path").length):tag.charAt(0).toUpperCase()+tag.slice(1);return '<button type="button" class="visual-layer '+(i===state.selectedElement?"active":"")+'" data-layer="'+i+'">'+esc(label)+'</button>';}).join("");
  const el=nodes[state.selectedElement],tag=el.tagName;
  let geometry="";
  const attrs={path:[],circle:["cx","cy","r"],ellipse:["cx","cy","rx","ry"],rect:["x","y","width","height","rx","ry"],line:["x1","y1","x2","y2"],polyline:[],polygon:[]};
@@ -215,7 +215,7 @@ function renderVisualEditor(){
  else geometry=attrs[tag].map(a=>numField(({cx:"Center X",cy:"Center Y",r:"Radius",rx:"Horizontal radius",ry:"Vertical radius",x:"Left position",y:"Top position",width:"Width",height:"Height",x1:"Start X",y1:"Start Y",x2:"End X",y2:"End Y"})[a]||a,a,el,"0.1")).join("");
  const styles=colorField("Fill colour","fill",el)+colorField("Outline colour","stroke",el)+numField("Outline thickness","stroke-width",el,"0.1")+numField("Opacity (0–1)","opacity",el,"0.05");
  const transform='<div class="visual-group"><h4>Position and size</h4><div class="visual-field-grid">'+numField("Move X","data-ui-x",el)+numField("Move Y","data-ui-y",el)+numField("Scale X","data-ui-sx",el,"0.05")+numField("Scale Y","data-ui-sy",el,"0.05")+numField("Rotation (degrees)","data-ui-rotate",el)+'</div><div class="visual-help">These controls apply an overall transform without rewriting the shape itself.</div></div>';
- ins.innerHTML=transform.replace('class="visual-group"','class="visual-group transform-group"')+'<div class="visual-group geometry-group"><h4>Shape geometry · '+esc(tag)+'</h4><div class="visual-field-grid">'+geometry+'</div><div class="visual-help">Change the selected shape here; the preview updates after you finish editing a value.</div></div><div class="visual-group appearance-group"><h4>Colour and appearance</h4><div class="visual-field-grid">'+styles+'</div></div>';
+ const geometryContent=tag==="path"?geometry:'<div class="visual-field-grid">'+geometry+'</div>';ins.innerHTML=transform.replace('class="visual-group"','class="visual-group transform-group"')+'<div class="visual-group geometry-group"><h4>Shape geometry · '+esc(tag)+'</h4>'+geometryContent+'<div class="visual-help">Change the selected shape here; the preview updates after you finish editing a value.</div></div><div class="visual-group appearance-group"><h4>Colour and appearance</h4><div class="visual-field-grid">'+styles+'</div></div>';
 }
 function applyVisualField(input){
  const attr=input.dataset.attr;if(!attr)return;
