@@ -512,6 +512,37 @@ Registered resources are listed below. New resources are added to their relevant
 - **Related assets:** IC-0011 — Lucide Shopping Cart.
 - **Project associations:** Things to Buy.
 
+
+### IC-0032 — KeyStore Generator A-Lock (Initial, Left-Facing Key)
+
+- **Status:** Superseded
+- **Description:** Initial custom KeyStore Generator launcher mark. The capital A forms the padlock body, with the first key orientation extending from the keyhole area toward the left.
+- **Tags:** key-store-generator, keystore, launcher-icon, app-icon, padlock, letter-a, key, android, vector-drawable, initial-design
+- **Repository path:** `resources/projects/key-store-generator/icons/keystore-generator-icons.txt`
+- **Internal location:** Lines 3–24; bundle resource ID `IC-0032`; `RESOURCE` / `BEGIN-CONTENT` / `END-CONTENT` boundaries.
+- **Format:** Android Vector Drawable XML, stored in a neutral mixed-format text bundle.
+- **Technical details:** 108dp × 108dp; 108 × 108 viewport. Deep-green background (`#071D13`, with `#0B2A1C` overlay), off-white A/lock body (`#EAF5EE`), green lock-base/key details (`#176B48`, `#48D995`). The A's triangular counter and the dark integrated keyhole overlap form the distinctive lock identity.
+- **Source / creation:** Exact drawable source from KeyStore Generator commit `db0c1a1b1f662a2f88ff5a304000a5be90af7c9f` (2026-12-16). Original vector geometry authored in this ChatGPT project; preserved without redrawing.
+- **Licence / attribution:** Original conversational artwork; no external source or separate licence specified.
+- **Usage notes:** Historical first A-shaped padlock version. Retain for comparison; use IC-0033 for the current app icon.
+- **Related assets:** IC-0033 — KeyStore Generator A-Lock (Final, Right-Facing Key).
+- **Project associations:** KeyStore Generator Android app.
+
+### IC-0033 — KeyStore Generator A-Lock (Final, Right-Facing Key)
+
+- **Status:** Approved
+- **Description:** Final custom KeyStore Generator launcher mark. The capital A itself forms the padlock; the horizontal key is mirrored, centred on the keyhole, and extends toward the right edge.
+- **Tags:** key-store-generator, keystore, launcher-icon, app-icon, padlock, letter-a, key, mirrored-key, green, android, vector-drawable, approved
+- **Repository path:** `resources/projects/key-store-generator/icons/keystore-generator-icons.txt`
+- **Internal location:** Lines 26–51; bundle resource ID `IC-0033`; `RESOURCE` / `BEGIN-CONTENT` / `END-CONTENT` boundaries.
+- **Format:** Android Vector Drawable XML, stored in a neutral mixed-format text bundle.
+- **Technical details:** 108dp × 108dp; 108 × 108 viewport. Deep-green background (`#071D13`, with `#0B2A1C` overlay), off-white A/lock body (`#EAF5EE`), darker green base (`#176B48`), bright green details/key (`#48D995`). The key teeth meet the keyhole from the right; its bow is centred near x=97 and reaches x=107, nearly to the viewport's right edge. The distinctive overlapping keyhole silhouette is intentionally preserved.
+- **Source / creation:** Exact drawable source from KeyStore Generator commit `6f845d287c4f30b515ab00c914c6aea7cadbf25a`, retained unchanged in the current app icon at commit `5d08cdda23f3df3d2f5236e3df909b82590a59d4`. Original vector artwork authored and refined in this ChatGPT project.
+- **Licence / attribution:** Original conversational artwork; no external source or separate licence specified.
+- **Usage notes:** Current approved launcher icon. The identical final drawable is used at `app/src/main/res/drawable/ic_keystore_generator.xml` in the KeyStore Generator repository. Preserve the A-shaped lock, unusual keyhole silhouette, key alignment, and right-edge extension.
+- **Related assets:** IC-0032 — KeyStore Generator A-Lock (Initial, Left-Facing Key).
+- **Project associations:** KeyStore Generator Android app.
+
 ## Background assets
 
 _No registered background assets yet._
