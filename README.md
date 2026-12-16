@@ -94,31 +94,50 @@ For standalone icons, this is the normal choice.
 
 ### B. A collection file — for genuinely related sets
 
-A collection file is appropriate when several resources are designed and maintained together, such as a coordinated toolbar icon set, a family of status symbols, or a sprite sheet with a common layout.
+A collection file is appropriate when several resources are designed and maintained together, such as a coordinated toolbar icon set, a family of status symbols, or a sprite sheet with a common layout. Use a collection when the submission is genuinely a set; do not combine unrelated standalone resources merely to reduce file count.
 
-Do not use a collection simply to reduce the number of files.
+**Mixed-format text drawable collections use the neutral `.txt` bundle format.** The file is a container, not a claim about the format of its contents. Every item declares its own native format. SVG remains SVG, Android Vector Drawable remains Android Vector Drawable XML, and other supported text-based drawable formats identify themselves explicitly.
 
-Requirements for a collection:
-1. Give the collection a clear, descriptive filename.
-2. Add a stable asset marker around every independently retrievable item.
-3. Give every item its own permanent asset ID.
-4. Create a separate catalogue entry for every item.
-5. Record the collection file path and the item's exact line range or element identifier in the catalogue.
-6. When the collection file changes, refresh all affected line ranges in the catalogue.
+Required bundle structure:
 
-For text-based SVG/XML/code collections, use markers such as:
+```text
+RESOURCE-BUNDLE: 1
 
-```xml
-<!-- ASSET: IC-0001 START | Reset -->
-...the complete source for this icon...
-<!-- ASSET: IC-0001 END -->
+RESOURCE: IC-0001
+NAME: Mouse
+FORMAT: SVG
+BEGIN-CONTENT
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  ...
+</svg>
+END-CONTENT
 
-<!-- ASSET: IC-0002 START | Save -->
-...the complete source for this icon...
-<!-- ASSET: IC-0002 END -->
+RESOURCE: IC-0002
+NAME: Reset
+FORMAT: ANDROID-VECTOR-DRAWABLE
+BEGIN-CONTENT
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp"
+    android:viewportWidth="24" android:viewportHeight="24">
+  ...
+</vector>
+END-CONTENT
 ```
 
-The markers are examples. Use syntax valid for the file format. Never insert XML comments into a format that does not support them. For formats without useful line-based boundaries, record a stable internal element/layer/frame identifier and any other locator needed to extract the item.
+Bundle rules:
+1. Use a descriptive collection/project filename, such as `things-to-buy.txt`; never name a collection after only one contained icon.
+2. Start with `RESOURCE-BUNDLE: 1` so the viewer can identify the bundle format.
+3. Give every contained item its permanent asset ID, display name, and explicit `FORMAT` value.
+4. Enclose each complete native source between `BEGIN-CONTENT` and `END-CONTENT`. Do not rewrite or translate the source merely to fit the bundle.
+5. Use stable, unique resource IDs and one separate catalogue entry per contained item.
+6. Catalogue each item's bundle path, exact line range, and bundle resource ID.
+7. Do not put binary data such as PNG/JPG bytes into this text bundle. Store binary assets as normal files with their genuine extensions.
+8. Preserve the format declaration and content boundaries exactly; do not nest or invent delimiters inside the payload.
+9. When a bundle changes, refresh the line ranges for every affected catalogue entry.
+
+This neutral bundle convention allows different drawable formats to coexist without mislabelling the entire collection. The viewer must read each item's `FORMAT` and render/convert only the selected item's content. It must never modify the original bundle.
+
+Legacy collections already stored as SVG or XML are retained as-is until deliberately migrated. Do not convert or rename existing files as part of an unrelated resource submission.
 
 ### C. Project-specific resource bundles
 
@@ -144,11 +163,11 @@ If an asset is both project-specific and broadly reusable, store the canonical s
 
 ### File and folder names
 
-- Use lowercase kebab-case for new filenames and directory names.
-- Use a descriptive name that identifies the resource.
-- Include the format extension, such as `.svg`, `.xml`, or `.png`.
-- Avoid vague names such as `new.svg`, `final2.svg`, or `icon-latest.svg`.
-- Do not encode temporary dates or personal notes in the filename.
+- Use lowercase kebab-case for directory names and descriptive collection names.
+- **Standalone resources:** use a timestamp-first filename so repeated names never collide. Use UTC in the fixed format `YYYYMMDDTHHmmssZ (description).ext`, for example `20261216T143025Z (mouse).svg` or `20261216T143025Z (save).xml`. Keep the resource's real native extension. Use a short identifying description in parentheses. If two files are created in the same second, append `-01`, `-02`, etc. before the description only to resolve that actual collision.
+- **Collections:** name the file after the project or coherent collection, not after an individual icon. Use the neutral `.txt` extension for mixed-format text-based drawable bundles, for example `things-to-buy.txt`. A collection name identifies the group; each contained resource has its own ID and name.
+- Never assign `.svg` or `.xml` to a mixed-format collection. A container extension must not falsely imply that every item inside uses the same format.
+- Binary resources such as PNG and JPG keep their genuine format extensions and are stored as individual binary files unless a suitable binary collection format is deliberately documented.
 
 ### Asset IDs
 
@@ -218,7 +237,7 @@ Follow this sequence every time a resource is approved for the library:
 
 1. **Check for duplicates.** Search CATALOG.md by name, ID, tags, and related terms. Reuse an existing entry if the exact asset is already present; do not create a duplicate just because it is requested again.
 2. **Choose the category.** Use an existing category folder where possible. Create a new category only when there is a real resource to put in it.
-3. **Choose the storage method.** Use one file per independent resource by default; use a collection for a coherent set; use a project folder for a genuinely project-specific bundle.
+3. **Choose the storage method.** If the submission is one independent resource, save it as an individually named file using the UTC timestamp-first convention (preserving its genuine extension). If it is a coordinated collection/project set, save it in one descriptively named collection bundle using `.txt` for mixed-format text drawables, with each item declaring its own format. Use a project folder only when a genuinely project-specific bundle needs its own folder.
 4. **Assign a permanent ID.** Check the catalogue and assign the next unused ID in that category.
 5. **Save the original source.** Store the complete usable source, not just a screenshot or preview, whenever source is available.
 6. **Add useful supporting files.** Add exports/previews only when they help retrieval or use. Keep them associated with the same asset ID when they are representations of the same asset.
