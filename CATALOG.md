@@ -569,17 +569,19 @@ Copy the appropriate template into its category section. Replace every placehold
 - **Status:** Approved
 - **Description:** What this individual item represents.
 - **Tags:** tag-one, tag-two, synonym
-- **Repository path:** `resources/icons/collections/collection-name.svg`
-- **Internal location:** Lines 25–48; markers `ASSET: IC-0002 START/END`; element ID if present.
-- **Format:** SVG (collection source)
+- **Repository path:** `resources/icons/collections/collection-name.txt`
+- **Internal location:** Lines 25–48; bundle marker `RESOURCE: IC-0002`.
+- **Format:** SVG (item format; stored inside a mixed-format text bundle)
 - **Technical details:** Per-item dimensions/viewBox/colour as applicable.
 - **Source / creation:** Original source or how it was created.
 - **Licence / attribution:** Known licence or verification note.
-- **Usage notes:** Exact extraction instructions, if needed.
+- **Usage notes:** Extract the content between this resource's `BEGIN-CONTENT` and `END-CONTENT` markers; interpret it using the declared item format.
 - **Related assets:** Other IDs in the same collection.
 - **Project associations:** None, or project names.
 ```
 
+**Important:** The catalogue's `Format` field describes the individual resource, not the container file. The repository path ending in `.txt` identifies the neutral collection bundle. Each item must record its own declared format and exact internal locator.
+ 
 ### Binary resource template
 
 For binary files, line numbers do not apply. Record the exact path and useful file metadata instead.
