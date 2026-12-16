@@ -58,8 +58,8 @@ These are extension examples, not a requirement to create every directory now.
 
 - `resources/icons/svg/`: individual, scalable SVG icon source files.
 - `resources/icons/android-vector/`: individual Android Vector Drawable XML files.
-- `resources/icons/png/`: raster icon assets and exported PNG variants.
-- `resources/icons/collections/`: source files that intentionally contain a related set of multiple icons. Every icon in a collection still receives its own catalogue entry.
+- `resources/icons/png/`: individual raster icon assets and raster exports.
+- `resources/icons/collections/`: coherent collections, including vector collections, neutral text bundles, and raster sprite sheets/contact sheets. Every independently retrievable item in a collection still receives its own catalogue entry.
 - `resources/projects/<project-name>/`: optional project-specific bundles when a resource belongs to a particular project or was delivered as a coordinated project asset set. Shared, generally reusable assets should remain in their normal category folders.
 
 ## 3. Visual browser
@@ -167,7 +167,7 @@ If an asset is both project-specific and broadly reusable, store the canonical s
 - **Standalone resources:** use a timestamp-first filename so repeated names never collide. Use UTC in the fixed format `YYYYMMDDTHHmmssZ (description).ext`, for example `20261216T143025Z (mouse).svg` or `20261216T143025Z (save).xml`. Keep the resource's real native extension. Use a short identifying description in parentheses. If two files are created in the same second, append `-01`, `-02`, etc. before the description only to resolve that actual collision.
 - **Collections:** name the file after the project or coherent collection, not after an individual icon. Use the neutral `.txt` extension for mixed-format text-based drawable bundles, for example `things-to-buy.txt`. A collection name identifies the group; each contained resource has its own ID and name.
 - Never assign `.svg` or `.xml` to a mixed-format collection. A container extension must not falsely imply that every item inside uses the same format.
-- Binary resources such as PNG and JPG keep their genuine format extensions and are stored as individual binary files unless a suitable binary collection format is deliberately documented.
+- Binary resources such as PNG, JPG, WebP, and GIF keep their genuine format extensions. They may be standalone resources or collections. A single image file can contain multiple independently retrievable icons, illustrations, tiles, or other assets; in that case preserve the original image as one collection source and register each item separately in the catalogue. Do not force raster collections into the text-bundle format.
 
 ### Asset IDs
 
@@ -207,7 +207,7 @@ Every entry must provide enough information to retrieve the exact resource witho
 - Status (for example Approved, Experimental, or Deprecated).
 - Tags and useful search terms.
 - Exact repository-relative file path for every stored representation.
-- For a multi-item file: the exact line range and stable start/end markers, element ID, layer, frame, or other internal locator.
+- For a multi-item file: the exact line range and stable start/end markers, element ID, layer, frame, sprite index, or other internal locator. For raster collections, record pixel crop coordinates and source image dimensions.
 - Format and relevant dimensions/technical details.
 - Source/creation information, licence/attribution status, and usage notes when known.
 - Related assets or project associations where useful.
@@ -223,7 +223,7 @@ Line numbers are useful retrieval coordinates, but they can change when a file i
 
 For a standalone one-icon file, the path alone is normally sufficient; include line ranges when they make extraction easier. For a collection, internal location information is mandatory.
 
-For binary files such as PNG, line numbers do not apply. Record the exact file path and useful metadata instead.
+For binary files such as PNG/JPG, line numbers do not apply. For a standalone image, record the exact file path and useful metadata. For an image collection, record the source image dimensions and each item's crop rectangle using source-pixel coordinates with origin (0,0) at the top-left: `x`, `y`, `width`, and `height`. Coordinates describe the rectangle to crop from the original image; use half-open bounds (`x` through `x + width`, `y` through `y + height`). Do not crop or rewrite the original collection image merely to catalogue its individual items. If the image contains transparent padding or irregularly shaped artwork, the rectangle may include that padding; describe any relevant trim/transparent margin in Technical details.
 
 ### Adding an entry
 
