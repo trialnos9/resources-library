@@ -571,6 +571,7 @@ Copy the appropriate template into its category section. Replace every placehold
 - **Tags:** tag-one, tag-two, synonym
 - **Repository path:** `resources/icons/collections/collection-name.txt`
 - **Internal location:** Lines 25–48; bundle marker `RESOURCE: IC-0002`.
+- **Image region:** Not applicable to text/vector bundles; use only for raster image collections.
 - **Format:** SVG (item format; stored inside a mixed-format text bundle)
 - **Technical details:** Per-item dimensions/viewBox/colour as applicable.
 - **Source / creation:** Original source or how it was created.
@@ -584,7 +585,7 @@ Copy the appropriate template into its category section. Replace every placehold
  
 ### Binary resource template
 
-For binary files, line numbers do not apply. Record the exact path and useful file metadata instead.
+For binary files, line numbers do not apply. Record the exact path and useful file metadata instead. For each item inside a raster collection, add an **Image region** field with the crop rectangle in source-image pixels (`x`, `y`, `width`, `height`), measured from the top-left origin. Also record the full source image dimensions in Technical details. Use one catalogue entry and permanent ID per independently retrievable item, even though several entries may point to the same image file.
 
 ```markdown
 ### BG-0001 — Resource name
@@ -593,7 +594,8 @@ For binary files, line numbers do not apply. Record the exact path and useful fi
 - **Description:** What it contains and intended use.
 - **Tags:** tag-one, tag-two
 - **Repository path:** `resources/backgrounds/resource-name.png`
-- **Internal location:** Binary file; no line range.
+- **Internal location:** Binary file; no line range. For a collection image, record the exact source-pixel crop rectangle: `x=0, y=0, width=128, height=128` (origin at top-left; width/height are pixel extents).
+- **Image region:** `x=0, y=0, width=128, height=128` (omit for a standalone image; required for each item inside a raster collection).
 - **Format:** PNG
 - **Technical details:** Pixel dimensions, colour profile if known, transparency, file size.
 - **Source / creation:** Original source or how it was created.
