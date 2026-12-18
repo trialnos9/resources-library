@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="930" height="1074" viewBox="0 0 930 1074">
+<title>Bangla glyph collection preview</title>
+<desc>All Bengali dependent vowel signs, selected signs, reph, phala and conjunct examples in one view. Visual review sheet.</desc>
+<style>
+.heading{font: bold 18px sans-serif;fill:#222}
+.glyph{font: 36px "Noto Sans Bengali","Nirmala UI",sans-serif;fill:#111}
+</style>
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="24" y="34" style="font:bold 23px sans-serif;fill:#111">BanglaBoard — Experimental Glyph Collection</text>
+<text x="24" y="70" class="heading">Vowel signs (কার)</text>
+<rect x="24" y="88" width="98" height="62" rx="8" fill="#dcecff" stroke="#c9c9c9"/>
+<text x="73" y="131" class="glyph" text-anchor="middle">া</text>
+<rect x="136" y="88" width="98" height="62" rx="8" fill="#dcecff" stroke="#c9c9c9"/>
+<text x="185" y="131" class="glyph" text-anchor="middle">ি</text>
+<rect x="248" y="88" width="98" height="62" rx="8" fill="#dcecff" stroke="#c9c9c9"/>
+<text x="297" y="131" class="glyph" text-anchor="middle">ী</text>
+<rect x="360" y="88" width="98" height="62" rx="8" fill="#dcecff" stroke="#c9c9c9"/>
+<text x="409" y="131" class="glyph" text-anchor="middle">ু</text>
+<rect x="472" y="88" width="98" height="62" rx="8" fill="#dcecff" stroke="#c9c9c9"/>
+<text x="521" y="131" class="glyph" text-anchor="middle">ূ</text>
+<rect x="584" y="88" width="98" height="62" rx="8" fill="#dcecff" stroke="#c9c9c9"/>
+<text x="633" y="131" class="glyph" text-anchor="middle">ৃ</text>
+<rect x="696" y="88" width="98" height="62" rx="8" fill="#dcecff" stroke="#c9c9c9"/>
+<text x="745" y="131" class="glyph" text-anchor="middle">ে</text>
+<rect x="808" y="88" width="98" height="62" rx="8" fill="#dcecff" stroke="#c9c9c9"/>
+<text x="857" y="131" class="glyph" text-anchor="middle">ৈ</text>
+<rect x="24" y="164" width="98" height="62" rx="8" fill="#dcecff" stroke="#c9c9c9"/>
+<text x="73" y="207" class="glyph" text-anchor="middle">ো</text>
+<rect x="136" y="164" width="98" height="62" rx="8" fill="#dcecff" stroke="#c9c9c9"/>
+<text x="185" y="207" class="glyph" text-anchor="middle">ৌ</text>
+<text x="24" y="266" class="heading">Other signs</text>
+<rect x="24" y="284" width="98" height="62" rx="8" fill="#e9e1ff" stroke="#c9c9c9"/>
+<text x="73" y="327" class="glyph" text-anchor="middle">্</text>
+<rect x="136" y="284" width="98" height="62" rx="8" fill="#e9e1ff" stroke="#c9c9c9"/>
+<text x="185" y="327" class="glyph" text-anchor="middle">ং</text>
+<rect x="248" y="284" width="98" height="62" rx="8" fill="#e9e1ff" stroke="#c9c9c9"/>
+<text x="297" y="327" class="glyph" text-anchor="middle">ঃ</text>
+<rect x="360" y="284" width="98" height="62" rx="8" fill="#e9e1ff" stroke="#c9c9c9"/>
+<text x="409" y="327" class="glyph" text-anchor="middle">ঁ</text>
+<rect x="472" y="284" width="98" height="62" rx="8" fill="#e9e1ff" stroke="#c9c9c9"/>
+<text x="521" y="327" class="glyph" text-anchor="middle">়</text>
+<rect x="584" y="284" width="98" height="62" rx="8" fill="#e9e1ff" stroke="#c9c9c9"/>
+<text x="633" y="327" class="glyph" text-anchor="middle">ঽ</text>
+<text x="24" y="386" class="heading">Reph / রেফ</text>
+<rect x="24" y="404" width="98" height="62" rx="8" fill="#ffe7d6" stroke="#c9c9c9"/>
+<text x="73" y="447" class="glyph" text-anchor="middle">র্ক</text>
+<rect x="136" y="404" width="98" height="62" rx="8" fill="#ffe7d6" stroke="#c9c9c9"/>
+<text x="185" y="447" class="glyph" text-anchor="middle">র্ত</text>
+<text x="24" y="506" class="heading">Rakar / র-ফলা</text>
+<rect x="24" y="524" width="98" height="62" rx="8" fill="#e3f3df" stroke="#c9c9c9"/>
+<text x="73" y="567" class="glyph" text-anchor="middle">ক্র</text>
+<rect x="136" y="524" width="98" height="62" rx="8" fill="#e3f3df" stroke="#c9c9c9"/>
+<text x="185" y="567" class="glyph" text-anchor="middle">ত্র</text>
+<text x="24" y="626" class="heading">Yaphala / য-ফলা</text>
+<rect x="24" y="644" width="98" height="62" rx="8" fill="#fbe2ec" stroke="#c9c9c9"/>
+<text x="73" y="687" class="glyph" text-anchor="middle">ক্য</text>
+<rect x="136" y="644" width="98" height="62" rx="8" fill="#fbe2ec" stroke="#c9c9c9"/>
+<text x="185" y="687" class="glyph" text-anchor="middle">ব্য</text>
+<text x="24" y="746" class="heading">Baphala / ব-ফলা</text>
+<rect x="24" y="764" width="98" height="62" rx="8" fill="#e5eff0" stroke="#c9c9c9"/>
+<text x="73" y="807" class="glyph" text-anchor="middle">স্ব</text>
+<rect x="136" y="764" width="98" height="62" rx="8" fill="#e5eff0" stroke="#c9c9c9"/>
+<text x="185" y="807" class="glyph" text-anchor="middle">দ্ব</text>
+<text x="24" y="866" class="heading">Conjunct samples</text>
+<rect x="24" y="884" width="98" height="62" rx="8" fill="#f4edcf" stroke="#c9c9c9"/>
+<text x="73" y="927" class="glyph" text-anchor="middle">ত্ম</text>
+<rect x="136" y="884" width="98" height="62" rx="8" fill="#f4edcf" stroke="#c9c9c9"/>
+<text x="185" y="927" class="glyph" text-anchor="middle">ক্ষ</text>
+<rect x="248" y="884" width="98" height="62" rx="8" fill="#f4edcf" stroke="#c9c9c9"/>
+<text x="297" y="927" class="glyph" text-anchor="middle">জ্ঞ</text>
+<rect x="360" y="884" width="98" height="62" rx="8" fill="#f4edcf" stroke="#c9c9c9"/>
+<text x="409" y="927" class="glyph" text-anchor="middle">শ্র</text>
+<rect x="472" y="884" width="98" height="62" rx="8" fill="#f4edcf" stroke="#c9c9c9"/>
+<text x="521" y="927" class="glyph" text-anchor="middle">স্ত</text>
+<rect x="584" y="884" width="98" height="62" rx="8" fill="#f4edcf" stroke="#c9c9c9"/>
+<text x="633" y="927" class="glyph" text-anchor="middle">ন্দ</text>
+<rect x="696" y="884" width="98" height="62" rx="8" fill="#f4edcf" stroke="#c9c9c9"/>
+<text x="745" y="927" class="glyph" text-anchor="middle">ঙ্গ</text>
+<rect x="808" y="884" width="98" height="62" rx="8" fill="#f4edcf" stroke="#c9c9c9"/>
+<text x="857" y="927" class="glyph" text-anchor="middle">ঙ্ক</text>
+<rect x="24" y="960" width="98" height="62" rx="8" fill="#f4edcf" stroke="#c9c9c9"/>
+<text x="73" y="1003" class="glyph" text-anchor="middle">ঞ্চ</text>
+<rect x="136" y="960" width="98" height="62" rx="8" fill="#f4edcf" stroke="#c9c9c9"/>
+<text x="185" y="1003" class="glyph" text-anchor="middle">ঞ্জ</text>
+<rect x="248" y="960" width="98" height="62" rx="8" fill="#f4edcf" stroke="#c9c9c9"/>
+<text x="297" y="1003" class="glyph" text-anchor="middle">হ্ম</text>
+<rect x="360" y="960" width="98" height="62" rx="8" fill="#f4edcf" stroke="#c9c9c9"/>
+<text x="409" y="1003" class="glyph" text-anchor="middle">স্ম</text>
+<rect x="472" y="960" width="98" height="62" rx="8" fill="#f4edcf" stroke="#c9c9c9"/>
+<text x="521" y="1003" class="glyph" text-anchor="middle">ধ্ব</text>
+<rect x="584" y="960" width="98" height="62" rx="8" fill="#f4edcf" stroke="#c9c9c9"/>
+<text x="633" y="1003" class="glyph" text-anchor="middle">গ্ন</text>
+</svg>
