@@ -1,0 +1,238 @@
+{
+  "title": "Bangla key-label glyph experiment",
+  "status": "experimental",
+  "source_font": "Noto Sans Bengali Regular",
+  "vector_file_in_package": "glyphs.svg",
+  "preview_file_in_package": "preview.svg",
+  "rule": "SVG paths are display-only. Key presses must emit the Unicode sequence listed for each item.",
+  "items": [
+    {
+      "id": "bn-vs-aa",
+      "display": "া",
+      "kind": "vowel-sign",
+      "unicode": "U+09BE"
+    },
+    {
+      "id": "bn-vs-i",
+      "display": "ি",
+      "kind": "vowel-sign",
+      "unicode": "U+09BF"
+    },
+    {
+      "id": "bn-vs-ii",
+      "display": "ী",
+      "kind": "vowel-sign",
+      "unicode": "U+09C0"
+    },
+    {
+      "id": "bn-vs-u",
+      "display": "ু",
+      "kind": "vowel-sign",
+      "unicode": "U+09C1"
+    },
+    {
+      "id": "bn-vs-uu",
+      "display": "ূ",
+      "kind": "vowel-sign",
+      "unicode": "U+09C2"
+    },
+    {
+      "id": "bn-vs-vocalic-r",
+      "display": "ৃ",
+      "kind": "vowel-sign",
+      "unicode": "U+09C3"
+    },
+    {
+      "id": "bn-vs-e",
+      "display": "ে",
+      "kind": "vowel-sign",
+      "unicode": "U+09C7"
+    },
+    {
+      "id": "bn-vs-ai",
+      "display": "ৈ",
+      "kind": "vowel-sign",
+      "unicode": "U+09C8"
+    },
+    {
+      "id": "bn-vs-o",
+      "display": "ো",
+      "kind": "vowel-sign",
+      "unicode": "U+09CB"
+    },
+    {
+      "id": "bn-vs-au",
+      "display": "ৌ",
+      "kind": "vowel-sign",
+      "unicode": "U+09CC"
+    },
+    {
+      "id": "bn-virama",
+      "display": "্",
+      "kind": "virama",
+      "unicode": "U+09CD"
+    },
+    {
+      "id": "bn-anusvara",
+      "display": "ং",
+      "kind": "other-sign",
+      "unicode": "U+0982"
+    },
+    {
+      "id": "bn-visarga",
+      "display": "ঃ",
+      "kind": "other-sign",
+      "unicode": "U+0983"
+    },
+    {
+      "id": "bn-chandrabindu",
+      "display": "ঁ",
+      "kind": "other-sign",
+      "unicode": "U+0981"
+    },
+    {
+      "id": "bn-nukta",
+      "display": "়",
+      "kind": "other-sign",
+      "unicode": "U+09BC"
+    },
+    {
+      "id": "bn-avagraha",
+      "display": "ঽ",
+      "kind": "other-sign",
+      "unicode": "U+09BD"
+    },
+    {
+      "id": "bn-reph-ka",
+      "display": "র্ক",
+      "kind": "reph-sample",
+      "unicode": "U+09B0 U+09CD U+0995"
+    },
+    {
+      "id": "bn-reph-ta",
+      "display": "র্ত",
+      "kind": "reph-sample",
+      "unicode": "U+09B0 U+09CD U+09A4"
+    },
+    {
+      "id": "bn-rakar-ka",
+      "display": "ক্র",
+      "kind": "rakar-sample",
+      "unicode": "U+0995 U+09CD U+09B0"
+    },
+    {
+      "id": "bn-rakar-ta",
+      "display": "ত্র",
+      "kind": "rakar-sample",
+      "unicode": "U+09A4 U+09CD U+09B0"
+    },
+    {
+      "id": "bn-yaphala-ka",
+      "display": "ক্য",
+      "kind": "yaphala-sample",
+      "unicode": "U+0995 U+09CD U+09AF"
+    },
+    {
+      "id": "bn-yaphala-b",
+      "display": "ব্য",
+      "kind": "yaphala-sample",
+      "unicode": "U+09AC U+09CD U+09AF"
+    },
+    {
+      "id": "bn-baphala-s",
+      "display": "স্ব",
+      "kind": "baphala-sample",
+      "unicode": "U+09B8 U+09CD U+09AC"
+    },
+    {
+      "id": "bn-baphala-d",
+      "display": "দ্ব",
+      "kind": "baphala-sample",
+      "unicode": "U+09A6 U+09CD U+09AC"
+    },
+    {
+      "id": "bn-maphala-t",
+      "display": "ত্ম",
+      "kind": "conjunct-sample",
+      "unicode": "U+09A4 U+09CD U+09AE"
+    },
+    {
+      "id": "bn-ksha",
+      "display": "ক্ষ",
+      "kind": "conjunct-sample",
+      "unicode": "U+0995 U+09CD U+09B7"
+    },
+    {
+      "id": "bn-jnya",
+      "display": "জ্ঞ",
+      "kind": "conjunct-sample",
+      "unicode": "U+099C U+09CD U+099E"
+    },
+    {
+      "id": "bn-shra",
+      "display": "শ্র",
+      "kind": "conjunct-sample",
+      "unicode": "U+09B6 U+09CD U+09B0"
+    },
+    {
+      "id": "bn-sta",
+      "display": "স্ত",
+      "kind": "conjunct-sample",
+      "unicode": "U+09B8 U+09CD U+09A4"
+    },
+    {
+      "id": "bn-nda",
+      "display": "ন্দ",
+      "kind": "conjunct-sample",
+      "unicode": "U+09A8 U+09CD U+09A6"
+    },
+    {
+      "id": "bn-nga",
+      "display": "ঙ্গ",
+      "kind": "conjunct-sample",
+      "unicode": "U+0999 U+09CD U+0997"
+    },
+    {
+      "id": "bn-nka",
+      "display": "ঙ্ক",
+      "kind": "conjunct-sample",
+      "unicode": "U+0999 U+09CD U+0995"
+    },
+    {
+      "id": "bn-ncha",
+      "display": "ঞ্চ",
+      "kind": "conjunct-sample",
+      "unicode": "U+099E U+09CD U+099A"
+    },
+    {
+      "id": "bn-nja",
+      "display": "ঞ্জ",
+      "kind": "conjunct-sample",
+      "unicode": "U+099E U+09CD U+099C"
+    },
+    {
+      "id": "bn-hma",
+      "display": "হ্ম",
+      "kind": "conjunct-sample",
+      "unicode": "U+09B9 U+09CD U+09AE"
+    },
+    {
+      "id": "bn-sma",
+      "display": "স্ম",
+      "kind": "conjunct-sample",
+      "unicode": "U+09B8 U+09CD U+09AE"
+    },
+    {
+      "id": "bn-dha",
+      "display": "ধ্ব",
+      "kind": "conjunct-sample",
+      "unicode": "U+09A7 U+09CD U+09AC"
+    },
+    {
+      "id": "bn-gna",
+      "display": "গ্ন",
+      "kind": "conjunct-sample",
+      "unicode": "U+0997 U+09CD U+09A8"
+    }
+  ]
+}
