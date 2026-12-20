@@ -196,3 +196,10 @@ Updated: `CATALOG.md` and the corresponding resource paths.
 2026-12-16 15:01:36 UTC
 Added the KeyStore Generator project icon bundle with the initial A-shaped lock and final mirrored-key revision (IC-0032–IC-0033). The initial concept is retained as superseded; the mirrored-key design is marked approved.
 Location: resources/projects/key-store-generator/icons/keystore-generator-icons.txt; project notes: resources/projects/key-store-generator/README.md; catalogue: CATALOG.md.
+
+2026-12-20
+Added Gold & Silver Converter Launcher Icon (IC-0034), with a project-specific resource README.
+Locations:
+- `resources/projects/gold-n-silver-weight-n-price-converter/README.md`
+- `resources/projects/gold-n-silver-weight-n-price-converter/icons/gold-silver-converter.xml`
+- `CATALOG.md`
