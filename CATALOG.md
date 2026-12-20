@@ -543,6 +543,21 @@ Registered resources are listed below. New resources are added to their relevant
 - **Related assets:** IC-0032 — KeyStore Generator A-Lock (Initial, Left-Facing Key).
 - **Project associations:** KeyStore Generator Android app.
 
+### IC-0034 — Gold & Silver Converter Launcher Icon
+
+- **Status:** Approved
+- **Description:** Simple gold and silver ingot mark on a deep green square field for the Gold & Silver Weight & Price Converter Android application.
+- **Tags:** gold-silver-converter, precious-metal, gold, silver, launcher-icon, app-icon, android, vector-drawable
+- **Repository path:** `resources/projects/gold-n-silver-weight-n-price-converter/icons/gold-silver-converter.xml`
+- **Internal location:** Entire file (standalone asset)
+- **Format:** Android Vector Drawable XML
+- **Technical details:** 108dp × 108dp; 108 × 108 viewport. Green background (`#16865B`), gold ingot (`#F4C542`, highlight `#FFF1A8`), and silver ingot (`#D8DDE0`, highlight `#FFFFFF`).
+- **Source / creation:** Original vector artwork created in this ChatGPT project on 2026-12-20 and committed unchanged.
+- **Licence / attribution:** Original conversational artwork; no external source or separate licence specified.
+- **Usage notes:** Used as the application launcher icon. Matching copy is stored at `app/src/main/res/drawable/ic_launcher.xml` in the application repository.
+- **Related assets:** None.
+- **Project associations:** Gold & Silver Weight & Price Converter Android app.
+
 ## Background assets
 
 _No registered background assets yet._
