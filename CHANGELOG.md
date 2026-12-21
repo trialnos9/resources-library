@@ -217,3 +217,9 @@ Locations:
 - `resources/projects/gold-n-silver-weight-n-price-converter/README.md`
 - `resources/projects/gold-n-silver-weight-n-price-converter/icons/gold-silver-converter.xml`
 - `CATALOG.md`
+
+2026-12-21
+Fixed the resource viewer to render individual icons from legacy SVG collections, Android Vector Drawable XML previews, and per-resource drawable bundles. Added preview caching and documented supported formats.
+Locations:
+- `viewer/viewer.js`
+- `README.md`
