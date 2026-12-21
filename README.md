@@ -68,7 +68,7 @@ The `viewer/` directory contains a simple browser-based interface for browsing t
 
 For GitHub Pages, publish the `main` branch from the repository root in **Settings → Pages**, then open the published site at `/viewer/`. Availability of Pages for a private repository depends on the GitHub plan and repository settings. For local testing, start a static server from the repository root, for example `python -m http.server 8000`, then open `http://localhost:8000/viewer/`.
 
-The viewer is plain HTML, CSS, and JavaScript. It needs no NestJS/Node backend or build step. It reads the catalogue dynamically; when adding a resource, maintain the normal source + catalogue + changelog process and the viewer will pick up the new catalogue entry automatically, provided the entry follows the documented heading and field format.
+The viewer is plain HTML, CSS, and JavaScript. It needs no NestJS/Node backend or build step. It reads the catalogue dynamically; when adding a resource, maintain the normal source + catalogue + changelog process and the viewer will pick up the new catalogue entry automatically, provided the entry follows the documented heading and field format. It renders standalone SVG and raster images, extracts individual icons from legacy SVG symbol/group collections using their catalogue IDs, converts Android Vector Drawable XML into browser previews, and reads the per-item format/content markers in neutral `.txt` resource bundles. Preview results are cached while browsing. Original resource files are never modified.
 
 ## 4. Choosing how to store a resource
 
