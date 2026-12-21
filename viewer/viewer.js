@@ -1,7 +1,7 @@
 (() => {
 "use strict";
 const CATALOG_URL="../CATALOG.md", ANDROID_NS="http://schemas.android.com/apk/res/android";
-const state={items:[],selectedId:null,category:"All",query:"",previewToken:0};
+const state={items:[],selectedId:null,category:"All",query:"",previewToken:0,previewCache:new Map()};
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fieldMap={"Status":"status","Description":"description","Tags":"tags","Repository path":"path","Internal location":"location","Format":"format","Technical details":"technical","Source / creation":"source","Licence / attribution":"licence","Usage notes":"usage","Related assets":"related","Project associations":"projects"};
@@ -61,6 +61,10 @@ function bundle(s,item){
  if(fmt==="SVG")return m[1];if(fmt==="ANDROID-VECTOR-DRAWABLE")return vectorXml(m[1]);throw Error("Unsupported bundle format: "+fmt);
 }
 async function makePreview(item){
+ if(state.previewCache.has(item.id))return state.previewCache.get(item.id);
+ const promise=buildPreview(item);state.previewCache.set(item.id,promise);try{return await promise;}catch(e){state.previewCache.delete(item.id);throw e;}
+}
+async function buildPreview(item){
  const p=pathFor(item),url=assetUrl(item),ext=(p.split(".").pop()||"").toLowerCase();if(!url)throw Error("No repository path recorded.");
  if(["png","jpg","jpeg","webp","gif","avif"].includes(ext))return{type:"image",src:url};
  if(["mp3","wav","ogg"].includes(ext))return{type:"audio",src:url};if(["mp4","webm"].includes(ext))return{type:"video",src:url};
