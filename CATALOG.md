@@ -565,7 +565,7 @@ Registered resources are listed below. New resources are added to their relevant
 - **Description:** Text/document outline with an arrow entering from the left, representing a prefix inserted before an existing app name.
 - **Tags:** key-store-generator, prefix, insert-before, naming, text, document, arrow, android, vector-drawable
 - **Repository path:** `resources/projects/key-store-generator/icons/keystore-generator-icons.txt`
-- **Internal location:** Bundle resource ID `IC-0035`; exact line range recorded after bundle assembly; `RESOURCE` / `BEGIN-CONTENT` / `END-CONTENT` boundaries.
+- **Internal location:** Lines 53–78; bundle resource ID `IC-0035`; `RESOURCE` / `BEGIN-CONTENT` / `END-CONTENT` boundaries.
 - **Format:** Android Vector Drawable XML, stored in a neutral text bundle.
 - **Technical details:** 24dp nominal size; 64 × 64 viewport; transparent fill; rounded green (`#48D995`) 3-unit strokes.
 - **Source / creation:** Original code-drawn vector authored in this ChatGPT conversation on 2026-12-21.
@@ -580,7 +580,7 @@ Registered resources are listed below. New resources are added to their relevant
 - **Description:** Document/text mark paired with an automation spark, representing automatically generated names without a refresh/reload metaphor.
 - **Tags:** key-store-generator, automatic, auto-name, filename, alias, automation, document, android, vector-drawable
 - **Repository path:** `resources/projects/key-store-generator/icons/keystore-generator-icons.txt`
-- **Internal location:** Bundle resource ID `IC-0036`; exact line range recorded after bundle assembly; `RESOURCE` / `BEGIN-CONTENT` / `END-CONTENT` boundaries.
+- **Internal location:** Lines 80–110; bundle resource ID `IC-0036`; `RESOURCE` / `BEGIN-CONTENT` / `END-CONTENT` boundaries.
 - **Format:** Android Vector Drawable XML, stored in a neutral text bundle.
 - **Technical details:** 24dp nominal size; 64 × 64 viewport; transparent fill; green (`#48D995`) strokes.
 - **Source / creation:** Original code-drawn vector authored in this ChatGPT conversation on 2026-12-21.
@@ -595,7 +595,7 @@ Registered resources are listed below. New resources are added to their relevant
 - **Description:** Document outline with a plus sign, representing additional text appended to a generated name.
 - **Tags:** key-store-generator, add, suffix, append, filename, alias, document, plus, android, vector-drawable
 - **Repository path:** `resources/projects/key-store-generator/icons/keystore-generator-icons.txt`
-- **Internal location:** Bundle resource ID `IC-0037`; exact line range recorded after bundle assembly; `RESOURCE` / `BEGIN-CONTENT` / `END-CONTENT` boundaries.
+- **Internal location:** Lines 112–130; bundle resource ID `IC-0037`; `RESOURCE` / `BEGIN-CONTENT` / `END-CONTENT` boundaries.
 - **Format:** Android Vector Drawable XML, stored in a neutral text bundle.
 - **Technical details:** 24dp nominal size; 64 × 64 viewport; transparent fill; green (`#48D995`) 3-unit strokes.
 - **Source / creation:** Original code-drawn vector authored in this ChatGPT conversation on 2026-12-21, based on the Add icon concept approved by the user.
