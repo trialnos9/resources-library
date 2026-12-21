@@ -1,147 +1,98 @@
 (() => {
-  "use strict";
-  const CATALOG_URL = "../CATALOG.md";
-  const state = { items: [], selectedId: null, category: "All", query: "" };
-  const $ = (id) => document.getElementById(id);
-  const esc = (value) => String(value ?? "").replace(/[&<>"']/g, ch => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[ch]));
-  const fieldMap = {
-    "Status":"status","Description":"description","Tags":"tags","Repository path":"path",
-    "Internal location":"location","Format":"format","Technical details":"technical",
-    "Source / creation":"source","Licence / attribution":"licence","Usage notes":"usage",
-    "Related assets":"related","Project associations":"projects"
-  };
-
-  function parseCatalog(markdown) {
-    const lines = markdown.split(/\r?\n/);
-    const items = [];
-    let category = "Resources";
-    let current = null;
-    const finish = () => { if (current) items.push(current); current = null; };
-    for (const line of lines) {
-      const section = line.match(/^##\s+(.+?)\s*$/);
-      if (section) category = section[1].replace(/\s+assets$/i, "").replace(/\b\w/g, c => c.toUpperCase());
-      const heading = line.match(/^###\s+([A-Z]{2}-\d{4})\s+[—–-]\s+(.+?)\s*$/);
-      if (heading) {
-        finish();
-        current = { id: heading[1], name: heading[2], category, fields: {} };
-        continue;
-      }
-      if (!current) continue;
-      const field = line.match(/^\s*-\s+\*\*(.+?):\*\*\s*(.*)$/);
-      if (field) {
-        const key = fieldMap[field[1].trim()];
-        if (key) current.fields[key] = field[2].trim();
-      }
-    }
-    finish();
-    return items;
-  }
-
-  function pathFor(item) {
-    const raw = item.fields.path || "";
-    const match = raw.match(/`([^`]+)`/);
-    return match ? match[1] : raw.trim();
-  }
-  function clean(value) {
-    return String(value || "").replace(/^`|`$/g, "").trim();
-  }
-  function tagsFor(item) {
-    return (item.fields.tags || "").split(",").map(x => clean(x)).filter(Boolean);
-  }
-  function assetUrl(item) {
-    const path = pathFor(item);
-    return path ? "../" + path.split("/").map(encodeURIComponent).join("/") : "";
-  }
-  function matches(item) {
-    const text = [item.id,item.name,item.category,...Object.values(item.fields)].join(" ").toLowerCase();
-    return (state.category === "All" || item.category === state.category) && text.includes(state.query.toLowerCase());
-  }
-  function renderFilters() {
-    const categories = ["All", ...new Set(state.items.map(x => x.category))];
-    $("category-filters").innerHTML = categories.map(c =>
-      '<button class="filter '+(state.category===c?'active':'')+'" data-category="'+esc(c)+'">'+esc(c)+'</button>'
-    ).join("");
-  }
-  function renderList() {
-    const visible = state.items.filter(matches);
-    $("visible-count").textContent = visible.length;
-    $("asset-count").textContent = state.items.length + " resources";
-    $("resource-list").innerHTML = visible.length ? visible.map(item => {
-      const path = assetUrl(item);
-      const format = clean(item.fields.format || "RESOURCE");
-      const status = clean(item.fields.status || "Unspecified");
-      return '<button class="resource-item '+(state.selectedId===item.id?'active':'')+'" data-id="'+esc(item.id)+'">'+
-        '<span class="thumb">'+(path && /\.(svg|png|jpe?g|webp|gif)$/i.test(path) ? '<img src="'+esc(path)+'" alt="" onerror="this.remove();this.parentNode.innerHTML=\'<span class=&quot;fallback&quot;>◇</span>\'">' : '<span class="fallback">◇</span>')+'</span>'+
-        '<span class="item-copy"><span class="item-title">'+esc(item.name)+'</span><span class="item-meta">'+esc(item.id)+' · '+esc(format)+'</span></span>'+
-        '<span class="item-status">'+esc(status)+'</span></button>';
-    }).join("") : '<div class="empty">No resources match this search.</div>';
-    $("resource-list").querySelectorAll("[data-id]").forEach(button => button.addEventListener("click", () => select(button.dataset.id)));
-  }
-  function infoCard(label, value, wide=false, html=false) {
-    if (!value) return "";
-    return '<div class="info-card '+(wide?'wide':'')+'"><div class="info-label">'+esc(label)+'</div><div class="info-value">'+(html?value:esc(clean(value)))+'</div></div>';
-  }
-  function renderDetails(item) {
-    const f = item.fields, path = pathFor(item), url = assetUrl(item);
-    const ext = (path.split(".").pop() || "").toLowerCase();
-    let preview = '<div class="preview-fallback">No visual preview is available for this file type.<br>Use the source link below to open the resource.</div>';
-    if (url && ["svg","png","jpg","jpeg","webp","gif","avif"].includes(ext)) {
-      preview = '<img src="'+esc(url)+'" alt="'+esc(item.name)+' preview" onerror="this.outerHTML=\'<div class=&quot;preview-fallback&quot;>Preview could not be loaded.<br>Check the resource path and hosting location.</div>\'">';
-    } else if (url && ["mp3","wav","ogg"].includes(ext)) {
-      preview = '<audio controls src="'+esc(url)+'"></audio>';
-    } else if (url && ["mp4","webm"].includes(ext)) {
-      preview = '<video controls style="max-width:100%;max-height:420px" src="'+esc(url)+'"></video>';
-    }
-    const tags = tagsFor(item);
-    const status = clean(f.status || "Unspecified");
-    $("detail-view").innerHTML =
-      '<div class="detail-head"><div><div class="eyebrow">'+esc(item.category.toUpperCase())+' · '+esc(item.id)+'</div><h2>'+esc(item.name)+'</h2><div class="detail-sub">'+esc(clean(f.format || "Resource"))+'</div></div><span class="status">'+esc(status)+'</span></div>'+
-      '<div class="preview-panel">'+preview+'<span class="preview-label">RESOURCE PREVIEW</span></div>'+
-      '<div class="details-grid">'+
-      infoCard("Description",f.description,true)+
-      (tags.length ? infoCard("Tags",'<div class="tags">'+tags.map(t=>'<span class="tag">'+esc(t)+'</span>').join("")+'</div>',true,true) : "")+
-      infoCard("Repository location",'<span class="path">'+esc(path || "Not specified")+'</span>',true,true)+
-      infoCard("Internal location",f.location,true)+
-      infoCard("Technical details",f.technical,true)+
-      infoCard("Source / creation",f.source,true)+
-      infoCard("Licence / attribution",f.licence,true)+
-      infoCard("Usage notes",f.usage,true)+
-      infoCard("Related assets",f.related)+
-      infoCard("Project associations",f.projects)+
-      '</div>'+
-      '<div class="actions">'+(url?'<a class="action-link primary" href="'+esc(url)+'" target="_blank" rel="noopener">Open resource file ↗</a>':'')+
-      '<a class="action-link" href="../CATALOG.md" target="_blank" rel="noopener">Read catalogue ↗</a></div>'+
-      (url && ["svg","xml","html","css","js","txt"].includes(ext) ? '<details class="source-box"><summary>View source code (optional)</summary><pre id="source-content">Loading source…</pre></details>' : "");
-    if (url && ["svg","xml","html","css","js","txt"].includes(ext)) {
-      fetch(url).then(r => { if(!r.ok) throw new Error("Could not read source"); return r.text(); })
-        .then(text => { const pre=$("source-content"); if(pre) pre.textContent=text; })
-        .catch(() => { const pre=$("source-content"); if(pre) pre.textContent="Source could not be loaded in this browser context."; });
-    }
-  }
-  function select(id) {
-    state.selectedId = id;
-    const item = state.items.find(x => x.id === id);
-    if (!item) return;
-    renderList();
-    renderDetails(item);
-  }
-  $("search").addEventListener("input", e => { state.query=e.target.value; renderList(); });
-  $("category-filters").addEventListener("click", e => {
-    const button=e.target.closest("[data-category]");
-    if(!button) return;
-    state.category=button.dataset.category;
-    renderFilters(); renderList();
-  });
-  fetch(CATALOG_URL).then(r => {
-    if (!r.ok) throw new Error("Catalogue request returned "+r.status);
-    return r.text();
-  }).then(markdown => {
-    state.items=parseCatalog(markdown);
-    if (!state.items.length) throw new Error("No catalogue entries were found. Check the asset heading format in CATALOG.md.");
-    renderFilters(); renderList(); select(state.items[0].id);
-  }).catch(error => {
-    $("asset-count").textContent="Catalogue unavailable";
-    $("resource-list").innerHTML='<div class="empty">The catalogue could not be loaded.</div>';
-    $("detail-view").innerHTML='<div class="load-error"><strong>Could not load the library catalogue.</strong><br>'+esc(error.message)+'<br><br>This viewer needs to be opened from a web server (for example GitHub Pages). Browsers block catalogue file access when an HTML file is opened directly from a local <code>file://</code> path.</div>';
-  });
+"use strict";
+const CATALOG_URL="../CATALOG.md", ANDROID_NS="http://schemas.android.com/apk/res/android";
+const state={items:[],selectedId:null,category:"All",query:"",previewToken:0};
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fieldMap={"Status":"status","Description":"description","Tags":"tags","Repository path":"path","Internal location":"location","Format":"format","Technical details":"technical","Source / creation":"source","Licence / attribution":"licence","Usage notes":"usage","Related assets":"related","Project associations":"projects"};
+function parseCatalog(md){
+ const lines=md.split(/\r?\n/),items=[];let category="Resources",current=null;
+ const finish=()=>{if(current)items.push(current);current=null;};
+ for(const line of lines){
+  const sec=line.match(/^##\s+(.+?)\s*$/);if(sec)category=sec[1].replace(/\s+assets$/i,"").replace(/\b\w/g,c=>c.toUpperCase());
+  const h=line.match(/^###\s+([A-Z]{2}-\d{4})\s+[—–-]\s+(.+?)\s*$/);
+  if(h){finish();current={id:h[1],name:h[2],category,fields:{}};continue;}
+  if(!current)continue;const f=line.match(/^\s*-\s+\*\*(.+?):\*\*\s*(.*)$/);
+  if(f){const k=fieldMap[f[1].trim()];if(k)current.fields[k]=f[2].trim();}
+ }finish();return items;
+}
+function pathFor(item){const raw=item.fields.path||"",m=raw.match(/[\x60]([^\x60]+)[\x60]/);return m?m[1]:raw.trim();}
+function clean(v){return String(v||"").replace(/^[\x60]|[\x60]$/g,"").trim();}
+function tagsFor(i){return(i.fields.tags||"").split(",").map(clean).filter(Boolean);}
+function assetUrl(i){const p=pathFor(i);return p?"../"+p.split("/").map(encodeURIComponent).join("/"):"";}
+function matches(i){return(i.category===""+state.category||state.category==="All")&&[i.id,i.name,i.category,...Object.values(i.fields)].join(" ").toLowerCase().includes(state.query.toLowerCase());}
+function renderFilters(){const cats=["All",...new Set(state.items.map(x=>x.category))];$("category-filters").innerHTML=cats.map(c=>'<button class="filter '+(state.category===c?"active":"")+'" data-category="'+esc(c)+'">'+esc(c)+"</button>").join("");}
+function svgData(s){return"data:image/svg+xml;charset=utf-8,"+encodeURIComponent(s);}
+function attr(n,k,d=""){return n.getAttributeNS(ANDROID_NS,k)||n.getAttribute("android:"+k)||n.getAttribute(k)||d;}
+function color(v){if(!v||v.startsWith("@"))return v||"none";return/^#[0-9a-f]{8}$/i.test(v)?"#"+v.slice(3):v;}
+function androidNode(n){
+ if(n.localName==="path"){
+  const d=attr(n,"pathData");if(!d)return"";const fill=color(attr(n,"fillColor","none")),stroke=color(attr(n,"strokeColor","none"));
+  const rule=attr(n,"fillType","nonZero")==="evenOdd"?"evenodd":"nonzero";
+  return'<path d="'+esc(d)+'" fill="'+esc(fill)+'" fill-opacity="'+esc(attr(n,"fillAlpha","1"))+'" fill-rule="'+rule+'" stroke="'+esc(stroke)+'" stroke-opacity="'+esc(attr(n,"strokeAlpha","1"))+'" stroke-width="'+esc(attr(n,"strokeWidth","1"))+'" stroke-linecap="'+esc(attr(n,"strokeLineCap","butt"))+'" stroke-linejoin="'+esc(attr(n,"strokeLineJoin","miter"))+'"/>';
+ }
+ if(n.localName==="clip-path")return'<clipPath id="android-clip"><path d="'+esc(attr(n,"pathData"))+'"/></clipPath>';
+ if(n.localName==="group"){
+  const r=+attr(n,"rotation","0"),x=+attr(n,"pivotX","0"),y=+attr(n,"pivotY","0"),sx=+attr(n,"scaleX","1"),sy=+attr(n,"scaleY","1"),tx=+attr(n,"translateX","0"),ty=+attr(n,"translateY","0");
+  return'<g transform="translate('+tx+" "+ty+") translate("+x+" "+y+") rotate("+r+") scale("+sx+" "+sy+") translate("+(-x)+" "+(-y)+')">'+Array.from(n.children).map(androidNode).join("")+"</g>";
+ }
+ return Array.from(n.children||[]).map(androidNode).join("");
+}
+function vectorXml(s){
+ const doc=new DOMParser().parseFromString(s,"application/xml");if(doc.querySelector("parsererror"))throw Error("Invalid XML source.");
+ const root=doc.documentElement;if(root.localName!=="vector")throw Error("Not an Android Vector Drawable.");
+ const w=attr(root,"viewportWidth","24"),h=attr(root,"viewportHeight","24"),body=Array.from(root.children).map(androidNode).join("");
+ return'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+esc(w)+" "+esc(h)+'">'+body+"</svg>";
+}
+function collectionSvg(doc,item){
+ const nodes=Array.from(doc.querySelectorAll("[id]")),id=item.id.toLowerCase();
+ const el=nodes.find(n=>(n.id||"").toLowerCase()===id)||nodes.find(n=>(n.id||"").toLowerCase().startsWith(id+"-"))||nodes.find(n=>(n.id||"").toLowerCase().includes(id));
+ if(!el)throw Error("Collection element for "+item.id+" was not found.");
+ const vb=el.getAttribute("viewBox")||"0 0 24 24",source=doc.documentElement;
+ const inherited=["fill","stroke","stroke-width","stroke-linecap","stroke-linejoin","color"].map(a=>source.getAttribute(a)?a+'="'+esc(source.getAttribute(a))+'"':"").filter(Boolean).join(" ");
+ const body=el.localName==="symbol"?Array.from(el.childNodes).map(n=>new XMLSerializer().serializeToString(n)).join(""):new XMLSerializer().serializeToString(el);
+ return'<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+esc(vb)+'" '+inherited+">"+body+"</svg>";
+}
+function bundle(s,item){
+ const parts=s.split(/(?=^RESOURCE:\s*)/m),part=parts.find(p=>new RegExp("^RESOURCE:\\s*"+item.id+"\\s*$","m").test(p));
+ if(!part)throw Error("Bundle does not contain "+item.id+".");
+ const fmt=(part.match(/^FORMAT:\s*(.+)$/m)||[,""])[1].trim().toUpperCase(),m=part.match(/BEGIN-CONTENT\s*\r?\n([\s\S]*?)\r?\nEND-CONTENT/);
+ if(!m)throw Error("Bundle content markers are missing.");
+ if(fmt==="SVG")return m[1];if(fmt==="ANDROID-VECTOR-DRAWABLE")return vectorXml(m[1]);throw Error("Unsupported bundle format: "+fmt);
+}
+async function makePreview(item){
+ const p=pathFor(item),url=assetUrl(item),ext=(p.split(".").pop()||"").toLowerCase();if(!url)throw Error("No repository path recorded.");
+ if(["png","jpg","jpeg","webp","gif","avif"].includes(ext))return{type:"image",src:url};
+ if(["mp3","wav","ogg"].includes(ext))return{type:"audio",src:url};if(["mp4","webm"].includes(ext))return{type:"video",src:url};
+ if(!["svg","xml","txt"].includes(ext))return{type:"fallback"};
+ const r=await fetch(url);if(!r.ok)throw Error("Resource request returned "+r.status+".");const source=await r.text();let svg=source;
+ if(ext==="xml")svg=vectorXml(source);else if(ext==="txt")svg=bundle(source,item);else{
+  const doc=new DOMParser().parseFromString(source,"image/svg+xml");if(doc.querySelector("parsererror"))throw Error("Invalid SVG source.");
+  const ids=doc.querySelectorAll("symbol, [id^='IC-']");if(ids.length)svg=collectionSvg(doc,item);
+ }
+ return{type:"image",src:svgData(svg),source};
+}
+function renderList(){
+ const visible=state.items.filter(matches);$("visible-count").textContent=visible.length;$("asset-count").textContent=state.items.length+" resources";
+ $("resource-list").innerHTML=visible.length?visible.map(i=>'<button class="resource-item '+(state.selectedId===i.id?"active":"")+'" data-id="'+esc(i.id)+'"><span class="thumb" data-thumb="'+esc(i.id)+'"><span class="fallback">◇</span></span><span class="item-copy"><span class="item-title">'+esc(i.name)+'</span><span class="item-meta">'+esc(i.id)+" · "+esc(clean(i.fields.format||"RESOURCE"))+'</span></span><span class="item-status">'+esc(clean(i.fields.status||"Unspecified"))+"</span></button>").join(""):'<div class="empty">No resources match this search.</div>';
+ $("resource-list").querySelectorAll("[data-id]").forEach(b=>b.addEventListener("click",()=>select(b.dataset.id)));
+ visible.forEach(async i=>{try{const p=await makePreview(i);if(p.type!=="image")return;const el=$("resource-list").querySelector('[data-thumb="'+i.id+'"]');if(el)el.innerHTML='<img src="'+esc(p.src)+'" alt="">';}catch(_){}});
+}
+function infoCard(label,value,wide=false,html=false){if(!value)return"";return'<div class="info-card '+(wide?"wide":"")+'"><div class="info-label">'+esc(label)+'</div><div class="info-value">'+(html?value:esc(clean(value)))+"</div></div>";}
+async function renderDetails(item){
+ const token=++state.previewToken,f=item.fields,p=pathFor(item),url=assetUrl(item),ext=(p.split(".").pop()||"").toLowerCase(),tags=tagsFor(item);
+ $("detail-view").innerHTML='<div class="detail-head"><div><div class="eyebrow">'+esc(item.category.toUpperCase())+" · "+esc(item.id)+'</div><h2>'+esc(item.name)+'</h2><div class="detail-sub">'+esc(clean(f.format||"Resource"))+'</div></div><span class="status">'+esc(clean(f.status||"Unspecified"))+'</span></div><div class="preview-panel"><div class="preview-fallback" id="preview-message">Loading resource preview…</div><span class="preview-label">RESOURCE PREVIEW</span></div><div class="details-grid">'+infoCard("Description",f.description,true)+(tags.length?infoCard("Tags",'<div class="tags">'+tags.map(t=>'<span class="tag">'+esc(t)+"</span>").join("")+"</div>",true,true):"")+infoCard("Repository location",'<span class="path">'+esc(p||"Not specified")+"</span>",true,true)+infoCard("Internal location",f.location,true)+infoCard("Technical details",f.technical,true)+infoCard("Source / creation",f.source,true)+infoCard("Licence / attribution",f.licence,true)+infoCard("Usage notes",f.usage,true)+infoCard("Related assets",f.related)+infoCard("Project associations",f.projects)+'</div><div class="actions">'+(url?'<a class="action-link primary" href="'+esc(url)+'" target="_blank" rel="noopener">Open resource file ↗</a>':"")+'<a class="action-link" href="../CATALOG.md" target="_blank" rel="noopener">Read catalogue ↗</a></div>'+(url&&["svg","xml","txt","html","css","js"].includes(ext)?'<details class="source-box"><summary>View source code (optional)</summary><pre id="source-content">Loading source…</pre></details>':"");
+ try{
+  const preview=await makePreview(item);if(token!==state.previewToken)return;const panel=$("detail-view").querySelector(".preview-panel");
+  if(preview.type==="image")panel.innerHTML='<img src="'+esc(preview.src)+'" alt="'+esc(item.name)+' preview"><span class="preview-label">RESOURCE PREVIEW</span>';
+  else if(preview.type==="audio")panel.innerHTML='<audio controls src="'+esc(preview.src)+'"></audio><span class="preview-label">RESOURCE PREVIEW</span>';
+  else if(preview.type==="video")panel.innerHTML='<video controls style="max-width:100%;max-height:430px" src="'+esc(preview.src)+'"></video><span class="preview-label">RESOURCE PREVIEW</span>';
+  else panel.innerHTML='<div class="preview-fallback">No visual preview is available for this file type.</div><span class="preview-label">RESOURCE PREVIEW</span>';
+  const src=$("source-content");if(src)src.textContent=preview.source||await(await fetch(url)).text();
+ }catch(e){if(token!==state.previewToken)return;const panel=$("detail-view").querySelector(".preview-panel");if(panel)panel.innerHTML='<div class="preview-fallback">Preview could not be rendered.<br>'+esc(e.message)+'</div><span class="preview-label">RESOURCE PREVIEW</span>';const src=$("source-content");if(src)src.textContent="Preview error: "+e.message;}
+}
+function select(id){state.selectedId=id;const item=state.items.find(x=>x.id===id);if(!item)return;renderList();renderDetails(item);}
+$("search").addEventListener("input",e=>{state.query=e.target.value;renderList();});
+$("category-filters").addEventListener("click",e=>{const b=e.target.closest("[data-category]");if(!b)return;state.category=b.dataset.category;renderFilters();renderList();});
+fetch(CATALOG_URL).then(r=>{if(!r.ok)throw Error("Catalogue request returned "+r.status);return r.text();}).then(md=>{state.items=parseCatalog(md);if(!state.items.length)throw Error("No catalogue entries found. Check CATALOG.md heading format.");renderFilters();renderList();select(state.items[0].id);}).catch(e=>{$("asset-count").textContent="Catalogue unavailable";$("resource-list").innerHTML='<div class="empty">The catalogue could not be loaded.</div>';$("detail-view").innerHTML='<div class="load-error"><strong>Could not load the library catalogue.</strong><br>'+esc(e.message)+'<br><br>Open this viewer through a web server such as GitHub Pages. Browsers block catalogue access from a local file:// URL.</div>';});
 })();
