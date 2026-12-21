@@ -558,6 +558,52 @@ Registered resources are listed below. New resources are added to their relevant
 - **Related assets:** None.
 - **Project associations:** Gold & Silver Weight & Price Converter Android app.
 
+
+### IC-0035 — KeyStore Generator Prefix Insertion
+
+- **Status:** Approved
+- **Description:** Text/document outline with an arrow entering from the left, representing a prefix inserted before an existing app name.
+- **Tags:** key-store-generator, prefix, insert-before, naming, text, document, arrow, android, vector-drawable
+- **Repository path:** `resources/projects/key-store-generator/icons/keystore-generator-icons.txt`
+- **Internal location:** Bundle resource ID `IC-0035`; exact line range recorded after bundle assembly; `RESOURCE` / `BEGIN-CONTENT` / `END-CONTENT` boundaries.
+- **Format:** Android Vector Drawable XML, stored in a neutral text bundle.
+- **Technical details:** 24dp nominal size; 64 × 64 viewport; transparent fill; rounded green (`#48D995`) 3-unit strokes.
+- **Source / creation:** Original code-drawn vector authored in this ChatGPT conversation on 2026-12-21.
+- **Licence / attribution:** Original conversational artwork; no external source or third-party licence specified.
+- **Usage notes:** Use for the App name prefix control. The arrow points into the beginning of the document/text mark.
+- **Related assets:** IC-0036 and IC-0037.
+- **Project associations:** KeyStore Generator Android app.
+
+### IC-0036 — KeyStore Generator Automatic Naming
+
+- **Status:** Approved
+- **Description:** Document/text mark paired with an automation spark, representing automatically generated names without a refresh/reload metaphor.
+- **Tags:** key-store-generator, automatic, auto-name, filename, alias, automation, document, android, vector-drawable
+- **Repository path:** `resources/projects/key-store-generator/icons/keystore-generator-icons.txt`
+- **Internal location:** Bundle resource ID `IC-0036`; exact line range recorded after bundle assembly; `RESOURCE` / `BEGIN-CONTENT` / `END-CONTENT` boundaries.
+- **Format:** Android Vector Drawable XML, stored in a neutral text bundle.
+- **Technical details:** 24dp nominal size; 64 × 64 viewport; transparent fill; green (`#48D995`) strokes.
+- **Source / creation:** Original code-drawn vector authored in this ChatGPT conversation on 2026-12-21.
+- **Licence / attribution:** Original conversational artwork; no external source or third-party licence specified.
+- **Usage notes:** Shared by Auto file name and Auto alias name controls; identical meaning warrants one reusable asset ID.
+- **Related assets:** IC-0035 and IC-0037.
+- **Project associations:** KeyStore Generator Android app.
+
+### IC-0037 — KeyStore Generator Add to Name
+
+- **Status:** Approved
+- **Description:** Document outline with a plus sign, representing additional text appended to a generated name.
+- **Tags:** key-store-generator, add, suffix, append, filename, alias, document, plus, android, vector-drawable
+- **Repository path:** `resources/projects/key-store-generator/icons/keystore-generator-icons.txt`
+- **Internal location:** Bundle resource ID `IC-0037`; exact line range recorded after bundle assembly; `RESOURCE` / `BEGIN-CONTENT` / `END-CONTENT` boundaries.
+- **Format:** Android Vector Drawable XML, stored in a neutral text bundle.
+- **Technical details:** 24dp nominal size; 64 × 64 viewport; transparent fill; green (`#48D995`) 3-unit strokes.
+- **Source / creation:** Original code-drawn vector authored in this ChatGPT conversation on 2026-12-21, based on the Add icon concept approved by the user.
+- **Licence / attribution:** Original conversational artwork; no external source or third-party licence specified.
+- **Usage notes:** Shared by File suffix and Alias suffix controls. Keep the plus sign in the icon only; labels should read File suffix and Alias suffix.
+- **Related assets:** IC-0035 and IC-0036.
+- **Project associations:** KeyStore Generator Android app.
+
 ## Background assets
 
 _No registered background assets yet._

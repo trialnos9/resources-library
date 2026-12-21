@@ -6,6 +6,13 @@ All timestamps use UTC.
 
 ## Entries
 
+2026-12-21
+Added three KeyStore Generator naming-control icons (IC-0035–IC-0037): Prefix Insertion, Automatic Naming, and Add to Name. Automatic Naming is shared by the Auto file name and Auto alias controls; Add to Name is shared by File suffix and Alias suffix. Updated the existing KeyStore Generator project resource notes and root catalogue.
+Locations:
+- `resources/projects/key-store-generator/icons/keystore-generator-icons.txt`
+- `resources/projects/key-store-generator/README.md`
+- `CATALOG.md`
+
 2026-12-15 19:16 UTC
 Initialised the resource library documentation and icon directory structure.
 Locations:

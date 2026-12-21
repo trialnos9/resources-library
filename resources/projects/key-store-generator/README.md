@@ -20,3 +20,23 @@ Both revisions are retained. Do not overwrite the earlier artwork when making fu
 ## Retrieval
 
 Search the root [CATALOG.md](../../../CATALOG.md) for either permanent asset ID. The catalogue records the exact bundle line range for each XML payload. Extract only the selected item's content between `BEGIN-CONTENT` and `END-CONTENT`, preserving the native XML.
+
+## Naming control icons
+
+- **IC-0035 — Prefix Insertion:** A document/text mark with an arrow entering from the left, indicating text inserted before the existing name.
+- **IC-0036 — Automatic Naming:** A document paired with an automation/spark symbol. Shared by the Auto file name and Auto alias controls; it is not a refresh icon.
+- **IC-0037 — Add to Name:** A document with a plus sign. Shared by the File suffix and Alias suffix controls. The plus is conveyed by the icon only; control labels should not repeat it.
+
+All three are Android Vector Drawable XML assets stored in the existing neutral text bundle `icons/keystore-generator-icons.txt`. Each item uses a 64 × 64 viewport and a 24dp nominal drawable size. The bright-green stroke is `#48D995`, with transparent fill. These are original code-drawn concepts authored in this ChatGPT conversation on 2026-12-21.
+
+## Control mapping
+
+| Generate control | Asset |
+|---|---|
+| App name prefix | IC-0035 — Prefix Insertion |
+| Auto file name | IC-0036 — Automatic Naming |
+| Auto alias name | IC-0036 — Automatic Naming |
+| File suffix | IC-0037 — Add to Name |
+| Alias suffix | IC-0037 — Add to Name |
+
+The same icon ID is intentionally reused where the meaning is identical. Retrieve each XML payload by its resource ID and extract the content between its `BEGIN-CONTENT` and `END-CONTENT` markers.
