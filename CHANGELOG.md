@@ -5,6 +5,13 @@ A concise, append-only record of additions and changes to this repository. Each 
 All timestamps use UTC.
 
 ## Entries
+2026-12-21 01:05 UTC
+Refined Automatic Naming (IC-0036), shifting its small plus mark 3 viewport units left for better alignment. Preserved v1 unchanged and added v2 as the current standalone Android Vector Drawable.
+Locations:
+- `resources/icons/android-vector/20261221T010500Z (automatic-naming-v2).xml`
+- `resources/projects/key-store-generator/README.md`
+- `CATALOG.md`
+
 
 2026-12-21
 Added three KeyStore Generator naming-control icons (IC-0035–IC-0037): Prefix Insertion, Automatic Naming, and Add to Name. Automatic Naming is shared by the Auto file name and Auto alias controls; Add to Name is shared by File suffix and Alias suffix. Updated the existing KeyStore Generator project resource notes and root catalogue.

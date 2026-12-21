@@ -576,16 +576,18 @@ Registered resources are listed below. New resources are added to their relevant
 
 ### IC-0036 — KeyStore Generator Automatic Naming
 
-- **Status:** Approved
+- **Status:** Approved (current revision: v2; v1 retained)
 - **Description:** Document/text mark paired with an automation spark, representing automatically generated names without a refresh/reload metaphor.
 - **Tags:** key-store-generator, automatic, auto-name, filename, alias, automation, document, android, vector-drawable
-- **Repository path:** `resources/projects/key-store-generator/icons/keystore-generator-icons.txt`
-- **Internal location:** Lines 80–110; bundle resource ID `IC-0036`; `RESOURCE` / `BEGIN-CONTENT` / `END-CONTENT` boundaries.
+- **Repository paths:**
+  - Current revision v2: `resources/icons/android-vector/20261221T010500Z (automatic-naming-v2).xml`
+  - Previous revision v1: `resources/projects/key-store-generator/icons/keystore-generator-icons.txt`
+- **Internal location:** v2 is a standalone XML file (entire file); v1 is retained at lines 80–110 in the project icon bundle under resource ID `IC-0036`.
 - **Format:** Android Vector Drawable XML, stored in a neutral text bundle.
-- **Technical details:** 24dp nominal size; 64 × 64 viewport; transparent fill; green (`#48D995`) strokes.
-- **Source / creation:** Original code-drawn vector authored in this ChatGPT conversation on 2026-12-21.
+- **Technical details:** 24dp nominal size; 64 × 64 viewport; transparent fill; green (`#48D995`) strokes. In v2, the small plus mark is shifted 3 viewport units left (horizontal centre 45.5 instead of 48.5) to align more naturally beneath the automation spark.
+- **Source / creation:** Original code-drawn vector authored in this ChatGPT conversation on 2026-12-21. Revision v2 is a minor alignment correction; v1 remains preserved unchanged.
 - **Licence / attribution:** Original conversational artwork; no external source or third-party licence specified.
-- **Usage notes:** Shared by Auto file name and Auto alias name controls; identical meaning warrants one reusable asset ID.
+- **Usage notes:** Use v2 for both Auto file name and Auto alias name controls. v1 is retained for historical comparison; identical meaning warrants one reusable asset ID.
 - **Related assets:** IC-0035 and IC-0037.
 - **Project associations:** KeyStore Generator Android app.
 

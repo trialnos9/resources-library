@@ -24,7 +24,7 @@ Search the root [CATALOG.md](../../../CATALOG.md) for either permanent asset ID.
 ## Naming control icons
 
 - **IC-0035 — Prefix Insertion:** A document/text mark with an arrow entering from the left, indicating text inserted before the existing name.
-- **IC-0036 — Automatic Naming:** A document paired with an automation/spark symbol. Shared by the Auto file name and Auto alias controls; it is not a refresh icon.
+- **IC-0036 — Automatic Naming:** A document paired with an automation/spark symbol. Shared by the Auto file name and Auto alias controls; it is not a refresh icon. Current revision v2 shifts the small plus mark 3 viewport units left for better visual alignment; the original v1 remains preserved in the collection bundle.
 - **IC-0037 — Add to Name:** A document with a plus sign. Shared by the File suffix and Alias suffix controls. The plus is conveyed by the icon only; control labels should not repeat it.
 
 All three are Android Vector Drawable XML assets stored in the existing neutral text bundle `icons/keystore-generator-icons.txt`. Each item uses a 64 × 64 viewport and a 24dp nominal drawable size. The bright-green stroke is `#48D995`, with transparent fill. These are original code-drawn concepts authored in this ChatGPT conversation on 2026-12-21.
@@ -40,3 +40,10 @@ All three are Android Vector Drawable XML assets stored in the existing neutral 
 | Alias suffix | IC-0037 — Add to Name |
 
 The same icon ID is intentionally reused where the meaning is identical. Retrieve each XML payload by its resource ID and extract the content between its `BEGIN-CONTENT` and `END-CONTENT` markers.
+
+
+### IC-0036 revision history
+
+- **v1:** Original automatic naming icon, retained unchanged inside `icons/keystore-generator-icons.txt`.
+- **v2:** Minor alignment correction. The small plus mark is moved 3 units left in the 64 × 64 viewport (horizontal centre 45.5 instead of 48.5). This is the current recommended standalone source at `resources/icons/android-vector/20261221T010500Z (automatic-naming-v2).xml`.
+- Both revisions represent the same icon design and retain asset ID IC-0036. Use v2 in the app.
