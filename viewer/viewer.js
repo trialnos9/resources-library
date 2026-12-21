@@ -52,7 +52,7 @@ function collectionSvg(doc,item){
  const inherited=["fill","stroke","stroke-width","stroke-linecap","stroke-linejoin","color"].map(a=>source.getAttribute(a)?a+'="'+esc(source.getAttribute(a))+'"':"").filter(Boolean);
  if(el.localName==="symbol")Array.from(el.attributes).forEach(a=>{if(a.name!=="id"&&a.name!=="viewBox")inherited.push(a.name+'="'+esc(a.value)+'"');});
  const body=el.localName==="symbol"?Array.from(el.childNodes).map(n=>new XMLSerializer().serializeToString(n)).join(""):new XMLSerializer().serializeToString(el);
- return'<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+esc(vb)+'" '+inherited.join(" ")+">"+body+"</svg>";
+ return'<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+esc(vb)+'" '+inherited.join(" ")+" color=\"#27e6a1\">"+body+"</svg>";
 }
 function bundle(s,item){
  const parts=s.split(/(?=^RESOURCE:\s*)/m),part=parts.find(p=>new RegExp("^RESOURCE:\\s*"+item.id+"\\s*$","m").test(p));
