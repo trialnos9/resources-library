@@ -27,6 +27,8 @@ import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import com.caverock.androidsvg.SVG
+import android.content.Intent
+import android.net.Uri
 import org.json.JSONObject
 import android.os.Handler
 import android.os.Looper
@@ -102,6 +104,9 @@ class MainActivity : Activity() {
     private var query = ""
     private lateinit var body: LinearLayout
     private lateinit var search: EditText
+    private var editorName = "new-resource.svg"
+    private var editorText = ""
+    private var pendingExport = ""
     private val worker = java.util.concurrent.Executors.newSingleThreadExecutor()
     private val mainHandler = Handler(Looper.getMainLooper())
     private val activeDir get() = File(filesDir, "library-active")
@@ -192,7 +197,7 @@ class MainActivity : Activity() {
         when (tab) {
             "Browse" -> renderBrowse()
             "Categories" -> renderCategories()
-            "Editor" -> placeholder("SVG Editor", "The simplified SVG editor is planned for a later phase. Original library files will remain untouched.")
+            "Editor" -> renderEditor()
             else -> renderSettings()
         }
     }
@@ -450,6 +455,43 @@ class MainActivity : Activity() {
         }
     }
 
+    private fun toast(message: String) = Toast.makeText(this, message, Toast.LENGTH_LONG).show()
+
+    private fun renderEditor() {
+        body.removeAllViews()
+        label("SVG Editor", 19f, fg)
+        label("Edit SVG source offline. Save as a separate copy or export; the original resource is not changed.", 13f, muted)
+        if (editorText.isBlank()) {
+            body.addView(Button(this).apply { text = "NEW SVG"; setOnClickListener { editorName = "new-resource.svg"; editorText = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"8\" fill=\"none\" stroke=\"#16865B\" stroke-width=\"2\"/></svg>"; renderEditor() } })
+            return
+        }
+        val source = EditText(this).apply { setText(editorText); setTextColor(fg); textSize = 12f; minLines = 12; gravity = Gravity.TOP; setBackgroundColor(panel) }
+        body.addView(source, LinearLayout.LayoutParams(-1, dp(260)))
+        val preview = ImageView(this).apply { setBackgroundColor(previewBg); scaleType = ImageView.ScaleType.FIT_CENTER }
+        body.addView(preview, LinearLayout.LayoutParams(-1, dp(170)))
+        val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+        row.addView(Button(this).apply { text = "PREVIEW"; setOnClickListener { editorText = source.text.toString(); val bmp = runCatching { val pic = SVG.getFromString(editorText).renderToPicture(480, 480); Bitmap.createBitmap(480, 480, Bitmap.Config.ARGB_8888).also { Canvas(it).drawPicture(pic) } }.getOrNull(); if (bmp == null) toast("Invalid SVG.") else preview.setImageBitmap(bmp) } }, LinearLayout.LayoutParams(0, dp(48), 1f))
+        row.addView(Button(this).apply { text = "SAVE COPY"; setOnClickListener { editorText = source.text.toString(); saveSvgCopy() } }, LinearLayout.LayoutParams(0, dp(48), 1f))
+        row.addView(Button(this).apply { text = "EXPORT"; setOnClickListener { editorText = source.text.toString(); exportSvg() } }, LinearLayout.LayoutParams(0, dp(48), 1f))
+        body.addView(row)
+    }
+    private fun saveSvgCopy() {
+        if (!editorText.trimStart().startsWith("<svg")) { toast("Invalid SVG."); return }
+        val dir = File(filesDir, "edited-resources").apply { mkdirs() }
+        val safe = editorName.replace(Regex("[^A-Za-z0-9._-]"), "-")
+        val file = File(dir, if (safe.endsWith(".svg", true)) safe else safe + ".svg")
+        runCatching { file.writeText(editorText); toast("Saved " + file.name) }.onFailure { toast("Save failed: " + it.message) }
+    }
+    private fun exportSvg() {
+        if (!editorText.trimStart().startsWith("<svg")) { toast("Invalid SVG."); return }
+        pendingExport = editorText
+        val intent = Intent(Intent.ACTION_CREATE_DOCUMENT).apply { addCategory(Intent.CATEGORY_OPENABLE); type = "image/svg+xml"; putExtra(Intent.EXTRA_TITLE, editorName) }
+        startActivityForResult(intent, 4102)
+    }
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == 4102 && resultCode == RESULT_OK) data?.data?.let { uri -> runCatching { contentResolver.openOutputStream(uri)?.bufferedWriter()?.use { it.write(pendingExport) } ?: error("No output stream."); toast("SVG exported.") }.onFailure { toast("Export failed: " + it.message) } }
+    }
     private fun toast(message: String) = Toast.makeText(this, message, Toast.LENGTH_LONG).show()
 
     private fun applyThemeColors() {
