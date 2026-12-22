@@ -6,3 +6,8 @@
 - Added the four-destination navigation shell; SVG Editor and Settings are placeholders.
 - Added the Update Library entry point; GitHub authentication and transactional download are pending.
 - Named the application RL Browser and added native vector/adaptive launcher icon resources.
+
+## 0.1.1 — System bar insets
+- Updated the app window to handle system bar insets with edge-to-edge layout support.
+- Kept the content clear of the status bar and bottom navigation area on supported Android versions.
+- Set dark system-bar icon styling to match the current dark interface.
