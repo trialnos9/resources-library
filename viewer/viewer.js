@@ -113,7 +113,7 @@ async function buildPreview(item){
 }
 function renderList(){
  const visible=state.items.filter(matches);$("visible-count").textContent=visible.length;$("asset-count").textContent=state.items.length+" resources";
- $("resource-list").innerHTML=visible.length?visible.map(i=>'<button class="resource-item '+(state.selectedId===i.id?"active":"")+'" data-id="'+esc(i.id)+'"><span class="thumb" data-thumb="'+esc(i.id)+'"><span class="fallback">◇</span></span><span class="item-copy"><span class="item-title">'+esc(i.name)+'</span><span class="item-meta">'+esc(i.id)+" · "+esc(clean(i.fields.format||"RESOURCE"))+'</span></span><span class="item-status">'+esc(clean(i.fields.status||"Unspecified"))+"</span></button>").join(""):'<div class="empty">No resources match this search.</div>';
+ $("resource-list").innerHTML=visible.length?visible.map(i=>'<button class="resource-item '+(state.selectedId===i.id?"active":"")+'" data-id="'+esc(i.id)+'"><span class="thumb" data-thumb="'+esc(i.id)+'"><span class="fallback">◇</span></span><span class="item-copy"><span class="item-id">'+esc(i.id)+'</span><span class="item-title">'+esc(i.name)+'</span></span></button>').join(""):'<div class="empty">No resources match this search.</div>';
  $("resource-list").querySelectorAll("[data-id]").forEach(b=>b.addEventListener("click",()=>select(b.dataset.id)));
  visible.forEach(async i=>{try{const p=await makePreview(i);if(p.type!=="image")return;const el=$("resource-list").querySelector('[data-thumb="'+i.id+'"]');if(el)el.innerHTML='<img src="'+esc(p.src)+'" alt="">';}catch(_){}});
 }
@@ -133,5 +133,9 @@ async function renderDetails(item){
 function select(id){state.selectedId=id;const item=state.items.find(x=>x.id===id);if(!item)return;renderList();renderDetails(item);}
 $("search").addEventListener("input",e=>{state.query=e.target.value;renderList();});
 $("category-filters").addEventListener("click",e=>{const b=e.target.closest("[data-category]");if(!b)return;state.category=b.dataset.category;renderFilters();renderList();});
-fetch(CATALOG_URL).then(r=>{if(!r.ok)throw Error("Catalogue request returned "+r.status);return r.text();}).then(md=>{state.items=parseCatalog(md);if(!state.items.length)throw Error("No catalogue entries found. Check CATALOG.md heading format.");renderFilters();renderList();select(state.items[0].id);}).catch(e=>{$("asset-count").textContent="Catalogue unavailable";$("resource-list").innerHTML='<div class="empty">The catalogue could not be loaded.</div>';$("detail-view").innerHTML='<div class="load-error"><strong>Could not load the library catalogue.</strong><br>'+esc(e.message)+'<br><br>Open this viewer through a web server such as GitHub Pages. Browsers block catalogue access from a local file:// URL.</div>';});
+fetch(CATALOG_URL,{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("Live catalogue request returned "+r.status);return r.text();}).then(loadCatalog).catch(e=>{
+ if(CATALOG_FALLBACK){loadCatalog(CATALOG_FALLBACK);$("asset-count").textContent+=" · saved catalogue";return;}
+ $("asset-count").textContent="Catalogue unavailable";$("resource-list").innerHTML='<div class="empty">The catalogue could not be loaded.</div>';$("detail-view").innerHTML='<div class="load-error"><strong>Could not load the library catalogue.</strong><br>'+esc(e.message)+'</div>';
+});
+function loadCatalog(md){state.items=parseCatalog(md);if(!state.items.length)throw Error("No catalogue entries found before the Entry templates section.");renderFilters();renderList();select(state.items[0].id);}
 })();
