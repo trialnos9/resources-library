@@ -27,6 +27,13 @@ import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import com.caverock.androidsvg.SVG
+import org.json.JSONObject
+import android.os.Handler
+import android.os.Looper
+import android.widget.Toast
+import java.io.File
+import java.net.HttpURLConnection
+import java.net.URL
 
 private data class LibraryEntry(
     val id: String,
@@ -95,6 +102,9 @@ class MainActivity : Activity() {
     private var query = ""
     private lateinit var body: LinearLayout
     private lateinit var search: EditText
+    private val worker = java.util.concurrent.Executors.newSingleThreadExecutor()
+    private val mainHandler = Handler(Looper.getMainLooper())
+    private val activeDir get() = File(filesDir, "library-active")
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -127,12 +137,7 @@ class MainActivity : Activity() {
         header.addView(Button(this).apply {
             text = "UPDATE LIBRARY"
             textSize = 10f
-            setOnClickListener {
-                AlertDialog.Builder(this@MainActivity)
-                    .setTitle("Library update")
-                    .setMessage("GitHub download and safe snapshot replacement are scheduled for the next implementation phase. The current local catalogue remains unchanged.")
-                    .setPositiveButton("OK", null).show()
-            }
+            setOnClickListener { updateLibrary(this) }
         })
         root.addView(header)
 
@@ -385,6 +390,67 @@ class MainActivity : Activity() {
         AlertDialog.Builder(this).setTitle(e.name).setView(ScrollView(this).apply { addView(content) })
             .setPositiveButton("CLOSE", null).show()
     }
+
+
+    private fun updateLibrary(button: Button) {
+        button.isEnabled = false
+        worker.execute {
+            try {
+                val api = URL("https://api.github.com/repos/trialnos9/resources-library/commits/main").readText()
+                val revision = JSONObject(api).getString("sha")
+                val current = File(activeDir, "revision.txt")
+                if (current.isFile && current.readText().trim() == revision) {
+                    mainHandler.post { button.isEnabled = true; toast("Library is already current.") }
+                    return@execute
+                }
+                val catalog = URL("https://raw.githubusercontent.com/trialnos9/resources-library/main/CATALOG.md").readText()
+                val list = CatalogParser.parse(catalog)
+                require(list.isNotEmpty())
+                val stage = File(filesDir, "library-stage")
+                stage.deleteRecursively()
+                stage.mkdirs()
+                val paths = list.map { it.path.trim() }.filter { it.startsWith("resources/") && !it.contains("..") }.distinct()
+                var total = 0L
+                paths.forEach { path ->
+                    val connection = URL("https://raw.githubusercontent.com/trialnos9/resources-library/main/" + path.split("/").joinToString("/") { java.net.URLEncoder.encode(it, "UTF-8").replace("+", "%20") }).openConnection() as HttpURLConnection
+                    connection.connectTimeout = 15000
+                    connection.readTimeout = 30000
+                    val bytes = connection.inputStream.use { it.readBytes() }
+                    connection.disconnect()
+                    total += bytes.size
+                    require(bytes.size <= 8 * 1024 * 1024 && total <= 60L * 1024 * 1024)
+                    val target = File(stage, path)
+                    require(target.canonicalPath.startsWith(stage.canonicalPath + File.separator))
+                    target.parentFile?.mkdirs()
+                    target.writeBytes(bytes)
+                }
+                File(stage, "CATALOG.md").writeText(catalog)
+                File(stage, "revision.txt").writeText(revision)
+                File(stage, "updated.txt").writeText(System.currentTimeMillis().toString())
+                require(CatalogParser.parse(File(stage, "CATALOG.md").readText()).size == list.size)
+                val backup = File(filesDir, "library-backup")
+                backup.deleteRecursively()
+                if (activeDir.exists()) require(activeDir.renameTo(backup))
+                if (!stage.renameTo(activeDir)) {
+                    if (backup.exists()) backup.renameTo(activeDir)
+                    error("Could not activate downloaded library.")
+                }
+                backup.deleteRecursively()
+                mainHandler.post {
+                    entries = CatalogParser.parse(File(activeDir, "CATALOG.md").readText())
+                    button.isEnabled = true
+                    button.text = "UPDATE LIBRARY"
+                    renderBrowse()
+                    toast("Library updated.")
+                }
+            } catch (e: Throwable) {
+                File(filesDir, "library-stage").deleteRecursively()
+                mainHandler.post { button.isEnabled = true; button.text = "UPDATE LIBRARY"; toast("Update failed; existing library retained.") }
+            }
+        }
+    }
+
+    private fun toast(message: String) = Toast.makeText(this, message, Toast.LENGTH_LONG).show()
 
     private fun applyThemeColors() {
         when (themeName) {
