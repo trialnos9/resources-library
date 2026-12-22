@@ -285,7 +285,7 @@ class MainActivity : Activity() {
                     setBackgroundColor(bg)
                     settings.javaScriptEnabled = false
                     settings.allowFileAccess = false
-                    loadDataWithBaseURL(null, "<html><body style='margin:0;background:#111315;display:flex;align-items:center;justify-content:center;height:100vh'>$svg</body></html>", "text/html", "UTF-8", null)
+                    loadDataWithBaseURL(null, "<html><body style='margin:0;background:#111315;color:#80cbc4;display:flex;align-items:center;justify-content:center;height:100vh'>$svg</body></html>", "text/html", "UTF-8", null)
                 }
                 content.addView(web, LinearLayout.LayoutParams(-1, dp(180)))
                 previewShown = true
