@@ -2,7 +2,9 @@ package com.ultralegend.resourcelibrarybrowser
 
 import android.app.Activity
 import android.app.AlertDialog
+import android.graphics.Bitmap
 import android.graphics.BitmapFactory
+import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Typeface
 import android.graphics.drawable.Drawable
@@ -24,6 +26,7 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
+import com.caverock.androidsvg.SVG
 
 private data class LibraryEntry(
     val id: String,
@@ -81,11 +84,13 @@ private object CatalogParser {
 }
 
 class MainActivity : Activity() {
-    private val bg = Color.rgb(17, 19, 21)
-    private val panel = Color.rgb(28, 31, 34)
-    private val fg = Color.rgb(238, 240, 241)
-    private val muted = Color.rgb(157, 165, 170)
-    private val accent = Color.rgb(128, 203, 196)
+    private var themeName = "Dark"
+    private var bg = Color.rgb(25, 27, 30)
+    private var panel = Color.rgb(37, 40, 44)
+    private var fg = Color.rgb(239, 241, 243)
+    private var muted = Color.rgb(165, 171, 177)
+    private var accent = Color.rgb(128, 203, 196)
+    private var previewBg = Color.rgb(232, 235, 237)
     private var entries: List<LibraryEntry> = emptyList()
     private var query = ""
     private lateinit var body: LinearLayout
@@ -93,16 +98,10 @@ class MainActivity : Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        themeName = getSharedPreferences("rl-browser", MODE_PRIVATE).getString("theme", "Dark") ?: "Dark"
+        applyThemeColors()
         WindowCompat.setDecorFitsSystemWindows(window, false)
-        window.statusBarColor = bg
-        window.navigationBarColor = Color.rgb(13, 15, 17)
-        if (android.os.Build.VERSION.SDK_INT >= 29) {
-            window.isNavigationBarContrastEnforced = false
-        }
-        WindowInsetsControllerCompat(window, window.decorView).apply {
-            isAppearanceLightStatusBars = false
-            isAppearanceLightNavigationBars = false
-        }
+        updateSystemBars()
         entries = runCatching {
             assets.open("library/CATALOG.md").bufferedReader().use { CatalogParser.parse(it.readText()) }
         }.getOrDefault(emptyList())
@@ -119,8 +118,9 @@ class MainActivity : Activity() {
             contentDescription = "RL Browser icon"
         }, LinearLayout.LayoutParams(dp(34), dp(34)).apply { rightMargin = dp(10) })
         header.addView(TextView(this).apply {
-            text = "RL Browser"
-            textSize = 22f
+            val version = runCatching { packageManager.getPackageInfo(packageName, 0).versionName ?: "0.3.0" }.getOrDefault("0.3.0")
+            text = "RL Browser  v$version"
+            textSize = 19f
             setTextColor(fg)
             typeface = Typeface.DEFAULT_BOLD
         }, LinearLayout.LayoutParams(0, dp(44), 1f))
@@ -190,7 +190,7 @@ class MainActivity : Activity() {
             "Browse" -> renderBrowse()
             "Categories" -> renderCategories()
             "Editor" -> placeholder("SVG Editor", "The simplified SVG editor is planned for a later phase. Original library files will remain untouched.")
-            else -> placeholder("Settings", "Theme controls, GitHub connection, local library information, and logout are planned for later phases.")
+            else -> renderSettings()
         }
     }
 
@@ -209,24 +209,14 @@ class MainActivity : Activity() {
                 setBackgroundColor(panel)
                 setOnClickListener { showDetails(e) }
             }
-            val thumbnail = loadRaster(e)
-            if (thumbnail != null) {
-                card.addView(ImageView(this).apply {
-                    setImageBitmap(thumbnail)
-                    scaleType = ImageView.ScaleType.CENTER_CROP
-                    contentDescription = e.name
-                    setBackgroundColor(Color.rgb(38, 48, 49))
-                }, LinearLayout.LayoutParams(dp(54), dp(54)))
-            } else {
-                card.addView(TextView(this).apply {
-                    text = if (e.format.contains("SVG", true)) "SVG" else if (e.format.contains("VECTOR", true)) "XML" else e.name.take(1).uppercase()
-                    textSize = 11f
-                    gravity = Gravity.CENTER
-                    setTextColor(accent)
-                    typeface = Typeface.DEFAULT_BOLD
-                    setBackgroundColor(Color.rgb(38, 48, 49))
-                }, LinearLayout.LayoutParams(dp(54), dp(54)))
-            }
+            val thumbnail = loadPreview(e, 112)
+            card.addView(ImageView(this).apply {
+                if (thumbnail != null) setImageBitmap(thumbnail)
+                scaleType = ImageView.ScaleType.FIT_CENTER
+                contentDescription = e.name
+                setPadding(dp(5), dp(5), dp(5), dp(5))
+                setBackgroundColor(previewBg)
+            }, LinearLayout.LayoutParams(dp(54), dp(54)))
             val labels = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(12), 0, 0, 0) }
             labels.addView(TextView(this).apply {
                 text = e.name
@@ -245,14 +235,103 @@ class MainActivity : Activity() {
         if (filtered.isEmpty()) label("No matching resources found.", 14f, muted)
     }
 
-    private fun loadRaster(entry: LibraryEntry): android.graphics.Bitmap? {
-        if (!entry.format.contains("PNG", true) && !entry.format.contains("JPEG", true) &&
-            !entry.format.contains("JPG", true) && !entry.format.contains("WEBP", true)) return null
-        val path = entry.path.trim().removeSurrounding(96.toChar().toString())
-        if (path.isBlank()) return null
-        return runCatching {
-            assets.open("library/" + path).use { BitmapFactory.decodeStream(it) }
-        }.getOrNull()
+    private fun readSource(entry: LibraryEntry): String? {
+        val path = entry.path.trim().removeSurrounding("`")
+        if (path.isBlank() || path.contains("resource-name.") || path.contains("collection-name.")) return null
+        return runCatching { assets.open("library/" + path).bufferedReader().use { it.readText() } }.getOrNull()
+    }
+
+    private fun extractSvg(entry: LibraryEntry, source: String): String? {
+        val resourceHeader = Regex("""(?m)^RESOURCE:\s*${Regex.escape(entry.id)}\s*$""").find(source)
+        if (resourceHeader != null) {
+            val rest = source.substring(resourceHeader.range.last + 1)
+            val nextHeader = Regex("""(?m)^RESOURCE:\s*[A-Z]{2}-\d{4}\s*$""").find(rest)
+            val itemBlock = if (nextHeader != null) rest.substring(0, nextHeader.range.first) else rest
+            val itemContent = Regex("""(?s)BEGIN-CONTENT\s*(.*?)\s*END-CONTENT""").find(itemBlock)?.groupValues?.get(1)
+            if (itemContent != null) return normalizeSvg(itemContent)
+        }
+
+        val content = Regex("""(?s)BEGIN-CONTENT\s*(.*?)\s*END-CONTENT""").find(source)?.groupValues?.get(1)
+        if (content != null) return normalizeSvg(content)
+
+        val symbol = Regex("""(?s)<symbol\b([^>]*)>(.*?)</symbol>""").findAll(source).firstOrNull { match ->
+            Regex("""id=["']([^"']+)["']""").find(match.groupValues[1])?.groupValues?.get(1)
+                ?.startsWith(entry.id.lowercase()) == true
+        }
+        if (symbol != null) {
+            val attrs = symbol.groupValues[1]
+            val viewBox = Regex("""viewBox=["']([^"']+)["']""").find(attrs)?.groupValues?.get(1) ?: "0 0 24 24"
+            val style = listOf("fill", "stroke", "stroke-width", "stroke-linecap", "stroke-linejoin")
+                .mapNotNull { key -> Regex("""$key=["']([^"']+)["']""").find(attrs)?.groupValues?.get(1)?.let { "$key=\"$it\"" } }
+                .joinToString(" ")
+            return """<svg xmlns="http://www.w3.org/2000/svg" viewBox="$viewBox" $style>${symbol.groupValues[2]}</svg>"""
+                .replace("currentColor", colorHex(accent))
+        }
+
+        val assetMarker = Regex("""ASSET:\s*${Regex.escape(entry.id)}\s*START""").find(source)
+        if (assetMarker != null) {
+            val tail = source.substring(assetMarker.range.last + 1)
+            val endMarker = Regex("""ASSET:\s*${Regex.escape(entry.id)}\s*END""").find(tail)
+            val block = if (endMarker != null) tail.substring(0, endMarker.range.first) else tail
+            val group = Regex("""(?s)<g\b[^>]*id=["']${Regex.escape(entry.id)}["'][^>]*>.*?</g>""").find(block)?.value
+            if (group != null) {
+                val inherited = Regex("""<g\b([^>]*)>""").find(source)?.groupValues?.get(1).orEmpty()
+                val offset = Regex("""translate\(\s*([-0-9.]+)""").find(group)?.groupValues?.get(1) ?: "0"
+                return """<svg xmlns="http://www.w3.org/2000/svg" viewBox="$offset 0 24 24" $inherited>$group</svg>"""
+                    .replace("currentColor", colorHex(accent))
+            }
+        }
+
+        if (source.contains("<svg", true) && !source.contains("<symbol", true) &&
+            !source.contains("ASSET:", true) && !source.contains("RESOURCE:", true)) return normalizeSvg(source)
+        return null
+    }
+
+    private fun normalizeSvg(svg: String): String {
+        var value = svg.trim().replace("currentColor", colorHex(accent))
+        if (!value.contains("xmlns=")) value = value.replaceFirst("<svg", """<svg xmlns="http://www.w3.org/2000/svg"""")
+        if (!value.contains("viewBox=", true)) {
+            val width = Regex("""width=["']([0-9.]+)""").find(value)?.groupValues?.get(1) ?: "24"
+            val height = Regex("""height=["']([0-9.]+)""").find(value)?.groupValues?.get(1) ?: "24"
+            value = value.replaceFirst("<svg", """<svg viewBox="0 0 $width $height"""")
+        }
+        return value
+    }
+
+    private fun loadPreview(entry: LibraryEntry, size: Int): Bitmap? {
+        val path = entry.path.trim().removeSurrounding("`")
+        if (entry.format.contains("PNG", true) || entry.format.contains("JPEG", true) ||
+            entry.format.contains("JPG", true) || entry.format.contains("WEBP", true)) {
+            return runCatching {
+                assets.open("library/" + path).use { stream ->
+                    val decoded = BitmapFactory.decodeStream(stream) ?: return@runCatching null
+                    Bitmap.createScaledBitmap(decoded, size, size, true)
+                }
+            }.getOrNull()
+        }
+        val source = readSource(entry) ?: return null
+        if (entry.format.contains("SVG", true)) {
+            val svg = extractSvg(entry, source) ?: return null
+            return runCatching {
+                val picture = SVG.getFromString(svg).renderToPicture(size, size)
+                Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888).also { bitmap ->
+                    Canvas(bitmap).drawPicture(picture)
+                }
+            }.getOrNull()
+        }
+        if (entry.format.contains("VECTOR", true)) {
+            return runCatching {
+                val vector = Regex("""(?s)BEGIN-CONTENT\s*(.*?)\s*END-CONTENT""").find(source)?.groupValues?.get(1) ?: source
+                val parser = Xml.newPullParser()
+                parser.setInput(StringReader(vector))
+                val drawable: Drawable = Drawable.createFromXml(resources, parser)
+                Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888).also { bitmap ->
+                    drawable.setBounds(0, 0, size, size)
+                    drawable.draw(Canvas(bitmap))
+                }
+            }.getOrNull()
+        }
+        return null
     }
 
     private fun renderCategories() {
@@ -275,92 +354,27 @@ class MainActivity : Activity() {
             setPadding(dp(14), dp(8), dp(14), dp(4))
             setBackgroundColor(bg)
         }
-        val path = e.path.trim().removeSurrounding(96.toChar().toString())
-        val source = if (path.isBlank() || path.endsWith("resource-name.svg") || path.endsWith("collection-name.txt") || path.endsWith("resource-name.png")) null else runCatching {
-            assets.open("library/" + path).bufferedReader().use { it.readText() }
-        }.getOrNull()
-        var previewShown = false
-        val raster = loadRaster(e)
-        if (raster != null) {
-            content.addView(ImageView(this).apply {
-                setImageBitmap(raster)
-                scaleType = ImageView.ScaleType.FIT_CENTER
-                adjustViewBounds = true
-            }, LinearLayout.LayoutParams(-1, dp(220)))
-            previewShown = true
-        }
-        if (source != null && e.format.contains("SVG", true)) {
-            val svg = Regex("""(?s)BEGIN-CONTENT\s*(.*?)\s*END-CONTENT""").find(source)?.groupValues?.get(1)
-                ?: source.takeIf { it.contains("<svg") && !it.contains("<symbol") && !it.contains("ASSET:") }
-                ?: run {
-                    val symbol = Regex("""(?s)<symbol\b[^>]*id=["']([^"']+)["'][^>]*>.*?</symbol>""")
-                        .findAll(source)
-                        .firstOrNull { it.groupValues[1].startsWith(e.id.lowercase()) }
-                    if (symbol != null) {
-                        val symbolId = Regex("""id=["']([^"']+)["']""")
-                            .find(symbol.value)?.groupValues?.get(1)
-                        if (symbolId != null) {
-                            """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="160" height="160">""" +
-                                symbol.value + """<use href="#$symbolId"/></svg>"""
-                        } else null
-                    } else {
-                        val start = source.indexOf("ASSET: " + e.id + " START")
-                        val end = source.indexOf("ASSET: " + e.id + " END", start.coerceAtLeast(0))
-                        if (start >= 0 && end > start) {
-                            val group = Regex(
-                                """(?s)<g\b[^>]*id=["']${Regex.escape(e.id)}["'][^>]*>.*?</g>"""
-                            ).find(source.substring(start, end))?.value
-                            if (group != null) {
-                                val offset = Regex("""translate\(([-0-9.]+)""").find(group)?.groupValues?.get(1) ?: "0"
-                                """<svg xmlns="http://www.w3.org/2000/svg" viewBox="$offset 0 24 24" width="160" height="160">""" +
-                                    group + "</svg>"
-                            } else null
-                        } else null
-                    }
-                }
-            if (svg != null) {
-                val web = WebView(this).apply {
-                    setBackgroundColor(bg)
-                    settings.javaScriptEnabled = false
-                    settings.allowFileAccess = false
-                    loadDataWithBaseURL(
-                        null,
-                        """<html><body style="margin:0;background:#111315;color:#80cbc4;display:flex;align-items:center;justify-content:center;height:100vh">$svg</body></html>""",
-                        "text/html",
-                        "UTF-8",
-                        null
-                    )
-                }
-                content.addView(web, LinearLayout.LayoutParams(-1, dp(180)))
-                previewShown = true
-            }
-        } else if (source != null && e.format.contains("VECTOR", true)) {
-            val vector = Regex("(?s)BEGIN-CONTENT\\s*(.*?)\\s*END-CONTENT").find(source)?.groupValues?.get(1) ?: source
-            runCatching {
-                val parser = Xml.newPullParser()
-                parser.setInput(StringReader(vector))
-                val drawable: Drawable = Drawable.createFromXml(resources, parser)
-                content.addView(ImageView(this).apply {
-                    setImageDrawable(drawable)
-                    scaleType = ImageView.ScaleType.FIT_CENTER
-                }, LinearLayout.LayoutParams(-1, dp(180)))
-                previewShown = true
-            }
-        }
-        if (!previewShown) content.addView(TextView(this).apply {
-            text = if (source == null) "Preview is not bundled for this resource yet." else "This collection item or format is awaiting its dedicated preview."
+        val preview = loadPreview(e, 480)
+        if (preview != null) content.addView(ImageView(this).apply {
+            setImageBitmap(preview)
+            scaleType = ImageView.ScaleType.FIT_CENTER
+            setBackgroundColor(previewBg)
+            setPadding(dp(12), dp(12), dp(12), dp(12))
+        }, LinearLayout.LayoutParams(-1, dp(220)))
+        else content.addView(TextView(this).apply {
+            text = "Preview unavailable for this resource."
             gravity = Gravity.CENTER
             textSize = 13f
             setTextColor(muted)
         }, LinearLayout.LayoutParams(-1, dp(84)))
         val message = buildString {
             append(e.id).append('\n').append(e.category)
-            if (e.status.isNotBlank()) append("\nStatus: ").append(e.status)
-            if (e.format.isNotBlank()) append("\nFormat: ").append(e.format)
-            if (e.description.isNotBlank()) append("\n\n").append(e.description)
-            if (e.tags.isNotBlank()) append("\n\nTags: ").append(e.tags)
-            if (e.path.isNotBlank()) append("\n\nPath: ").append(e.path)
-            if (e.internalLocation.isNotBlank()) append("\n\nLocation: ").append(e.internalLocation)
+            if (e.status.isNotBlank()) append("\\nStatus: ").append(e.status)
+            if (e.format.isNotBlank()) append("\\nFormat: ").append(e.format)
+            if (e.description.isNotBlank()) append("\\n\\n").append(e.description)
+            if (e.tags.isNotBlank()) append("\\n\\nTags: ").append(e.tags)
+            if (e.path.isNotBlank()) append("\\n\\nPath: ").append(e.path)
+            if (e.internalLocation.isNotBlank()) append("\\n\\nLocation: ").append(e.internalLocation)
         }
         content.addView(TextView(this).apply {
             text = message
@@ -371,6 +385,59 @@ class MainActivity : Activity() {
         AlertDialog.Builder(this).setTitle(e.name).setView(ScrollView(this).apply { addView(content) })
             .setPositiveButton("CLOSE", null).show()
     }
+
+    private fun applyThemeColors() {
+        when (themeName) {
+            "Light" -> {
+                bg = Color.rgb(247, 248, 249); panel = Color.WHITE
+                fg = Color.rgb(32, 36, 40); muted = Color.rgb(105, 113, 120)
+                accent = Color.rgb(0, 115, 91); previewBg = Color.rgb(238, 241, 243)
+            }
+            "Black" -> {
+                bg = Color.BLACK; panel = Color.rgb(12, 14, 15)
+                fg = Color.rgb(240, 244, 241); muted = Color.rgb(145, 155, 150)
+                accent = Color.rgb(57, 255, 20); previewBg = Color.rgb(20, 24, 21)
+            }
+            else -> {
+                bg = Color.rgb(25, 27, 30); panel = Color.rgb(37, 40, 44)
+                fg = Color.rgb(239, 241, 243); muted = Color.rgb(165, 171, 177)
+                accent = Color.rgb(128, 203, 196); previewBg = Color.rgb(232, 235, 237)
+            }
+        }
+    }
+
+    private fun updateSystemBars() {
+        window.statusBarColor = bg
+        window.navigationBarColor = bg
+        if (android.os.Build.VERSION.SDK_INT >= 29) window.isNavigationBarContrastEnforced = false
+        WindowInsetsControllerCompat(window, window.decorView).apply {
+            val light = themeName == "Light"
+            isAppearanceLightStatusBars = light
+            isAppearanceLightNavigationBars = light
+        }
+    }
+
+    private fun renderSettings() {
+        body.removeAllViews()
+        label("Appearance", 18f, fg)
+        label("Choose a theme. Preview tiles use a neutral background so light and dark artwork remains visible.", 13f, muted)
+        listOf("Light", "Dark", "Black").forEach { option ->
+            body.addView(Button(this).apply {
+                text = if (option == themeName) "$option  ✓" else option
+                setOnClickListener {
+                    themeName = option
+                    getSharedPreferences("rl-browser", MODE_PRIVATE).edit().putString("theme", option).apply()
+                    recreate()
+                }
+            }, LinearLayout.LayoutParams(-1, dp(48)).apply { bottomMargin = dp(6) })
+        }
+        val version = runCatching { packageManager.getPackageInfo(packageName, 0).versionName ?: "0.3.0" }.getOrDefault("0.3.0")
+        label("About", 18f, fg)
+        label("RL Browser  v$version\\nResource Library Browser\\nOffline catalogue snapshot\\n${entries.size} catalogue entries", 13f, muted)
+        label("This release reads resources bundled in the APK. Live GitHub synchronization is a separate phase and is not active yet.", 12f, muted)
+    }
+
+    private fun colorHex(color: Int): String = String.format("#%06X", 0xFFFFFF and color)
 
     private fun placeholder(title: String, message: String) {
         body.removeAllViews()

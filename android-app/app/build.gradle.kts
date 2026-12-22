@@ -6,8 +6,8 @@ android {
         applicationId = "com.ultralegend.resourcelibrarybrowser"
         minSdk = 26
         targetSdk = 36
-        versionCode = 6
-        versionName = "0.2.2"
+        versionCode = 7
+        versionName = "0.3.0"
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
@@ -17,4 +17,5 @@ android {
 
 dependencies {
     implementation("androidx.core:core-ktx:1.16.0")
+    implementation("com.caverock:androidsvg-aar:1.4")
 }

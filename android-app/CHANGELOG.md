@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.3.0 — Resource previews, version identity, and themes
+- Added a visible version label to the app bar and About section; versionCode is now 7.
+- Corrected SVG extraction to select the matching RESOURCE or ASSET ID instead of the first item in a collection.
+- Added SVG rendering for standalone files, SVG symbol collections, RESOURCE text bundles, and ASSET-marked grouped collections.
+- Added SVG and Android VectorDrawable thumbnails to Browse alongside bundled raster previews.
+- Added Light, Dark, and Black appearance settings with persisted selection.
+- Added neutral preview-tile backgrounds to preserve visibility of light and dark artwork in every theme.
+- Kept the catalogue snapshot local and read-only; live GitHub synchronization remains a later phase.
+
+
 ## 0.1.0 — Foundation
 - Created the native Kotlin Android project in `android-app/`.
 - Added the catalogue parser, bundled catalogue snapshot, searchable resource list, category grouping, and resource details.

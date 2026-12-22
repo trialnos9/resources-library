@@ -8,7 +8,7 @@ Clone the complete repository, then open the `android-app/` directory as the Gra
 ## Foundation
 - Application name: RL Browser
 - Application ID: `com.ultralegend.resourcelibrarybrowser`
-- Current version: `0.2.2`
+- Current version: `0.3.0` (versionCode `7`)
 - Minimum Android: API 26
 - Compile/target SDK: 36
 - Gradle: 9.6.0
@@ -22,12 +22,14 @@ The launcher icon is a native Android vector/adaptive icon. The bundled catalogu
 - Edge-to-edge system bar inset handling, keeping content clear of the status and navigation bars.
 - RL Browser vector icon displayed in the top app bar beside the application title.
 - Bundled offline copies of registered text-based SVG and Android vector source files.
-- Resource detail previews for standalone SVG, SVG collection items, Android VectorDrawable XML, and bundled raster images.
-- Raster artwork thumbnails in Browse when a matching image is bundled in the local snapshot.
+- Individual SVG, SVG collection, SVG text-bundle, Android VectorDrawable, and raster thumbnails in Browse.
+- Detail previews use the same per-ID extraction path as Browse.
+- Light, Dark, and Black appearance settings with persisted selection.
+- Visible version number in the app bar and About section; neutral preview backgrounds preserve light and dark artwork visibility.
 - Catalogue Markdown parser.
 - Search across names, IDs, tags, formats, and paths.
 - Category grouping and resource details.
-- SVG Editor and Settings are placeholders.
+- SVG Editor remains a placeholder; Settings includes appearance selection and About/version information.
 - Update Library button is present; GitHub authentication and safe snapshot download are pending.
 
 Build release APKs locally. No GitHub Actions build is configured or required.
