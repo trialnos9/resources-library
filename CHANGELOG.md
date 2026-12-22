@@ -271,3 +271,6 @@ Locations:
 2026-12-22 UTC
 Corrected the Resource Library Browser App icon duplicate check: IC-0018 Search, IC-0020 Copy, IC-0043 Settings, and IC-0045 Folder have identical Lucide v0.456.0 drawing geometry and are reused. IC-0068 Pencil is a different filled Material Design drawing, not a duplicate; added the distinct Lucide outline pencil as IC-0087. The earlier entry's mention of reusing Pencil refers only to the initial mistaken selection; use IC-0087 for the proposal.
 Location: `resources/icons/collections/resource-library-browser-app-icons.txt`; `CATALOG.md`.
+2026-12-22 UTC
+Added the initial native Resource Library Browser Android Studio project under `android-app/`. The 0.1.0 foundation includes the Gradle project setup, bundled catalogue snapshot, catalogue parser, searchable resource list, category grouping, and resource details. GitHub authentication/library synchronization and the SVG editor remain planned work.
+Location: `android-app/`.
