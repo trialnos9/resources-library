@@ -64,7 +64,7 @@ These are extension examples, not a requirement to create every directory now.
 
 ## 3. Visual browser
 
-The `viewer/` directory contains a simple browser-based interface for browsing the catalogue visually. Open `viewer/index.html` through a web server (not by double-clicking the file): it reads `../CATALOG.md`, builds the scrolling resource list from the catalogue entries, and previews supported resource files from their recorded repository paths. The selected resource's catalogue information appears beside the preview. SVG and common image formats are shown visually; source text can be expanded when available.
+The `viewer/` directory contains a simple browser-based interface for browsing the catalogue visually. Open `viewer/index.html` directly in a browser, including from a downloaded copy: the standalone page requests the live `CATALOG.md` from the public GitHub repository and previews resources from their recorded repository paths. A copy of the catalogue is embedded as a fallback if the live request is unavailable. The selected resource's catalogue information appears beside the preview. SVG and common image formats are shown visually; source text can be expanded when available.
 
 For GitHub Pages, publish the `main` branch from the repository root in **Settings → Pages**, then open the published site at `/viewer/`. Availability of Pages for a private repository depends on the GitHub plan and repository settings. For local testing, start a static server from the repository root, for example `python -m http.server 8000`, then open `http://localhost:8000/viewer/`.
 
