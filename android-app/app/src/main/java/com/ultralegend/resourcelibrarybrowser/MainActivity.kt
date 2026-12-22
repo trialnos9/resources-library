@@ -14,6 +14,10 @@ import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
 
 private data class LibraryEntry(
     val id: String,
@@ -82,8 +86,16 @@ class MainActivity : Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        WindowCompat.setDecorFitsSystemWindows(window, false)
         window.statusBarColor = bg
         window.navigationBarColor = Color.rgb(13, 15, 17)
+        if (android.os.Build.VERSION.SDK_INT >= 29) {
+            window.isNavigationBarContrastEnforced = false
+        }
+        WindowInsetsControllerCompat(window, window.decorView).apply {
+            isAppearanceLightStatusBars = false
+            isAppearanceLightNavigationBars = false
+        }
         entries = runCatching {
             assets.open("library/CATALOG.md").bufferedReader().use { CatalogParser.parse(it.readText()) }
         }.getOrDefault(emptyList())
@@ -149,6 +161,14 @@ class MainActivity : Activity() {
         }
         root.addView(nav)
         setContentView(root)
+        val baseTop = dp(12)
+        val baseBottom = dp(6)
+        ViewCompat.setOnApplyWindowInsetsListener(root) { view, windowInsets ->
+            val bars = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars())
+            view.setPadding(dp(16), baseTop + bars.top, dp(16), baseBottom + bars.bottom)
+            windowInsets
+        }
+        ViewCompat.requestApplyInsets(root)
         renderBrowse()
     }
 
