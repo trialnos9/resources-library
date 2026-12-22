@@ -1238,6 +1238,21 @@ For binary files, line numbers do not apply. Record the exact path and useful fi
 - **Related assets:** IC-0079–IC-0086 (same coordinated icon collection).
 - **Project associations:** Resource Library Browser App.
 
+### IC-0087 — Pencil (Lucide)
+
+- **Status:** Approved
+- **Description:** A diagonal pencil with a defined tip and eraser, used for editing and modification actions in the Resource Library Browser App.
+- **Tags:** pencil, edit, modify, editor, lucide, svg, resource-library-browser-app
+- **Repository path:** `resources/icons/collections/resource-library-browser-app-icons.txt`
+- **Internal location:** Lines 174–192; bundle marker `RESOURCE: IC-0087`.
+- **Format:** SVG (stored inside a neutral mixed-format text bundle)
+- **Technical details:** 24 × 24 viewBox; 2-unit stroke; rounded line caps and joins; `currentColor` stroke; native Lucide geometry.
+- **Source / creation:** Unmodified icon source from Lucide v0.456.0, retrieved from the official `lucide-icons/lucide` repository at tag `0.456.0`.
+- **Licence / attribution:** Lucide ISC License; see `resources/icons/LUCIDE-LICENSE.txt`. Copyright attribution is retained in that licence file.
+- **Usage notes:** Extract the SVG between this item's `BEGIN-CONTENT` and `END-CONTENT` markers. Set stroke colour through the consuming UI. This is the Lucide outline pencil drawing and is distinct from the filled Material Design pencil (IC-0068).
+- **Related assets:** IC-0079–IC-0086 (same coordinated icon collection); IC-0068 is a different pencil drawing.
+- **Project associations:** Resource Library Browser App.
+
 ### BG-0001 — Resource name
 
 - **Status:** Approved
