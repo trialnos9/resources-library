@@ -484,13 +484,27 @@ class MainActivity : Activity() {
         row.addView(Button(this).apply { text = "SAVE COPY"; setOnClickListener { editorText = source.text.toString(); saveSvgCopy() } }, LinearLayout.LayoutParams(0, dp(48), 1f))
         row.addView(Button(this).apply { text = "EXPORT"; setOnClickListener { editorText = source.text.toString(); exportSvg() } }, LinearLayout.LayoutParams(0, dp(48), 1f))
         body.addView(row)
+        body.addView(Button(this).apply { text = "OPEN SAVED COPIES"; setOnClickListener { openSavedCopies() } })
     }
     private fun saveSvgCopy() {
         if (!editorText.trimStart().startsWith("<svg")) { toast("Invalid SVG."); return }
         val dir = File(filesDir, "edited-resources").apply { mkdirs() }
         val safe = editorName.replace(Regex("[^A-Za-z0-9._-]"), "-")
         val file = File(dir, if (safe.endsWith(".svg", true)) safe else safe + ".svg")
-        runCatching { file.writeText(editorText); toast("Saved " + file.name) }.onFailure { toast("Save failed: " + it.message) }
+        val save = { runCatching { file.writeText(editorText); toast("Saved " + file.name) }.onFailure { toast("Save failed: " + it.message) } }
+        if (file.exists()) AlertDialog.Builder(this).setTitle("Replace saved copy?")
+            .setNegativeButton("CANCEL", null).setPositiveButton("REPLACE") { _, _ -> save() }.show()
+        else save()
+    }
+    private fun openSavedCopies() {
+        val files = File(filesDir, "edited-resources").listFiles()?.filter { it.isFile && it.extension.equals("svg", true) }.orEmpty()
+        if (files.isEmpty()) { toast("No saved SVG copies."); return }
+        AlertDialog.Builder(this).setTitle("Saved SVG copies")
+            .setItems(files.map { it.name }.toTypedArray()) { _, which ->
+                editorName = files[which].name
+                editorText = files[which].readText()
+                selectTab("Editor")
+            }.show()
     }
     private fun exportSvg() {
         if (!editorText.trimStart().startsWith("<svg")) { toast("Invalid SVG."); return }
