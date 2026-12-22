@@ -1,0 +1,29 @@
+# Resource Library Browser App
+
+Native Kotlin Android application stored inside this repository.
+
+## Open in Android Studio
+Clone the complete repository, then open the `android-app/` directory as the Gradle project root. Git continues to track the repository from its parent folder.
+
+## Foundation
+- Application ID: `com.ultralegend.resourcelibrarybrowser`
+- Initial version: `0.1.0`
+- Minimum Android: API 26
+- Compile/target SDK: 36
+- Gradle: 9.6.0
+- Android Gradle Plugin: 9.5.3
+- Gradle JDK: 17
+
+The bundled catalogue is a read-only bootstrap snapshot. Root `CATALOG.md` remains authoritative. The planned update workflow will replace the app-private local snapshot only after download and validation succeed.
+
+## Current implementation
+- Native Android project foundation and four-destination navigation shell.
+- Catalogue Markdown parser.
+- Search across names, IDs, tags, formats, and paths.
+- Category grouping and resource details.
+- SVG Editor and Settings are placeholders.
+- Update Library button is present; GitHub authentication and safe snapshot download are pending.
+
+Build release APKs locally. No GitHub Actions build is configured or required.
+
+APK naming: `Resource-Library-Browser-v<versionName>.apk`.

@@ -1,0 +1,248 @@
+package com.ultralegend.resourcelibrarybrowser
+
+import android.app.Activity
+import android.app.AlertDialog
+import android.graphics.Color
+import android.graphics.Typeface
+import android.os.Bundle
+import android.text.Editable
+import android.text.TextWatcher
+import android.view.Gravity
+import android.view.View
+import android.widget.Button
+import android.widget.EditText
+import android.widget.LinearLayout
+import android.widget.ScrollView
+import android.widget.TextView
+
+private data class LibraryEntry(
+    val id: String,
+    val name: String,
+    val category: String,
+    val status: String,
+    val description: String,
+    val tags: String,
+    val path: String,
+    val format: String
+)
+
+private object CatalogParser {
+    private val heading = Regex("""^### ([A-Z]{2}-\d{4}) — (.+)$""")
+    private val field = Regex("""^- \*\*(.+?):\*\*\s*(.*)$""")
+
+    fun parse(source: String): List<LibraryEntry> {
+        val entries = mutableListOf<LibraryEntry>()
+        var category = "Resources"
+        var item: MutableMap<String, String>? = null
+        fun finish() {
+            val data = item ?: return
+            val id = data["id"].orEmpty()
+            val name = data["name"].orEmpty()
+            if (id.isNotBlank() && name.isNotBlank()) {
+                entries.add(LibraryEntry(id, name, data["category"] ?: category,
+                    data["Status"].orEmpty(), data["Description"].orEmpty(),
+                    data["Tags"].orEmpty(), data["Repository path"].orEmpty(), data["Format"].orEmpty()))
+            }
+            item = null
+        }
+        source.lineSequence().forEach { raw ->
+            val line = raw.trim()
+            if (line.startsWith("## ") && !line.startsWith("### ")) {
+                finish()
+                category = line.removePrefix("## ").trim()
+            } else {
+                val match = heading.matchEntire(line)
+                if (match != null) {
+                    finish()
+                    item = mutableMapOf("id" to match.groupValues[1], "name" to match.groupValues[2], "category" to category)
+                } else {
+                    val target = item
+                    val found = field.matchEntire(line)
+                    if (target != null && found != null && found.groupValues[1] !in target) {
+                        target[found.groupValues[1]] = found.groupValues[2]
+                    }
+                }
+            }
+        }
+        finish()
+        return entries
+    }
+}
+
+class MainActivity : Activity() {
+    private val bg = Color.rgb(17, 19, 21)
+    private val panel = Color.rgb(28, 31, 34)
+    private val fg = Color.rgb(238, 240, 241)
+    private val muted = Color.rgb(157, 165, 170)
+    private val accent = Color.rgb(128, 203, 196)
+    private var entries: List<LibraryEntry> = emptyList()
+    private var query = ""
+    private lateinit var body: LinearLayout
+    private lateinit var search: EditText
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        window.statusBarColor = bg
+        window.navigationBarColor = Color.rgb(13, 15, 17)
+        entries = runCatching {
+            assets.open("library/CATALOG.md").bufferedReader().use { CatalogParser.parse(it.readText()) }
+        }.getOrDefault(emptyList())
+
+        val root = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(16), dp(12), dp(16), dp(6))
+            setBackgroundColor(bg)
+        }
+        val header = LinearLayout(this).apply { gravity = Gravity.CENTER_VERTICAL }
+        header.addView(TextView(this).apply {
+            text = "Resource Library"
+            textSize = 22f
+            setTextColor(fg)
+            typeface = Typeface.DEFAULT_BOLD
+        }, LinearLayout.LayoutParams(0, dp(44), 1f))
+        header.addView(Button(this).apply {
+            text = "UPDATE LIBRARY"
+            textSize = 10f
+            setOnClickListener {
+                AlertDialog.Builder(this@MainActivity)
+                    .setTitle("Library update")
+                    .setMessage("GitHub download and safe snapshot replacement are scheduled for the next implementation phase. The current local catalogue remains unchanged.")
+                    .setPositiveButton("OK", null).show()
+            }
+        })
+        root.addView(header)
+
+        search = EditText(this).apply {
+            hint = "Search names, IDs, tags, formats..."
+            textSize = 14f
+            setSingleLine(true)
+            setTextColor(fg)
+            setHintTextColor(muted)
+            setPadding(dp(12), 0, dp(12), 0)
+            setBackgroundColor(panel)
+            addTextChangedListener(object : TextWatcher {
+                override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) = Unit
+                override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
+                    query = s?.toString().orEmpty()
+                    renderBrowse()
+                }
+                override fun afterTextChanged(s: Editable?) = Unit
+            })
+        }
+        root.addView(search, LinearLayout.LayoutParams(-1, dp(48)).apply { topMargin = dp(10) })
+
+        val scroll = ScrollView(this)
+        body = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(0, dp(10), 0, dp(10)) }
+        scroll.addView(body)
+        root.addView(scroll, LinearLayout.LayoutParams(-1, 0, 1f))
+
+        val nav = LinearLayout(this).apply { gravity = Gravity.CENTER }
+        listOf("Browse", "Categories", "Editor", "Settings").forEach { tab ->
+            nav.addView(TextView(this).apply {
+                text = tab
+                gravity = Gravity.CENTER
+                textSize = 12f
+                setTextColor(if (tab == "Browse") accent else muted)
+                setPadding(dp(2), dp(12), dp(2), dp(12))
+                setOnClickListener { selectTab(tab) }
+            }, LinearLayout.LayoutParams(0, dp(46), 1f))
+        }
+        root.addView(nav)
+        setContentView(root)
+        renderBrowse()
+    }
+
+    private fun selectTab(tab: String) {
+        search.visibility = if (tab == "Browse") View.VISIBLE else View.GONE
+        when (tab) {
+            "Browse" -> renderBrowse()
+            "Categories" -> renderCategories()
+            "Editor" -> placeholder("SVG Editor", "The simplified SVG editor is planned for a later phase. Original library files will remain untouched.")
+            else -> placeholder("Settings", "Theme controls, GitHub connection, local library information, and logout are planned for later phases.")
+        }
+    }
+
+    private fun renderBrowse() {
+        body.removeAllViews()
+        val filtered = entries.filter { e ->
+            (e.id + " " + e.name + " " + e.category + " " + e.status + " " + e.description + " " + e.tags + " " + e.path + " " + e.format)
+                .contains(query.trim(), ignoreCase = true)
+        }
+        label(filtered.size.toString() + " resources", 13f, muted)
+        filtered.forEach { e ->
+            val card = LinearLayout(this).apply {
+                orientation = LinearLayout.HORIZONTAL
+                gravity = Gravity.CENTER_VERTICAL
+                setPadding(dp(10), dp(9), dp(10), dp(9))
+                setBackgroundColor(panel)
+                setOnClickListener { showDetails(e) }
+            }
+            card.addView(TextView(this).apply {
+                text = e.name.take(1).uppercase()
+                textSize = 19f
+                gravity = Gravity.CENTER
+                setTextColor(accent)
+                typeface = Typeface.DEFAULT_BOLD
+                setBackgroundColor(Color.rgb(38, 48, 49))
+            }, LinearLayout.LayoutParams(dp(42), dp(42)))
+            val labels = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(12), 0, 0, 0) }
+            labels.addView(TextView(this).apply {
+                text = e.name
+                textSize = 14f
+                setTextColor(fg)
+                typeface = Typeface.DEFAULT_BOLD
+            })
+            labels.addView(TextView(this).apply {
+                text = e.id + "  •  " + e.format.ifBlank { e.category }
+                textSize = 11f
+                setTextColor(muted)
+            })
+            card.addView(labels, LinearLayout.LayoutParams(0, -2, 1f))
+            body.addView(card, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(7) })
+        }
+        if (filtered.isEmpty()) label("No matching resources found.", 14f, muted)
+    }
+
+    private fun renderCategories() {
+        body.removeAllViews()
+        entries.groupBy { it.category }.toSortedMap().forEach { (category, items) ->
+            body.addView(TextView(this).apply {
+                text = category + "     " + items.size
+                textSize = 15f
+                setTextColor(fg)
+                setPadding(dp(14), dp(15), dp(14), dp(15))
+                setBackgroundColor(panel)
+                setOnClickListener { search.setText(category); selectTab("Browse") }
+            }, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(7) })
+        }
+    }
+
+    private fun showDetails(e: LibraryEntry) {
+        val message = buildString {
+            append(e.id).append('\n').append(e.category)
+            if (e.status.isNotBlank()) append("\nStatus: ").append(e.status)
+            if (e.format.isNotBlank()) append("\nFormat: ").append(e.format)
+            if (e.description.isNotBlank()) append("\n\n").append(e.description)
+            if (e.tags.isNotBlank()) append("\n\nTags: ").append(e.tags)
+            if (e.path.isNotBlank()) append("\n\nPath: ").append(e.path)
+        }
+        AlertDialog.Builder(this).setTitle(e.name).setMessage(message).setPositiveButton("CLOSE", null).show()
+    }
+
+    private fun placeholder(title: String, message: String) {
+        body.removeAllViews()
+        label(title, 20f, fg)
+        label(message, 14f, muted)
+    }
+
+    private fun label(value: String, size: Float, color: Int) {
+        body.addView(TextView(this).apply {
+            text = value
+            textSize = size
+            setTextColor(color)
+            setPadding(dp(2), dp(8), dp(2), dp(12))
+        })
+    }
+
+    private fun dp(value: Int): Int = (value * resources.displayMetrics.density).toInt()
+}
