@@ -313,9 +313,14 @@ class MainActivity : Activity() {
         if (entry.format.contains("PNG", true) || entry.format.contains("JPEG", true) ||
             entry.format.contains("JPG", true) || entry.format.contains("WEBP", true)) {
             return runCatching {
-                assets.open("library/" + path).use { stream ->
-                    val decoded = BitmapFactory.decodeStream(stream) ?: return@runCatching null
-                    Bitmap.createScaledBitmap(decoded, size, size, true)
+                val safe = safePath(path) ?: return@runCatching null
+                val local = File(activeDir, safe)
+                val stream = if (local.isFile) local.inputStream() else assets.open("library/" + safe)
+                stream.use {
+                    val decoded = BitmapFactory.decodeStream(it) ?: return@runCatching null
+                    val ratio = minOf(size.toFloat() / decoded.width, size.toFloat() / decoded.height)
+                    Bitmap.createScaledBitmap(decoded, (decoded.width * ratio).toInt().coerceAtLeast(1),
+                        (decoded.height * ratio).toInt().coerceAtLeast(1), true)
                 }
             }.getOrNull()
         }
