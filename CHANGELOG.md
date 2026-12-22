@@ -248,3 +248,11 @@ Locations:
 - `viewer/viewer.css`
 - `README.md`
 - `CATALOG.md`
+
+
+## 2026-12-22 — Restore the root Resource Library page
+- Restored the editor-enabled Resource Library as the root `index.html` instead of redirecting into a separate viewer folder.
+- Preserved Palette, Visual Editor, Code Editor, catalogue browsing, and Light/Dark theme controls.
+- Set Light as the initial theme and gave the artwork preview a neutral checkerboard background so dark icons remain visible in either theme.
+- Updated catalogue parsing to exclude entry templates and select the current revision when an entry lists multiple repository paths.
+- Removed the redundant `viewer/` directory and the duplicate `resource-library.html` page.
