@@ -7,6 +7,11 @@ All timestamps use UTC.
 ## Entries
 
 2026-12-22 UTC
+Added eight reusable Lucide v0.456.0 SVG icons selected for the Resource Library Browser App proposal (IC-0079–IC-0086). Reused existing library assets for Folder, Settings, Search, Copy, and Pencil rather than duplicating them. Preserved native SVG source and recorded per-icon bundle locations and attribution.
+Location: `resources/icons/collections/resource-library-browser-app-icons.txt`; catalogue: `CATALOG.md`.
+
+
+2026-12-22 UTC
 Added the original Personal IOU Manager launcher artwork and 27 interface vector icons for the IOU Droid port. Stored the launcher image as PNG and the vector drawings in one mixed-format collection, with individual catalogue entries.
 Locations:
 - `resources/projects/iou-droid/icons/20261222T120000Z (personal-iou-manager-launcher).png`
