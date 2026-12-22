@@ -98,27 +98,27 @@ function parseCatalog(markdown){
  const lines=markdown.split(/\r?\n/),items=[];let category="Resources",current=null,inFence=false,insideEntries=false;
  const finish=()=>{if(current)items.push(current);current=null;};
  for(const line of lines){
-  if(/^\\s*```/.test(line)){inFence=!inFence;continue;}
+  if(/^\s*```/.test(line)){inFence=!inFence;continue;}
   if(inFence)continue;
-  const section=line.match(/^##\\s+(.+?)\\s*$/);
+  const section=line.match(/^##\s+(.+?)\s*$/);
   if(section){
    const heading=section[1].trim().toLowerCase();
    if(heading==="entry templates")break;
    if(heading==="catalogue entries"){insideEntries=true;continue;}
-   if(insideEntries)category=section[1].replace(/\\s+assets$/i,"").replace(/\\b\\w/g,c=>c.toUpperCase());
+   if(insideEntries)category=section[1].replace(/\s+assets$/i,"").replace(/\b\w/g,c=>c.toUpperCase());
   }
   if(!insideEntries)continue;
-  const heading=line.match(/^###\\s+([A-Z]{2}-\\d{4})\\s+[—–-]\\s+(.+?)\\s*$/);
+  const heading=line.match(/^###\s+([A-Z]{2}-\d{4})\s+[—–-]\s+(.+?)\s*$/);
   if(heading){finish();current={id:heading[1],name:heading[2],category,fields:{paths:[]}};continue;}
   if(!current)continue;
-  const field=line.match(/^\\s*-\\s+\\*\\*(.+?):\\*\\*\\s*(.*)$/);
+  const field=line.match(/^\s*-\s+\*\*(.+?):\*\*\s*(.*)$/);
   if(field){
    const label=field[1].trim(),value=field[2].trim(),key=fieldMap[label];
    if(key)current.fields[key]=value;
    if(label==="Repository paths")current.fields.paths=[];
    continue;
   }
-  const pathLine=line.match(/^\\s+-\\s+(?:(.+?):\\s*)?`([^`]+)`\\s*$/);
+  const pathLine=line.match(/^\s+-\s+(?:(.+?):\s*)?`([^`]+)`\s*$/);
   if(pathLine&&current.fields.paths)current.fields.paths.push({label:(pathLine[1]||"").trim(),path:pathLine[2].trim()});
  }
  finish();return items;
