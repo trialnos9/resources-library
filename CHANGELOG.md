@@ -267,3 +267,7 @@ Locations:
 - Added a complete embedded `CATALOG.md` fallback to the root `index.html`.
 - The page still attempts to load the live catalogue first, then displays the saved catalogue if both live sources fail.
 - Added a visible saved-catalogue indicator when fallback mode is active.
+
+2026-12-22 UTC
+Corrected the Resource Library Browser App icon duplicate check: IC-0018 Search, IC-0020 Copy, IC-0043 Settings, and IC-0045 Folder have identical Lucide v0.456.0 drawing geometry and are reused. IC-0068 Pencil is a different filled Material Design drawing, not a duplicate; added the distinct Lucide outline pencil as IC-0087. The earlier entry's mention of reusing Pencil refers only to the initial mistaken selection; use IC-0087 for the proposal.
+Location: `resources/icons/collections/resource-library-browser-app-icons.txt`; `CATALOG.md`.
