@@ -11,3 +11,7 @@
 - Updated the app window to handle system bar insets with edge-to-edge layout support.
 - Kept the content clear of the status bar and bottom navigation area on supported Android versions.
 - Set dark system-bar icon styling to match the current dark interface.
+
+## 0.1.2 — App bar identity
+- Added the RL Browser vector icon to the left side of the top app bar.
+- Updated the visible app title from Resource Library to RL Browser.
