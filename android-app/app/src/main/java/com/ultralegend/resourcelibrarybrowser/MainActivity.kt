@@ -261,7 +261,25 @@ class MainActivity : Activity() {
         var previewShown = false
         if (source != null && e.format.contains("SVG", true)) {
             val svg = Regex("(?s)BEGIN-CONTENT\\s*(.*?)\\s*END-CONTENT").find(source)?.groupValues?.get(1)
-                ?: source.takeIf { it.trimStart().startsWith("<svg") }
+                ?: source.takeIf { it.contains("<svg") && !it.contains("<symbol") && !it.contains("ASSET:") }
+                ?: run {
+                    val symbol = Regex("(?s)<symbol\\b[^>]*id=[\\"']([^\\"]+)[\\"'][^>]*>.*?</symbol>").findAll(source)
+                        .firstOrNull { it.groupValues[1].startsWith(e.id.lowercase()) }
+                    if (symbol != null) {
+                        val symbolId = Regex("id=[\\"']([^\\"]+)[\\"']").find(symbol.value)?.groupValues?.get(1)
+                        if (symbolId != null) "<svg xmlns=\\"http://www.w3.org/2000/svg\\" viewBox=\\"0 0 24 24\\" width=\\"160\\" height=\\"160\\">" + symbol.value + "<use href=\\"#" + symbolId + "\\"/></svg>" else null
+                    } else {
+                        val start = source.indexOf("ASSET: " + e.id + " START")
+                        val end = source.indexOf("ASSET: " + e.id + " END", start.coerceAtLeast(0))
+                        if (start >= 0 && end > start) {
+                            val group = Regex("(?s)<g\\b[^>]*id=[\\"']" + e.id + "[\\"'][^>]*>.*?</g>").find(source.substring(start, end))?.value
+                            if (group != null) {
+                                val offset = Regex("translate\\(([-0-9.]+)").find(group)?.groupValues?.get(1) ?: "0"
+                                "<svg xmlns=\\"http://www.w3.org/2000/svg\\" viewBox=\\"" + offset + " 0 24 24\\" width=\\"160\\" height=\\"160\\">" + group + "</svg>"
+                            } else null
+                        } else null
+                    }
+                }
             if (svg != null) {
                 val web = WebView(this).apply {
                     setBackgroundColor(bg)
