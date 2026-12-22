@@ -2,6 +2,7 @@ package com.ultralegend.resourcelibrarybrowser
 
 import android.app.Activity
 import android.app.AlertDialog
+import android.graphics.BitmapFactory
 import android.graphics.Color
 import android.graphics.Typeface
 import android.graphics.drawable.Drawable
@@ -208,14 +209,24 @@ class MainActivity : Activity() {
                 setBackgroundColor(panel)
                 setOnClickListener { showDetails(e) }
             }
-            card.addView(TextView(this).apply {
-                text = e.name.take(1).uppercase()
-                textSize = 19f
-                gravity = Gravity.CENTER
-                setTextColor(accent)
-                typeface = Typeface.DEFAULT_BOLD
-                setBackgroundColor(Color.rgb(38, 48, 49))
-            }, LinearLayout.LayoutParams(dp(42), dp(42)))
+            val thumbnail = loadRaster(e)
+            if (thumbnail != null) {
+                card.addView(ImageView(this).apply {
+                    setImageBitmap(thumbnail)
+                    scaleType = ImageView.ScaleType.CENTER_CROP
+                    contentDescription = e.name
+                    setBackgroundColor(Color.rgb(38, 48, 49))
+                }, LinearLayout.LayoutParams(dp(54), dp(54)))
+            } else {
+                card.addView(TextView(this).apply {
+                    text = if (e.format.contains("SVG", true)) "SVG" else if (e.format.contains("VECTOR", true)) "XML" else e.name.take(1).uppercase()
+                    textSize = 11f
+                    gravity = Gravity.CENTER
+                    setTextColor(accent)
+                    typeface = Typeface.DEFAULT_BOLD
+                    setBackgroundColor(Color.rgb(38, 48, 49))
+                }, LinearLayout.LayoutParams(dp(54), dp(54)))
+            }
             val labels = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(12), 0, 0, 0) }
             labels.addView(TextView(this).apply {
                 text = e.name
@@ -232,6 +243,16 @@ class MainActivity : Activity() {
             body.addView(card, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(7) })
         }
         if (filtered.isEmpty()) label("No matching resources found.", 14f, muted)
+    }
+
+    private fun loadRaster(entry: LibraryEntry): android.graphics.Bitmap? {
+        if (!entry.format.contains("PNG", true) && !entry.format.contains("JPEG", true) &&
+            !entry.format.contains("JPG", true) && !entry.format.contains("WEBP", true)) return null
+        val path = entry.path.trim().removeSurrounding(96.toChar().toString())
+        if (path.isBlank()) return null
+        return runCatching {
+            assets.open("library/" + path).use { BitmapFactory.decodeStream(it) }
+        }.getOrNull()
     }
 
     private fun renderCategories() {
@@ -259,6 +280,15 @@ class MainActivity : Activity() {
             assets.open("library/" + path).bufferedReader().use { it.readText() }
         }.getOrNull()
         var previewShown = false
+        val raster = loadRaster(e)
+        if (raster != null) {
+            content.addView(ImageView(this).apply {
+                setImageBitmap(raster)
+                scaleType = ImageView.ScaleType.FIT_CENTER
+                adjustViewBounds = true
+            }, LinearLayout.LayoutParams(-1, dp(220)))
+            previewShown = true
+        }
         if (source != null && e.format.contains("SVG", true)) {
             val svg = Regex("(?s)BEGIN-CONTENT\\s*(.*?)\\s*END-CONTENT").find(source)?.groupValues?.get(1)
                 ?: source.takeIf { it.contains("<svg") && !it.contains("<symbol") && !it.contains("ASSET:") }

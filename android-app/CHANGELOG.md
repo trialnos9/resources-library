@@ -25,3 +25,9 @@
 ## 0.2.1 — SVG collection previews
 - Added extraction and preview support for individual SVG symbol and grouped-vector assets stored inside collection files.
 - Used catalogue asset IDs to select the matching collection item without modifying the source collection.
+
+## 0.2.2 — Raster previews and Browse thumbnails
+- Added offline PNG decoding for registered raster resources.
+- Added raster artwork thumbnails to Browse and larger raster previews to resource details.
+- Bundled the currently registered IOU Droid PNG resource into the app's local read-only snapshot.
+- Other raster resources will appear as thumbnails when their files are registered and included in a future snapshot.
