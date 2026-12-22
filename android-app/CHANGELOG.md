@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.0 — Feature implementation in progress
+- Bumped app identity to version 0.4.0 (versionCode 8) for the next implementation batch.
+- Enabled Android Internet permission with cleartext traffic disabled in preparation for HTTPS-only public library synchronization.
+
 ## 0.3.0 — Resource previews, version identity, and themes
 - Added a visible version label to the app bar and About section; versionCode is now 7.
 - Corrected SVG extraction to select the matching RESOURCE or ASSET ID instead of the first item in a collection.
