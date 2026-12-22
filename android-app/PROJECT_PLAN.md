@@ -1,28 +1,78 @@
 # RL Browser — Project Plan
 
-Current release: **0.4.0** (versionCode **8**)
+Current app release: **0.4.0** (versionCode **8**)
+
+## Project structure
+```
+android-app/
+├── app/src/main/
+│   ├── AndroidManifest.xml
+│   ├── assets/library/             # bundled offline bootstrap snapshot
+│   ├── java/com/ultralegend/resourcelibrarybrowser/MainActivity.kt
+│   └── res/                        # launcher and Android resources
+├── app/build.gradle.kts
+├── gradle/wrapper/
+├── build.gradle.kts
+├── settings.gradle.kts
+├── gradle.properties
+├── README.md
+├── CHANGELOG.md
+└── PROJECT_PLAN.md
+```
+
+The repository-root `CATALOG.md` is authoritative. The APK assets are a read-only bootstrap. A successful update is stored in app-private storage; the app never writes to the GitHub repository.
 
 ## Phase 0 — Android foundation
-Complete: native Kotlin app, four destinations, launcher, system-bar insets, JDK 17, AGP 9.5.3 and Gradle 9.6.0.
+**Status: Complete**
+- Native Kotlin application, launcher, four destinations, system-bar inset handling.
+- JDK 17, AGP 9.5.3, Gradle 9.6.0, version identity and APK naming convention.
 
-## Phase 1 — Offline browser
-Implemented; physical-device acceptance pending: catalogue parsing, search, categories, details, SVG/VectorDrawable/raster previews, Light/Dark/Black themes and bundled fallback.
+## Phase 1 — Offline browser and rendering
+**Status: Implemented; physical-device acceptance pending**
+- Catalogue parsing, search, categories, details and visible version.
+- Per-ID standalone SVG, RESOURCE, symbol, ASSET, VectorDrawable and raster previews.
+- Light, Dark and Black themes with persisted selection.
+- Bundled offline snapshot remains available before the first successful update.
 
 ## Phase 2 — Public GitHub synchronization
-Pending implementation: public revision/catalogue fetch, HTTPS resource downloads, validation, staging, atomic activation and rollback. Public read requires no token.
+**Status: Implemented; physical-device/network acceptance pending**
+- Reads public repository revision and authoritative catalogue over HTTPS; no authentication or token.
+- Downloads unique referenced resource paths with per-file and total size limits.
+- Rejects paths outside resources/ and traversal attempts.
+- Stages and validates files before activation; preserves the previous snapshot if activation fails.
+- Reloads app-private snapshot on startup and shows revision/update time in Settings.
+- Offline browsing remains available between updates.
 
 ## Phase 3 — SVG editor
-Pending implementation: source editing, preview, save-copy and export. Original library assets must remain read-only.
+**Status: Implemented; physical-device acceptance pending**
+- Opens SVG catalogue resources from their detail view or creates a new SVG.
+- Source editing and on-demand live preview.
+- Saves separate app-private copies, lists/reopens saved copies, and confirms replacement of an existing edited copy.
+- Exports through Android's document picker.
+- Never overwrites bundled or downloaded library originals.
 
 ## Phase 4 — Release hardening
-Pending implementation and device verification: download limits, malformed-resource handling, performance, accessibility and release checks.
+**Status: Implementation pass complete; physical-device verification pending**
+- Download bounds, safe paths, staged activation and rollback.
+- Offline fallback and preview error isolation.
+- Scrollable UI, themes, navigation and system-bar insets retained.
+- Physical device is the final acceptance gate.
 
-## Physical device acceptance
-- [ ] Verify visible version and offline browsing.
-- [ ] Test all themes and representative resource formats.
-- [ ] Test public update and no-change check.
-- [ ] Verify offline fallback and failed-update rollback.
-- [ ] Test SVG editing, save-copy and export.
-- [ ] Verify original resources are unchanged.
+## Physical-device acceptance checklist
+- [ ] Build/install 0.4.0 and verify the version label.
+- [ ] Test offline browse/search and representative SVG, VectorDrawable and raster resources.
+- [ ] Test individual IDs in RESOURCE, ASSET and symbol collections.
+- [ ] Check Light, Dark and Black themes.
+- [ ] Run Update Library over a network; verify revision and update time.
+- [ ] Repeat update without repository changes; verify up-to-date response.
+- [ ] Disable network and verify offline browsing.
+- [ ] Edit an SVG, preview, save a copy, reopen it and export it.
+- [ ] Verify original resources remain unchanged.
+- [ ] Test failed/interrupted update and verify previous snapshot remains available.
 
-Use JDK 17, AGP 9.5.3, Gradle 9.6.0. Release APK only: `RL-Browser-v<versionName>.apk`.
+## Maintenance
+- Keep versionName/versionCode synchronized and visible.
+- Append new release notes at the top; retain older entries.
+- Maintain README and this plan with every implementation change.
+- Use JDK 17, AGP 9.5.3 and Gradle 9.6.0.
+- Release APK only: `RL-Browser-v<versionName>.apk`; no AAB.

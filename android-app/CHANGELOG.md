@@ -1,8 +1,13 @@
 # Changelog
 
-## 0.4.0 — Feature implementation in progress
-- Bumped app identity to version 0.4.0 (versionCode 8) for the next implementation batch.
-- Enabled Android Internet permission with cleartext traffic disabled in preparation for HTTPS-only public library synchronization.
+## 0.4.0 — Public library sync and SVG editor
+- Added public GitHub commit revision checking and HTTPS download of the authoritative root catalogue and registered resource files without requiring sign-in or a personal access token.
+- Added bounded per-file and total download sizes, resource-path filtering, staged downloads, catalogue validation, and previous-snapshot preservation on activation failure.
+- Loads the installed app-private catalogue after restart and reads updated resources from the installed snapshot while retaining the bundled offline bootstrap.
+- Added installed revision and last successful update information to Settings.
+- Implemented SVG source editing, preview rendering, separate app-private save copies, reopening saved copies, overwrite confirmation, and document-picker export.
+- Added INTERNET permission and disabled cleartext traffic.
+- Updated version to 0.4.0 (versionCode 8).
 
 ## 0.3.0 — Resource previews, version identity, and themes
 - Added a visible version label to the app bar and About section; versionCode is now 7.

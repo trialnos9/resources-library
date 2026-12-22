@@ -1,12 +1,31 @@
 # RL Browser
 
-Native Kotlin Android application.
+Native Kotlin Android application stored in this repository.
 
+## App identity
 - Application ID: `com.ultralegend.resourcelibrarybrowser`
-- Version: `0.4.0` (versionCode `8`)
+- Version: **0.4.0** (versionCode **8**)
 - Minimum Android API 26; compile/target SDK 36
-- AGP 9.5.3; Gradle 9.6.0; Gradle JDK 17
+- Android Gradle Plugin 9.5.3; Gradle 9.6.0; Gradle JDK 17
 
-Features: offline catalogue browsing, search, categories, SVG/vector/raster previews, Light/Dark/Black themes. The next implementation scope is public GitHub synchronization and SVG editing. Release APK: `RL-Browser-v<versionName>.apk`.
+## Implemented
+- Offline-first catalogue browser with search, categories, details and visible app version.
+- SVG, Android VectorDrawable and raster preview rendering.
+- Light, Dark and Black themes with persisted selection.
+- Public GitHub revision check and HTTPS download of the authoritative catalogue and referenced resource files; public read needs no sign-in or token.
+- Download limits, safe resource-path filtering, staging, validation and preservation of the prior snapshot if activation fails.
+- SVG editor with source editing, preview, separate app-private save copies, saved-copy reopening, explicit overwrite confirmation for edited copies, and Android document-picker export.
+- Original bundled/downloaded resources remain read-only.
+- Settings shows installed revision and last successful update time.
+- Internet permission is present; cleartext traffic is disabled.
 
-See PROJECT_PLAN.md and CHANGELOG.md.
+## Project layout
+- `app/src/main/assets/library/`: bundled offline bootstrap snapshot.
+- `app/src/main/java/com/ultralegend/resourcelibrarybrowser/`: application source.
+- `app/src/main/res/`: launcher and Android resources.
+- `PROJECT_PLAN.md`: phases and physical-device acceptance checklist.
+- `CHANGELOG.md`: release history.
+
+## Build
+Use Gradle JDK 17. Open `android-app/` in Android Studio and build a release APK locally.
+APK naming: `RL-Browser-v<versionName>.apk`. Release APK only; no AAB.
