@@ -63,7 +63,7 @@ These are extension examples, not a requirement to create every directory now.
 
 ## 3. Visual browser
 
-The root `index.html` is the browser-based Resource Library. Open it directly in a browser, or publish the repository root with GitHub Pages. It reads `CATALOG.md` and previews resources from their recorded repository paths. The page includes Palette, SVG Visual Editor, Code Editor, and a Light/Dark theme switch.
+The root `index.html` is the browser-based Resource Library. Open it directly in a browser, or publish the repository root with GitHub Pages. It requests the latest `CATALOG.md` from GitHub and includes an embedded catalogue fallback for offline, local-file, or blocked-network use. Resource previews load from their recorded repository paths. The page includes Palette, SVG Visual Editor, Code Editor, and a Light/Dark theme switch.
 
 For GitHub Pages, publish the `main` branch from the repository root in **Settings → Pages**, then open the published site at the site root (`/`). For local testing, open the root `index.html` directly or start a static server from the repository root, for example `python -m http.server 8000`, then open `http://localhost:8000/`.
 
