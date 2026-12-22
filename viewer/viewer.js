@@ -1,25 +1,46 @@
 (() => {
 "use strict";
-const CATALOG_URL="../CATALOG.md", ANDROID_NS="http://schemas.android.com/apk/res/android";
-const state={items:[],selectedId:null,category:"All",query:"",previewToken:0,previewCache:new Map()};
+const CATALOG_URL="https://raw.githubusercontent.com/trialnos9/resources-library/main/CATALOG.md", CATALOG_FALLBACK="", REPO_RAW="https://raw.githubusercontent.com/trialnos9/resources-library/main/", ANDROID_NS="http://schemas.android.com/apk/res/android";
+const state={items:[],selectedId:null,category:"All",query:"",previewToken:0,previewCache:new Map(),catalogSource:"live"};
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fieldMap={"Status":"status","Description":"description","Tags":"tags","Repository path":"path","Internal location":"location","Format":"format","Technical details":"technical","Source / creation":"source","Licence / attribution":"licence","Usage notes":"usage","Related assets":"related","Project associations":"projects"};
 function parseCatalog(md){
- const lines=md.split(/\r?\n/),items=[];let category="Resources",current=null;
+ const lines=md.split(/\r?\n/),items=[];let category="Resources",current=null,insideEntries=false;
  const finish=()=>{if(current)items.push(current);current=null;};
  for(const line of lines){
-  const sec=line.match(/^##\s+(.+?)\s*$/);if(sec)category=sec[1].replace(/\s+assets$/i,"").replace(/\b\w/g,c=>c.toUpperCase());
+  const sec=line.match(/^##\s+(.+?)\s*$/);
+  if(sec){
+   const heading=sec[1].trim();
+   if(heading.toLowerCase()==="entry templates")break;
+   if(heading.toLowerCase()==="catalogue entries"){insideEntries=true;continue;}
+   if(insideEntries)category=heading.replace(/\s+assets$/i,"").replace(/\b\w/g,c=>c.toUpperCase());
+  }
+  if(!insideEntries)continue;
   const h=line.match(/^###\s+([A-Z]{2}-\d{4})\s+[—–-]\s+(.+?)\s*$/);
-  if(h){finish();current={id:h[1],name:h[2],category,fields:{}};continue;}
-  if(!current)continue;const f=line.match(/^\s*-\s+\*\*(.+?):\*\*\s*(.*)$/);
-  if(f){const k=fieldMap[f[1].trim()];if(k)current.fields[k]=f[2].trim();}
- }finish();return items;
+  if(h){finish();current={id:h[1],name:h[2],category,fields:{paths:[]}};continue;}
+  if(!current)continue;
+  const f=line.match(/^\s*-\s+\*\*(.+?):\*\*\s*(.*)$/);
+  if(f){
+   const label=f[1].trim(),value=f[2].trim(),k=fieldMap[label];
+   if(k)current.fields[k]=value;
+   if(label==="Repository paths")current.fields.paths=[];
+   continue;
+  }
+  const pathLine=line.match(/^\s+-\s+(?:(.+?):\s*)?`([^`]+)`\s*$/);
+  if(pathLine&&current.fields.paths)current.fields.paths.push({label:(pathLine[1]||"").trim(),path:pathLine[2].trim()});
+ }
+ finish();return items;
 }
-function pathFor(item){const raw=item.fields.path||"",m=raw.match(/[\x60]([^\x60]+)[\x60]/);return m?m[1]:raw.trim();}
+function pathFor(item){
+ const paths=item.fields.paths||[];
+ const current=paths.find(x=>/current revision/i.test(x.label))||paths[0];
+ const raw=current?.path||item.fields.path||"",m=raw.match(/[\x60]([^\x60]+)[\x60]/);
+ return m?m[1]:raw.trim();
+}
 function clean(v){return String(v||"").replace(/^[\x60]|[\x60]$/g,"").trim();}
 function tagsFor(i){return(i.fields.tags||"").split(",").map(clean).filter(Boolean);}
-function assetUrl(i){const p=pathFor(i);return p?"../"+p.split("/").map(encodeURIComponent).join("/"):"";}
+function assetUrl(i){const p=pathFor(i);return p?REPO_RAW+p.split("/").map(encodeURIComponent).join("/"):"";}
 function matches(i){return(i.category===""+state.category||state.category==="All")&&[i.id,i.name,i.category,...Object.values(i.fields)].join(" ").toLowerCase().includes(state.query.toLowerCase());}
 function renderFilters(){const cats=["All",...new Set(state.items.map(x=>x.category))];$("category-filters").innerHTML=cats.map(c=>'<button class="filter '+(state.category===c?"active":"")+'" data-category="'+esc(c)+'">'+esc(c)+"</button>").join("");}
 function svgData(s){return"data:image/svg+xml;charset=utf-8,"+encodeURIComponent(s);}
