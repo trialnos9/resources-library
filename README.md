@@ -324,3 +324,7 @@ Before considering a resource addition complete, verify:
 ## 14. Maintenance principle
 
 Prefer clarity, traceability, and preservation over clever automation or excessive folder complexity. The catalogue should always tell a person exactly what exists and where to find it. The README should always explain how to maintain that system. The changelog should always provide a concise history of additions and changes.
+
+
+## Opening the Resource Library
+Open the repository's root `index.html` (or the GitHub Pages site root). The page includes the catalogue browser, Palette, SVG Visual Editor, Code Editor, and Light/Dark theme switch. It reads `CATALOG.md` and loads resource files directly from this repository. There is no separate viewer folder.
