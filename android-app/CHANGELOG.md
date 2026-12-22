@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.2 — Kotlin escape fix
+- Replaced the invalid escaped backslash character literal and unnecessary escaped backtick with valid Kotlin literals.
+- Updated version to 0.4.2 (versionCode 10).
+
 ## 0.4.1 — Kotlin compile fixes
 - Added `reloadCatalogue()` to load the installed catalogue after an update or the bundled catalogue on first launch.
 - Added a shared safe-path validator for resource reads and raster previews.

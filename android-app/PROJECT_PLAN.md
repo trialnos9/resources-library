@@ -1,6 +1,6 @@
 # RL Browser — Project Plan
 
-Current app release: **0.4.1** (versionCode **9**)
+Current app release: **0.4.2** (versionCode **10**)
 
 ## Project structure
 ```
@@ -50,6 +50,10 @@ The repository-root `CATALOG.md` is authoritative. The APK assets are a read-onl
 - Saves separate app-private copies, lists/reopens saved copies, and confirms replacement of an existing edited copy.
 - Exports through Android's document picker.
 - Never overwrites bundled or downloaded library originals.
+
+## Maintenance fix 0.4.2
+- Corrected Kotlin character escaping in `safePath()`.
+- Physical-device rebuild remains pending.
 
 ## Maintenance fix 0.4.1
 - Restored the missing catalogue-loading and safe-path helpers.

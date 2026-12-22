@@ -4,9 +4,12 @@ Native Kotlin Android application stored in this repository.
 
 ## App identity
 - Application ID: `com.ultralegend.resourcelibrarybrowser`
-- Version: **0.4.1** (versionCode **9**)
+- Version: **0.4.2** (versionCode **10**)
 - Minimum Android API 26; compile/target SDK 36
 - Android Gradle Plugin 9.5.3; Gradle 9.6.0; Gradle JDK 17
+
+## 0.4.2 maintenance
+- Corrected Kotlin character escaping in the resource-path normalizer.
 
 ## 0.4.1 maintenance
 - Restored the missing startup catalogue loader and safe resource-path helper.

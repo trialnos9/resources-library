@@ -123,7 +123,7 @@ class MainActivity : Activity() {
     }
 
     private fun safePath(rawPath: String): String? {
-        val path = rawPath.trim().removeSurrounding("\u0060").replace('\\\\', '/')
+        val path = rawPath.trim().removeSurrounding("`").replace('\\', '/')
         if (path.isBlank() || path.startsWith("/") || Regex("^[A-Za-z]:").containsMatchIn(path)) return null
         val segments = path.split("/")
         if (segments.any { it.isBlank() || it == "." || it == ".." }) return null
