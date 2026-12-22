@@ -606,6 +606,214 @@ Registered resources are listed below. New resources are added to their relevant
 - **Related assets:** IC-0035 and IC-0036.
 - **Project associations:** KeyStore Generator Android app.
 
+### IC-0038 — Key Round
+
+- **Status:** Approved
+- **Description:** A key symbol in a circular bow, used for key and credential actions.
+- **Tags:** key, key-round, keystore, credential, security, lucide, svg, navigation, key-store-generator
+- **Repository path:** `resources/projects/key-store-generator/icons/navigation-icons.txt`
+- **Internal location:** Lines 3–10; bundle marker `RESOURCE: IC-0038`.
+- **Format:** SVG (stored inside a neutral mixed-format text bundle)
+- **Technical details:** 24 × 24 viewBox; 2-unit stroke; rounded line caps and joins; `currentColor` stroke; native Lucide geometry.
+- **Source / creation:** Unmodified icon source from Lucide v0.456.0, retrieved from the official `lucide-icons/lucide` repository at tag `0.456.0`.
+- **Licence / attribution:** Lucide ISC License; see `resources/icons/LUCIDE-LICENSE.txt`. Copyright attribution is retained in that licence file.
+- **Usage notes:** Extract the SVG between this item's `BEGIN-CONTENT` and `END-CONTENT` markers. Set stroke colour through the consuming UI. These icons were selected for KeyStore Generator navigation/settings concepts and may be reused elsewhere.
+- **Related assets:** IC-0038–IC-0050 (same coordinated icon collection).
+- **Project associations:** KeyStore Generator; future Personal Text Editor and Password Manager concepts where appropriate.
+
+
+### IC-0039 — Folder Key
+
+- **Status:** Approved
+- **Description:** A folder combined with a key, used for managed keystore collections.
+- **Tags:** folder, key, folder-key, keystore, storage, lucide, svg, navigation, key-store-generator
+- **Repository path:** `resources/projects/key-store-generator/icons/navigation-icons.txt`
+- **Internal location:** Lines 12–19; bundle marker `RESOURCE: IC-0039`.
+- **Format:** SVG (stored inside a neutral mixed-format text bundle)
+- **Technical details:** 24 × 24 viewBox; 2-unit stroke; rounded line caps and joins; `currentColor` stroke; native Lucide geometry.
+- **Source / creation:** Unmodified icon source from Lucide v0.456.0, retrieved from the official `lucide-icons/lucide` repository at tag `0.456.0`.
+- **Licence / attribution:** Lucide ISC License; see `resources/icons/LUCIDE-LICENSE.txt`. Copyright attribution is retained in that licence file.
+- **Usage notes:** Extract the SVG between this item's `BEGIN-CONTENT` and `END-CONTENT` markers. Set stroke colour through the consuming UI. These icons were selected for KeyStore Generator navigation/settings concepts and may be reused elsewhere.
+- **Related assets:** IC-0038–IC-0050 (same coordinated icon collection).
+- **Project associations:** KeyStore Generator; future Personal Text Editor and Password Manager concepts where appropriate.
+
+
+### IC-0040 — Archive
+
+- **Status:** Approved
+- **Description:** An archive box symbol, used for backup and restore operations.
+- **Tags:** archive, backup, restore, storage, lucide, svg, navigation, key-store-generator
+- **Repository path:** `resources/projects/key-store-generator/icons/navigation-icons.txt`
+- **Internal location:** Lines 21–28; bundle marker `RESOURCE: IC-0040`.
+- **Format:** SVG (stored inside a neutral mixed-format text bundle)
+- **Technical details:** 24 × 24 viewBox; 2-unit stroke; rounded line caps and joins; `currentColor` stroke; native Lucide geometry.
+- **Source / creation:** Unmodified icon source from Lucide v0.456.0, retrieved from the official `lucide-icons/lucide` repository at tag `0.456.0`.
+- **Licence / attribution:** Lucide ISC License; see `resources/icons/LUCIDE-LICENSE.txt`. Copyright attribution is retained in that licence file.
+- **Usage notes:** Extract the SVG between this item's `BEGIN-CONTENT` and `END-CONTENT` markers. Set stroke colour through the consuming UI. These icons were selected for KeyStore Generator navigation/settings concepts and may be reused elsewhere.
+- **Related assets:** IC-0038–IC-0050 (same coordinated icon collection).
+- **Project associations:** KeyStore Generator; future Personal Text Editor and Password Manager concepts where appropriate.
+
+
+### IC-0041 — File Input
+
+- **Status:** Approved
+- **Description:** A document with an inward arrow, used for importing an existing file.
+- **Tags:** file, import, file-input, upload, lucide, svg, navigation, key-store-generator
+- **Repository path:** `resources/projects/key-store-generator/icons/navigation-icons.txt`
+- **Internal location:** Lines 30–37; bundle marker `RESOURCE: IC-0041`.
+- **Format:** SVG (stored inside a neutral mixed-format text bundle)
+- **Technical details:** 24 × 24 viewBox; 2-unit stroke; rounded line caps and joins; `currentColor` stroke; native Lucide geometry.
+- **Source / creation:** Unmodified icon source from Lucide v0.456.0, retrieved from the official `lucide-icons/lucide` repository at tag `0.456.0`.
+- **Licence / attribution:** Lucide ISC License; see `resources/icons/LUCIDE-LICENSE.txt`. Copyright attribution is retained in that licence file.
+- **Usage notes:** Extract the SVG between this item's `BEGIN-CONTENT` and `END-CONTENT` markers. Set stroke colour through the consuming UI. These icons were selected for KeyStore Generator navigation/settings concepts and may be reused elsewhere.
+- **Related assets:** IC-0038–IC-0050 (same coordinated icon collection).
+- **Project associations:** KeyStore Generator; future Personal Text Editor and Password Manager concepts where appropriate.
+
+
+### IC-0042 — Sliders Horizontal
+
+- **Status:** Approved
+- **Description:** Horizontal adjustment sliders, used for generation defaults and preferences.
+- **Tags:** sliders, preferences, defaults, adjustments, lucide, svg, navigation, key-store-generator
+- **Repository path:** `resources/projects/key-store-generator/icons/navigation-icons.txt`
+- **Internal location:** Lines 39–46; bundle marker `RESOURCE: IC-0042`.
+- **Format:** SVG (stored inside a neutral mixed-format text bundle)
+- **Technical details:** 24 × 24 viewBox; 2-unit stroke; rounded line caps and joins; `currentColor` stroke; native Lucide geometry.
+- **Source / creation:** Unmodified icon source from Lucide v0.456.0, retrieved from the official `lucide-icons/lucide` repository at tag `0.456.0`.
+- **Licence / attribution:** Lucide ISC License; see `resources/icons/LUCIDE-LICENSE.txt`. Copyright attribution is retained in that licence file.
+- **Usage notes:** Extract the SVG between this item's `BEGIN-CONTENT` and `END-CONTENT` markers. Set stroke colour through the consuming UI. These icons were selected for KeyStore Generator navigation/settings concepts and may be reused elsewhere.
+- **Related assets:** IC-0038–IC-0050 (same coordinated icon collection).
+- **Project associations:** KeyStore Generator; future Personal Text Editor and Password Manager concepts where appropriate.
+
+
+### IC-0043 — Settings
+
+- **Status:** Approved
+- **Description:** A gear symbol, used to open application settings.
+- **Tags:** settings, gear, configuration, lucide, svg, navigation, key-store-generator
+- **Repository path:** `resources/projects/key-store-generator/icons/navigation-icons.txt`
+- **Internal location:** Lines 48–55; bundle marker `RESOURCE: IC-0043`.
+- **Format:** SVG (stored inside a neutral mixed-format text bundle)
+- **Technical details:** 24 × 24 viewBox; 2-unit stroke; rounded line caps and joins; `currentColor` stroke; native Lucide geometry.
+- **Source / creation:** Unmodified icon source from Lucide v0.456.0, retrieved from the official `lucide-icons/lucide` repository at tag `0.456.0`.
+- **Licence / attribution:** Lucide ISC License; see `resources/icons/LUCIDE-LICENSE.txt`. Copyright attribution is retained in that licence file.
+- **Usage notes:** Extract the SVG between this item's `BEGIN-CONTENT` and `END-CONTENT` markers. Set stroke colour through the consuming UI. These icons were selected for KeyStore Generator navigation/settings concepts and may be reused elsewhere.
+- **Related assets:** IC-0038–IC-0050 (same coordinated icon collection).
+- **Project associations:** KeyStore Generator; future Personal Text Editor and Password Manager concepts where appropriate.
+
+
+### IC-0044 — Palette
+
+- **Status:** Approved
+- **Description:** A painter's palette, used for appearance and theme settings.
+- **Tags:** palette, appearance, theme, colour, lucide, svg, navigation, key-store-generator
+- **Repository path:** `resources/projects/key-store-generator/icons/navigation-icons.txt`
+- **Internal location:** Lines 57–64; bundle marker `RESOURCE: IC-0044`.
+- **Format:** SVG (stored inside a neutral mixed-format text bundle)
+- **Technical details:** 24 × 24 viewBox; 2-unit stroke; rounded line caps and joins; `currentColor` stroke; native Lucide geometry.
+- **Source / creation:** Unmodified icon source from Lucide v0.456.0, retrieved from the official `lucide-icons/lucide` repository at tag `0.456.0`.
+- **Licence / attribution:** Lucide ISC License; see `resources/icons/LUCIDE-LICENSE.txt`. Copyright attribution is retained in that licence file.
+- **Usage notes:** Extract the SVG between this item's `BEGIN-CONTENT` and `END-CONTENT` markers. Set stroke colour through the consuming UI. These icons were selected for KeyStore Generator navigation/settings concepts and may be reused elsewhere.
+- **Related assets:** IC-0038–IC-0050 (same coordinated icon collection).
+- **Project associations:** KeyStore Generator; future Personal Text Editor and Password Manager concepts where appropriate.
+
+
+### IC-0045 — Folder
+
+- **Status:** Approved
+- **Description:** A folder symbol, used for storage location and directory actions.
+- **Tags:** folder, directory, location, storage, lucide, svg, navigation, key-store-generator
+- **Repository path:** `resources/projects/key-store-generator/icons/navigation-icons.txt`
+- **Internal location:** Lines 66–73; bundle marker `RESOURCE: IC-0045`.
+- **Format:** SVG (stored inside a neutral mixed-format text bundle)
+- **Technical details:** 24 × 24 viewBox; 2-unit stroke; rounded line caps and joins; `currentColor` stroke; native Lucide geometry.
+- **Source / creation:** Unmodified icon source from Lucide v0.456.0, retrieved from the official `lucide-icons/lucide` repository at tag `0.456.0`.
+- **Licence / attribution:** Lucide ISC License; see `resources/icons/LUCIDE-LICENSE.txt`. Copyright attribution is retained in that licence file.
+- **Usage notes:** Extract the SVG between this item's `BEGIN-CONTENT` and `END-CONTENT` markers. Set stroke colour through the consuming UI. These icons were selected for KeyStore Generator navigation/settings concepts and may be reused elsewhere.
+- **Related assets:** IC-0038–IC-0050 (same coordinated icon collection).
+- **Project associations:** KeyStore Generator; future Personal Text Editor and Password Manager concepts where appropriate.
+
+
+### IC-0046 — Info
+
+- **Status:** Approved
+- **Description:** An information symbol, used for app information and About.
+- **Tags:** info, information, about, lucide, svg, navigation, key-store-generator
+- **Repository path:** `resources/projects/key-store-generator/icons/navigation-icons.txt`
+- **Internal location:** Lines 75–82; bundle marker `RESOURCE: IC-0046`.
+- **Format:** SVG (stored inside a neutral mixed-format text bundle)
+- **Technical details:** 24 × 24 viewBox; 2-unit stroke; rounded line caps and joins; `currentColor` stroke; native Lucide geometry.
+- **Source / creation:** Unmodified icon source from Lucide v0.456.0, retrieved from the official `lucide-icons/lucide` repository at tag `0.456.0`.
+- **Licence / attribution:** Lucide ISC License; see `resources/icons/LUCIDE-LICENSE.txt`. Copyright attribution is retained in that licence file.
+- **Usage notes:** Extract the SVG between this item's `BEGIN-CONTENT` and `END-CONTENT` markers. Set stroke colour through the consuming UI. These icons were selected for KeyStore Generator navigation/settings concepts and may be reused elsewhere.
+- **Related assets:** IC-0038–IC-0050 (same coordinated icon collection).
+- **Project associations:** KeyStore Generator; future Personal Text Editor and Password Manager concepts where appropriate.
+
+
+### IC-0047 — History
+
+- **Status:** Approved
+- **Description:** A clock with a return arrow, used for version history and changelog.
+- **Tags:** history, changelog, recent, timeline, lucide, svg, navigation, key-store-generator
+- **Repository path:** `resources/projects/key-store-generator/icons/navigation-icons.txt`
+- **Internal location:** Lines 84–91; bundle marker `RESOURCE: IC-0047`.
+- **Format:** SVG (stored inside a neutral mixed-format text bundle)
+- **Technical details:** 24 × 24 viewBox; 2-unit stroke; rounded line caps and joins; `currentColor` stroke; native Lucide geometry.
+- **Source / creation:** Unmodified icon source from Lucide v0.456.0, retrieved from the official `lucide-icons/lucide` repository at tag `0.456.0`.
+- **Licence / attribution:** Lucide ISC License; see `resources/icons/LUCIDE-LICENSE.txt`. Copyright attribution is retained in that licence file.
+- **Usage notes:** Extract the SVG between this item's `BEGIN-CONTENT` and `END-CONTENT` markers. Set stroke colour through the consuming UI. These icons were selected for KeyStore Generator navigation/settings concepts and may be reused elsewhere.
+- **Related assets:** IC-0038–IC-0050 (same coordinated icon collection).
+- **Project associations:** KeyStore Generator; future Personal Text Editor and Password Manager concepts where appropriate.
+
+
+### IC-0048 — Notebook Pen
+
+- **Status:** Approved
+- **Description:** A notebook with a pen, used for the future personal text editor concept.
+- **Tags:** notebook, pen, editor, notes, lucide, svg, navigation, key-store-generator
+- **Repository path:** `resources/projects/key-store-generator/icons/navigation-icons.txt`
+- **Internal location:** Lines 93–100; bundle marker `RESOURCE: IC-0048`.
+- **Format:** SVG (stored inside a neutral mixed-format text bundle)
+- **Technical details:** 24 × 24 viewBox; 2-unit stroke; rounded line caps and joins; `currentColor` stroke; native Lucide geometry.
+- **Source / creation:** Unmodified icon source from Lucide v0.456.0, retrieved from the official `lucide-icons/lucide` repository at tag `0.456.0`.
+- **Licence / attribution:** Lucide ISC License; see `resources/icons/LUCIDE-LICENSE.txt`. Copyright attribution is retained in that licence file.
+- **Usage notes:** Extract the SVG between this item's `BEGIN-CONTENT` and `END-CONTENT` markers. Set stroke colour through the consuming UI. These icons were selected for KeyStore Generator navigation/settings concepts and may be reused elsewhere.
+- **Related assets:** IC-0038–IC-0050 (same coordinated icon collection).
+- **Project associations:** KeyStore Generator; future Personal Text Editor and Password Manager concepts where appropriate.
+
+
+### IC-0049 — Shield Check
+
+- **Status:** Approved
+- **Description:** A shield with a check mark, used for security and protection concepts.
+- **Tags:** shield, check, security, protection, lucide, svg, navigation, key-store-generator
+- **Repository path:** `resources/projects/key-store-generator/icons/navigation-icons.txt`
+- **Internal location:** Lines 102–109; bundle marker `RESOURCE: IC-0049`.
+- **Format:** SVG (stored inside a neutral mixed-format text bundle)
+- **Technical details:** 24 × 24 viewBox; 2-unit stroke; rounded line caps and joins; `currentColor` stroke; native Lucide geometry.
+- **Source / creation:** Unmodified icon source from Lucide v0.456.0, retrieved from the official `lucide-icons/lucide` repository at tag `0.456.0`.
+- **Licence / attribution:** Lucide ISC License; see `resources/icons/LUCIDE-LICENSE.txt`. Copyright attribution is retained in that licence file.
+- **Usage notes:** Extract the SVG between this item's `BEGIN-CONTENT` and `END-CONTENT` markers. Set stroke colour through the consuming UI. These icons were selected for KeyStore Generator navigation/settings concepts and may be reused elsewhere.
+- **Related assets:** IC-0038–IC-0050 (same coordinated icon collection).
+- **Project associations:** KeyStore Generator; future Personal Text Editor and Password Manager concepts where appropriate.
+
+
+### IC-0050 — Chevron Right
+
+- **Status:** Approved
+- **Description:** A right-facing chevron, used as a compact navigation/disclosure indicator.
+- **Tags:** chevron, right, navigation, disclosure, lucide, svg, navigation, key-store-generator
+- **Repository path:** `resources/projects/key-store-generator/icons/navigation-icons.txt`
+- **Internal location:** Lines 111–118; bundle marker `RESOURCE: IC-0050`.
+- **Format:** SVG (stored inside a neutral mixed-format text bundle)
+- **Technical details:** 24 × 24 viewBox; 2-unit stroke; rounded line caps and joins; `currentColor` stroke; native Lucide geometry.
+- **Source / creation:** Unmodified icon source from Lucide v0.456.0, retrieved from the official `lucide-icons/lucide` repository at tag `0.456.0`.
+- **Licence / attribution:** Lucide ISC License; see `resources/icons/LUCIDE-LICENSE.txt`. Copyright attribution is retained in that licence file.
+- **Usage notes:** Extract the SVG between this item's `BEGIN-CONTENT` and `END-CONTENT` markers. Set stroke colour through the consuming UI. These icons were selected for KeyStore Generator navigation/settings concepts and may be reused elsewhere.
+- **Related assets:** IC-0038–IC-0050 (same coordinated icon collection).
+- **Project associations:** KeyStore Generator; future Personal Text Editor and Password Manager concepts where appropriate.
+
+
 ## Background assets
 
 _No registered background assets yet._
