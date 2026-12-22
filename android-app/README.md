@@ -35,3 +35,7 @@ The launcher icon is a native Android vector/adaptive icon. The bundled catalogu
 Build release APKs locally. No GitHub Actions build is configured or required.
 
 APK naming: `RL-Browser-v<versionName>.apk`.
+
+## Project phases
+
+The maintained implementation roadmap and acceptance checks are in [PROJECT_PLAN.md](PROJECT_PLAN.md). Current release: **0.3.0** (versionCode **7**). See [CHANGELOG.md](CHANGELOG.md) for release history.
