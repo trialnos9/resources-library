@@ -371,10 +371,10 @@ class MainActivity : Activity() {
             append(e.id).append('\n').append(e.category)
             if (e.status.isNotBlank()) append("\nStatus: ").append(e.status)
             if (e.format.isNotBlank()) append("\nFormat: ").append(e.format)
-            if (e.description.isNotBlank()) append("\n\\n").append(e.description)
-            if (e.tags.isNotBlank()) append("\n\\nTags: ").append(e.tags)
-            if (e.path.isNotBlank()) append("\n\\nPath: ").append(e.path)
-            if (e.internalLocation.isNotBlank()) append("\n\\nLocation: ").append(e.internalLocation)
+            if (e.description.isNotBlank()) append("\n\n").append(e.description)
+            if (e.tags.isNotBlank()) append("\n\nTags: ").append(e.tags)
+            if (e.path.isNotBlank()) append("\n\nPath: ").append(e.path)
+            if (e.internalLocation.isNotBlank()) append("\n\nLocation: ").append(e.internalLocation)
         }
         content.addView(TextView(this).apply {
             text = message
@@ -433,7 +433,7 @@ class MainActivity : Activity() {
         }
         val version = runCatching { packageManager.getPackageInfo(packageName, 0).versionName ?: "0.3.0" }.getOrDefault("0.3.0")
         label("About", 18f, fg)
-        label("RL Browser  v$version\nResource Library Browser\\nOffline catalogue snapshot\\n${entries.size} catalogue entries", 13f, muted)
+        label("RL Browser  v$version\nResource Library Browser\nOffline catalogue snapshot\n${entries.size} catalogue entries", 13f, muted)
         label("This release reads resources bundled in the APK. Live GitHub synchronization is a separate phase and is not active yet.", 12f, muted)
     }
 
