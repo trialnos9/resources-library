@@ -234,7 +234,12 @@ A ready-to-copy entry template is provided in CATALOG.md.
 
 Follow this sequence every time a resource is approved for the library:
 
-1. **Check for duplicates.** Search CATALOG.md by name, ID, tags, and related terms. Reuse an existing entry if the exact asset is already present; do not create a duplicate just because it is requested again.
+1. **Search for possible duplicates.** Search CATALOG.md by name, ID, tags, and related terms. Treat matching names/tags as leads only: they do not prove that two resources are the same.
+   - If the catalogue contains a possible match, follow its exact repository path and internal locator (ID, markers, line range, element/layer/frame reference, or raster crop coordinates) and inspect the existing source itself. Do not decide from the catalogue name, description, thumbnail, dimensions, or file extension alone.
+   - **Verify the actual artwork before assigning a new ID or pushing a file.** For SVG, Android Vector Drawable, and other vector sources, compare the drawable geometry: path data, shapes, points, contours, and their relationships. Account for harmless differences such as canvas/viewBox/viewport size, width/height, scale, translation, formatting, whitespace, attribute order, or equivalent source representation. If those differences merely resize or reposition the same drawing and the underlying artwork is the same, it is a duplicate. The same drawing remains the same asset even when one version is larger, smaller, or stored in another vector format.
+   - For raster resources, inspect the actual image/artwork (and the relevant crop for an item inside a sprite sheet or contact sheet), not just its filename or dimensions. Compare the visible design itself.
+   - Reuse the existing asset ID and source when the artwork is the same. Do not add another copy just because the requested name, size, format, or project differs. If the artwork is genuinely different, it may be added as a new asset; add related-asset references when useful.
+   - If the source cannot be inspected or the match cannot be confidently verified, do not claim it is unique. Pause and report the uncertainty rather than creating a speculative duplicate.
 2. **Choose the category.** Use an existing category folder where possible. Create a new category only when there is a real resource to put in it.
 3. **Choose the storage method.** If the submission is one independent resource, save it as an individually named file using the UTC timestamp-first convention (preserving its genuine extension). If it is a coordinated collection/project set, save it in one descriptively named collection bundle using `.txt` for mixed-format text drawables, with each item declaring its own format. Use a project folder only when a genuinely project-specific bundle needs its own folder.
 4. **Assign a permanent ID.** Check the catalogue and assign the next unused ID in that category.
@@ -311,6 +316,8 @@ Before considering a resource addition complete, verify:
 - [ ] The resource is saved in the correct category/project folder.
 - [ ] The original editable source is retained where available.
 - [ ] The filename is descriptive and follows the naming rules.
+- [ ] The catalogue, tags, and referenced existing source files were checked for possible duplicates.
+- [ ] Any possible match was verified by comparing the actual artwork/geometry (not merely names, tags, dimensions, or file formats); same artwork was reused rather than duplicated.
 - [ ] The resource has a unique permanent ID.
 - [ ] Every independently retrievable item has its own catalogue entry.
 - [ ] The catalogue contains exact paths and valid internal references.
