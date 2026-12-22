@@ -45,17 +45,23 @@ function matches(i){return(i.category===""+state.category||state.category==="All
 function renderFilters(){const cats=["All",...new Set(state.items.map(x=>x.category))];$("category-filters").innerHTML=cats.map(c=>'<button class="filter '+(state.category===c?"active":"")+'" data-category="'+esc(c)+'">'+esc(c)+"</button>").join("");}
 function svgData(s){return"data:image/svg+xml;charset=utf-8,"+encodeURIComponent(s);}
 function attr(n,k,d=""){return n.getAttributeNS(ANDROID_NS,k)||n.getAttribute("android:"+k)||n.getAttribute(k)||d;}
-function color(v){if(!v||v.startsWith("@"))return v||"none";return/^#[0-9a-f]{8}$/i.test(v)?"#"+v.slice(3):v;}
+function androidColor(value){
+ if(!value||value.startsWith("@"))return{color:"none",alpha:1};
+ const m=value.match(/^#([0-9a-f]{8})$/i);
+ if(m)return{color:"#"+m[1].slice(2),alpha:parseInt(m[1].slice(0,2),16)/255};
+ return{color:value,alpha:1};
+}
 function androidNode(n){
  if(n.localName==="path"){
-  const d=attr(n,"pathData");if(!d)return"";const fill=color(attr(n,"fillColor","none")),stroke=color(attr(n,"strokeColor","none"));
+  const d=attr(n,"pathData");if(!d)return"";
+  const fill=androidColor(attr(n,"fillColor","none")),stroke=androidColor(attr(n,"strokeColor","none")),alpha=+attr(n,"alpha","1");
   const rule=attr(n,"fillType","nonZero")==="evenOdd"?"evenodd":"nonzero";
-  return'<path d="'+esc(d)+'" fill="'+esc(fill)+'" fill-opacity="'+esc(attr(n,"fillAlpha","1"))+'" fill-rule="'+rule+'" stroke="'+esc(stroke)+'" stroke-opacity="'+esc(attr(n,"strokeAlpha","1"))+'" stroke-width="'+esc(attr(n,"strokeWidth","1"))+'" stroke-linecap="'+esc(attr(n,"strokeLineCap","butt"))+'" stroke-linejoin="'+esc(attr(n,"strokeLineJoin","miter"))+'"/>';
+  return'<path d="'+esc(d)+'" fill="'+esc(fill.color)+'" fill-opacity="'+(fill.alpha*alpha*+attr(n,"fillAlpha","1"))+'" fill-rule="'+rule+'" stroke="'+esc(stroke.color)+'" stroke-opacity="'+(stroke.alpha*alpha*+attr(n,"strokeAlpha","1"))+'" stroke-width="'+esc(attr(n,"strokeWidth","1"))+'" stroke-linecap="'+esc(attr(n,"strokeLineCap","butt"))+'" stroke-linejoin="'+esc(attr(n,"strokeLineJoin","miter"))+'"/>';
  }
  if(n.localName==="clip-path")return'<clipPath id="android-clip"><path d="'+esc(attr(n,"pathData"))+'"/></clipPath>';
  if(n.localName==="group"){
-  const r=+attr(n,"rotation","0"),x=+attr(n,"pivotX","0"),y=+attr(n,"pivotY","0"),sx=+attr(n,"scaleX","1"),sy=+attr(n,"scaleY","1"),tx=+attr(n,"translateX","0"),ty=+attr(n,"translateY","0");
-  return'<g transform="translate('+tx+" "+ty+") translate("+x+" "+y+") rotate("+r+") scale("+sx+" "+sy+") translate("+(-x)+" "+(-y)+')">'+Array.from(n.children).map(androidNode).join("")+"</g>";
+  const r=+attr(n,"rotation","0"),x=+attr(n,"pivotX","0"),y=+attr(n,"pivotY","0"),sx=+attr(n,"scaleX","1"),sy=+attr(n,"scaleY","1"),tx=+attr(n,"translateX","0"),ty=+attr(n,"translateY","0"),alpha=attr(n,"alpha","1");
+  return'<g opacity="'+esc(alpha)+'" transform="translate('+tx+" "+ty+") translate("+x+" "+y+") rotate("+r+") scale("+sx+" "+sy+") translate("+(-x)+" "+(-y)+')">'+Array.from(n.children).map(androidNode).join("")+"</g>";
  }
  return Array.from(n.children||[]).map(androidNode).join("");
 }
@@ -69,8 +75,15 @@ function collectionSvg(doc,item){
  const nodes=Array.from(doc.querySelectorAll("[id]")),id=item.id.toLowerCase();
  const el=nodes.find(n=>(n.id||"").toLowerCase()===id)||nodes.find(n=>(n.id||"").toLowerCase().startsWith(id+"-"))||nodes.find(n=>(n.id||"").toLowerCase().includes(id));
  if(!el)throw Error("Collection element for "+item.id+" was not found.");
- const vb=el.getAttribute("viewBox")||"0 0 24 24",source=doc.documentElement;
- const inherited=["fill","stroke","stroke-width","stroke-linecap","stroke-linejoin","color"].map(a=>source.getAttribute(a)?a+'="'+esc(source.getAttribute(a))+'"':"").filter(Boolean);
+ const vb=el.getAttribute("viewBox")||"0 0 24 24";
+ const inherited=[],presentation=["fill","fill-rule","fill-opacity","stroke","stroke-width","stroke-linecap","stroke-linejoin","stroke-dasharray","stroke-dashoffset","stroke-opacity","color","opacity","style"];
+ let ancestor=el.parentElement;
+ while(ancestor&&ancestor!==doc.documentElement){
+  for(const a of presentation){const value=ancestor.getAttribute(a);if(value&&!inherited.some(x=>x.startsWith(a+"=")))inherited.push(a+'="'+esc(value)+'"');}
+  ancestor=ancestor.parentElement;
+ }
+ const source=doc.documentElement;
+ for(const a of presentation){const value=source.getAttribute(a);if(value&&!inherited.some(x=>x.startsWith(a+"=")))inherited.push(a+'="'+esc(value)+'"');}
  if(el.localName==="symbol")Array.from(el.attributes).forEach(a=>{if(a.name!=="id"&&a.name!=="viewBox")inherited.push(a.name+'="'+esc(a.value)+'"');});
  const body=el.localName==="symbol"?Array.from(el.childNodes).map(n=>new XMLSerializer().serializeToString(n)).join(""):new XMLSerializer().serializeToString(el);
  return'<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+esc(vb)+'" '+inherited.join(" ")+" color=\"#27e6a1\">"+body+"</svg>";
