@@ -14,7 +14,7 @@ These documents have different jobs and must not be used as substitutes for one 
 
 ## 2. Repository layout
 
-The repository root contains documentation. All reusable resource files live under `resources/`.
+The repository root contains documentation. All reusable resource files live under `resources/`. The native Android application is maintained separately in `android-app/`; this directory is a complete Android Studio Gradle project and has its own README and CHANGELOG. When cloning this repository, Git downloads the entire repository. Open `android-app/` as the Gradle project root in Android Studio; do not move it out of the repository.
 
 Current and intended layout:
 
