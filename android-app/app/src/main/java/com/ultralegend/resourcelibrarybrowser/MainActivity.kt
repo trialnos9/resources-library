@@ -111,6 +111,25 @@ class MainActivity : Activity() {
     private val mainHandler = Handler(Looper.getMainLooper())
     private val activeDir get() = File(filesDir, "library-active")
 
+    private fun reloadCatalogue() {
+        val installedCatalogue = File(activeDir, "CATALOG.md")
+        val installedText = if (installedCatalogue.isFile) {
+            runCatching { installedCatalogue.readText() }.getOrNull()
+        } else null
+        val bundledText = runCatching {
+            assets.open("library/CATALOG.md").bufferedReader().use { it.readText() }
+        }.getOrNull()
+        entries = CatalogParser.parse(installedText ?: bundledText.orEmpty())
+    }
+
+    private fun safePath(rawPath: String): String? {
+        val path = rawPath.trim().removeSurrounding("\u0060").replace('\\\\', '/')
+        if (path.isBlank() || path.startsWith("/") || Regex("^[A-Za-z]:").containsMatchIn(path)) return null
+        val segments = path.split("/")
+        if (segments.any { it.isBlank() || it == "." || it == ".." }) return null
+        return path
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         themeName = getSharedPreferences("rl-browser", MODE_PRIVATE).getString("theme", "Dark") ?: "Dark"
@@ -244,8 +263,8 @@ class MainActivity : Activity() {
     }
 
     private fun readSource(entry: LibraryEntry): String? {
-        val path = entry.path.trim()
-        if (path.isBlank() || !path.startsWith("resources/") || path.contains("..")) return null
+        val path = safePath(entry.path) ?: return null
+        if (!path.startsWith("resources/")) return null
         val local = File(activeDir, path)
         if (local.isFile) return runCatching { local.readText() }.getOrNull()
         return runCatching { assets.open("library/" + path).bufferedReader().use { it.readText() } }.getOrNull()
@@ -516,7 +535,7 @@ class MainActivity : Activity() {
         super.onActivityResult(requestCode, resultCode, data)
         if (requestCode == 4102 && resultCode == RESULT_OK) data?.data?.let { uri -> runCatching { contentResolver.openOutputStream(uri)?.bufferedWriter()?.use { it.write(pendingExport) } ?: error("No output stream."); toast("SVG exported.") }.onFailure { toast("Export failed: " + it.message) } }
     }
-    private fun toast(message: String) = Toast.makeText(this, message, Toast.LENGTH_LONG).show()
+
 
     private fun applyThemeColors() {
         when (themeName) {

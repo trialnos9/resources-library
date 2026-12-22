@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.1 — Kotlin compile fixes
+- Added `reloadCatalogue()` to load the installed catalogue after an update or the bundled catalogue on first launch.
+- Added a shared safe-path validator for resource reads and raster previews.
+- Removed the duplicate `toast(String)` method declaration that caused overload conflicts and cascading type-inference errors.
+- Updated version to 0.4.1 (versionCode 9).
+
 ## 0.4.0 — Public library sync and SVG editor
 - Added public GitHub commit revision checking and HTTPS download of the authoritative root catalogue and registered resource files without requiring sign-in or a personal access token.
 - Added bounded per-file and total download sizes, resource-path filtering, staged downloads, catalogue validation, and previous-snapshot preservation on activation failure.
