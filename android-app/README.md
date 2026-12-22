@@ -1,4 +1,4 @@
-# Resource Library Browser App
+# RL Browser
 
 Native Kotlin Android application stored inside this repository.
 
@@ -6,6 +6,7 @@ Native Kotlin Android application stored inside this repository.
 Clone the complete repository, then open the `android-app/` directory as the Gradle project root. Git continues to track the repository from its parent folder.
 
 ## Foundation
+- Application name: RL Browser
 - Application ID: `com.ultralegend.resourcelibrarybrowser`
 - Initial version: `0.1.0`
 - Minimum Android: API 26
@@ -14,10 +15,10 @@ Clone the complete repository, then open the `android-app/` directory as the Gra
 - Android Gradle Plugin: 9.5.3
 - Gradle JDK: 17
 
-The bundled catalogue is a read-only bootstrap snapshot. Root `CATALOG.md` remains authoritative. The planned update workflow will replace the app-private local snapshot only after download and validation succeed.
+The launcher icon is a native Android vector/adaptive icon. The bundled catalogue is a read-only bootstrap snapshot. Root `CATALOG.md` remains authoritative. The planned update workflow will replace the app-private local snapshot only after download and validation succeed.
 
 ## Current implementation
-- Native Android project foundation and four-destination navigation shell.
+- Native Kotlin Android project foundation and four-destination navigation shell.
 - Catalogue Markdown parser.
 - Search across names, IDs, tags, formats, and paths.
 - Category grouping and resource details.
@@ -26,4 +27,4 @@ The bundled catalogue is a read-only bootstrap snapshot. Root `CATALOG.md` remai
 
 Build release APKs locally. No GitHub Actions build is configured or required.
 
-APK naming: `Resource-Library-Browser-v<versionName>.apk`.
+APK naming: `RL-Browser-v<versionName>.apk`.
