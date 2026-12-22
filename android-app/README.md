@@ -8,7 +8,7 @@ Clone the complete repository, then open the `android-app/` directory as the Gra
 ## Foundation
 - Application name: RL Browser
 - Application ID: `com.ultralegend.resourcelibrarybrowser`
-- Current version: `0.2.0`
+- Current version: `0.2.1`
 - Minimum Android: API 26
 - Compile/target SDK: 36
 - Gradle: 9.6.0
@@ -22,7 +22,7 @@ The launcher icon is a native Android vector/adaptive icon. The bundled catalogu
 - Edge-to-edge system bar inset handling, keeping content clear of the status and navigation bars.
 - RL Browser vector icon displayed in the top app bar beside the application title.
 - Bundled offline copies of registered text-based SVG and Android vector source files.
-- Resource detail previews for standalone SVG and Android VectorDrawable sources.
+- Resource detail previews for standalone SVG, SVG collection items, and Android VectorDrawable sources.
 - Catalogue Markdown parser.
 - Search across names, IDs, tags, formats, and paths.
 - Category grouping and resource details.
