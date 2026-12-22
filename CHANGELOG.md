@@ -256,3 +256,9 @@ Locations:
 - Set Light as the initial theme and gave the artwork preview a neutral checkerboard background so dark icons remain visible in either theme.
 - Updated catalogue parsing to exclude entry templates and select the current revision when an entry lists multiple repository paths.
 - Removed the redundant `viewer/` directory and the duplicate `resource-library.html` page.
+
+
+## 2026-12-22 — Make the root catalogue load resilient
+- Added a complete embedded `CATALOG.md` fallback to the root `index.html`.
+- The page still attempts to load the live catalogue first, then displays the saved catalogue if both live sources fail.
+- Added a visible saved-catalogue indicator when fallback mode is active.
