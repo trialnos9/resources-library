@@ -4,6 +4,10 @@ import android.app.Activity
 import android.app.AlertDialog
 import android.graphics.Color
 import android.graphics.Typeface
+import android.graphics.drawable.Drawable
+import android.util.Xml
+import android.webkit.WebView
+import java.io.StringReader
 import android.widget.ImageView
 import android.os.Bundle
 import android.text.Editable
@@ -28,6 +32,7 @@ private data class LibraryEntry(
     val description: String,
     val tags: String,
     val path: String,
+    val internalLocation: String,
     val format: String
 )
 
@@ -46,7 +51,7 @@ private object CatalogParser {
             if (id.isNotBlank() && name.isNotBlank()) {
                 entries.add(LibraryEntry(id, name, data["category"] ?: category,
                     data["Status"].orEmpty(), data["Description"].orEmpty(),
-                    data["Tags"].orEmpty(), data["Repository path"].orEmpty(), data["Format"].orEmpty()))
+                    data["Tags"].orEmpty(), data["Repository path"].orEmpty(), data["Internal location"].orEmpty(), data["Format"].orEmpty()))
             }
             item = null
         }
@@ -244,6 +249,48 @@ class MainActivity : Activity() {
     }
 
     private fun showDetails(e: LibraryEntry) {
+        val content = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(14), dp(8), dp(14), dp(4))
+            setBackgroundColor(bg)
+        }
+        val path = e.path.trim().removeSurrounding(96.toChar().toString())
+        val source = if (path.isBlank() || path.endsWith("resource-name.svg") || path.endsWith("collection-name.txt") || path.endsWith("resource-name.png")) null else runCatching {
+            assets.open("library/" + path).bufferedReader().use { it.readText() }
+        }.getOrNull()
+        var previewShown = false
+        if (source != null && e.format.contains("SVG", true)) {
+            val svg = Regex("(?s)BEGIN-CONTENT\\s*(.*?)\\s*END-CONTENT").find(source)?.groupValues?.get(1)
+                ?: source.takeIf { it.trimStart().startsWith("<svg") }
+            if (svg != null) {
+                val web = WebView(this).apply {
+                    setBackgroundColor(bg)
+                    settings.javaScriptEnabled = false
+                    settings.allowFileAccess = false
+                    loadDataWithBaseURL(null, "<html><body style='margin:0;background:#111315;display:flex;align-items:center;justify-content:center;height:100vh'>$svg</body></html>", "text/html", "UTF-8", null)
+                }
+                content.addView(web, LinearLayout.LayoutParams(-1, dp(180)))
+                previewShown = true
+            }
+        } else if (source != null && e.format.contains("VECTOR", true)) {
+            val vector = Regex("(?s)BEGIN-CONTENT\\s*(.*?)\\s*END-CONTENT").find(source)?.groupValues?.get(1) ?: source
+            runCatching {
+                val parser = Xml.newPullParser()
+                parser.setInput(StringReader(vector))
+                val drawable: Drawable = Drawable.createFromXml(resources, parser)
+                content.addView(ImageView(this).apply {
+                    setImageDrawable(drawable)
+                    scaleType = ImageView.ScaleType.FIT_CENTER
+                }, LinearLayout.LayoutParams(-1, dp(180)))
+                previewShown = true
+            }
+        }
+        if (!previewShown) content.addView(TextView(this).apply {
+            text = if (source == null) "Preview is not bundled for this resource yet." else "This collection item or format is awaiting its dedicated preview."
+            gravity = Gravity.CENTER
+            textSize = 13f
+            setTextColor(muted)
+        }, LinearLayout.LayoutParams(-1, dp(84)))
         val message = buildString {
             append(e.id).append('\n').append(e.category)
             if (e.status.isNotBlank()) append("\nStatus: ").append(e.status)
@@ -251,8 +298,16 @@ class MainActivity : Activity() {
             if (e.description.isNotBlank()) append("\n\n").append(e.description)
             if (e.tags.isNotBlank()) append("\n\nTags: ").append(e.tags)
             if (e.path.isNotBlank()) append("\n\nPath: ").append(e.path)
+            if (e.internalLocation.isNotBlank()) append("\n\nLocation: ").append(e.internalLocation)
         }
-        AlertDialog.Builder(this).setTitle(e.name).setMessage(message).setPositiveButton("CLOSE", null).show()
+        content.addView(TextView(this).apply {
+            text = message
+            textSize = 13f
+            setTextColor(fg)
+            setPadding(0, dp(10), 0, dp(10))
+        })
+        AlertDialog.Builder(this).setTitle(e.name).setView(ScrollView(this).apply { addView(content) })
+            .setPositiveButton("CLOSE", null).show()
     }
 
     private fun placeholder(title: String, message: String) {
