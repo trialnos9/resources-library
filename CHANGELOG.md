@@ -239,3 +239,12 @@ Fixed the resource viewer to render individual icons from legacy SVG collections
 Locations:
 - `viewer/viewer.js`
 - `README.md`
+
+2026-12-22
+Corrected the visual viewer's catalogue parsing and resource previews. It now excludes template examples, reads the live catalogue from the public repository (with an embedded fallback in the standalone HTML), resolves multi-path entries to their current revision, preserves inherited SVG collection styling, handles Android Vector Drawable alpha, and displays larger, clearer resource IDs and names.
+Locations:
+- `viewer/index.html`
+- `viewer/viewer.js`
+- `viewer/viewer.css`
+- `README.md`
+- `CATALOG.md`
