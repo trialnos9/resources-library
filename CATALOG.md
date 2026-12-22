@@ -1059,7 +1059,12 @@ _No registered sound assets yet._
 
 ## Project-specific bundles
 
-_Project bundles are listed here when created. Individual assets inside a bundle must also appear in their relevant category section above._
+### IOU Droid icon collection
+- **Repository path:** `resources/projects/iou-droid/icons/iou-droid-icons.txt`
+- **Contents:** 27 individually indexed SVG drawings, IC-0052–IC-0078.
+- **Project README:** `resources/projects/iou-droid/README.md`.
+- **Launcher image:** IC-0051.
+
 
 ---
 
