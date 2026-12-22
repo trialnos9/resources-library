@@ -1118,6 +1118,126 @@ Copy the appropriate template into its category section. Replace every placehold
 For binary files, line numbers do not apply. Record the exact path and useful file metadata instead. For each item inside a raster collection, add an **Image region** field with the crop rectangle in source-image pixels (`x`, `y`, `width`, `height`), measured from the top-left origin. Also record the full source image dimensions in Technical details. Use one catalogue entry and permanent ID per independently retrievable item, even though several entries may point to the same image file.
 
 ```markdown
+### IC-0079 — Grid Layout
+
+- **Status:** Approved
+- **Description:** A four-panel grid symbol for the main resource browsing view.
+- **Tags:** grid, layout, browse, library, lucide, resource-library-browser-app
+- **Repository path:** `resources/icons/collections/resource-library-browser-app-icons.txt`
+- **Internal location:** Lines 3–23; bundle marker `RESOURCE: IC-0079`.
+- **Format:** SVG (stored inside a neutral mixed-format text bundle)
+- **Technical details:** 24 × 24 viewBox; 2-unit stroke; rounded line caps and joins; `currentColor` stroke; native Lucide geometry.
+- **Source / creation:** Unmodified icon source from Lucide v0.456.0, retrieved from the official `lucide-icons/lucide` repository at tag `0.456.0`.
+- **Licence / attribution:** Lucide ISC License; see `resources/icons/LUCIDE-LICENSE.txt`. Copyright attribution is retained in that licence file.
+- **Usage notes:** Extract the SVG between this item's `BEGIN-CONTENT` and `END-CONTENT` markers. Set stroke colour through the consuming UI. Selected for the Resource Library Browser App proposal; reusable by other projects.
+- **Related assets:** IC-0079–IC-0086 (same coordinated icon collection).
+- **Project associations:** Resource Library Browser App.
+
+### IC-0080 — Pencil Ruler
+
+- **Status:** Approved
+- **Description:** A pencil and ruler symbol for the SVG editing workspace.
+- **Tags:** pencil-ruler, editor, design, svg, lucide, resource-library-browser-app
+- **Repository path:** `resources/icons/collections/resource-library-browser-app-icons.txt`
+- **Internal location:** Lines 25–47; bundle marker `RESOURCE: IC-0080`.
+- **Format:** SVG (stored inside a neutral mixed-format text bundle)
+- **Technical details:** 24 × 24 viewBox; 2-unit stroke; rounded line caps and joins; `currentColor` stroke; native Lucide geometry.
+- **Source / creation:** Unmodified icon source from Lucide v0.456.0, retrieved from the official `lucide-icons/lucide` repository at tag `0.456.0`.
+- **Licence / attribution:** Lucide ISC License; see `resources/icons/LUCIDE-LICENSE.txt`. Copyright attribution is retained in that licence file.
+- **Usage notes:** Extract the SVG between this item's `BEGIN-CONTENT` and `END-CONTENT` markers. Set stroke colour through the consuming UI. Selected for the Resource Library Browser App proposal; reusable by other projects.
+- **Related assets:** IC-0079–IC-0086 (same coordinated icon collection).
+- **Project associations:** Resource Library Browser App.
+
+### IC-0081 — Image
+
+- **Status:** Approved
+- **Description:** A framed landscape symbol for image resources and previews.
+- **Tags:** image, picture, preview, raster, lucide, resource-library-browser-app
+- **Repository path:** `resources/icons/collections/resource-library-browser-app-icons.txt`
+- **Internal location:** Lines 49–68; bundle marker `RESOURCE: IC-0081`.
+- **Format:** SVG (stored inside a neutral mixed-format text bundle)
+- **Technical details:** 24 × 24 viewBox; 2-unit stroke; rounded line caps and joins; `currentColor` stroke; native Lucide geometry.
+- **Source / creation:** Unmodified icon source from Lucide v0.456.0, retrieved from the official `lucide-icons/lucide` repository at tag `0.456.0`.
+- **Licence / attribution:** Lucide ISC License; see `resources/icons/LUCIDE-LICENSE.txt`. Copyright attribution is retained in that licence file.
+- **Usage notes:** Extract the SVG between this item's `BEGIN-CONTENT` and `END-CONTENT` markers. Set stroke colour through the consuming UI. Selected for the Resource Library Browser App proposal; reusable by other projects.
+- **Related assets:** IC-0079–IC-0086 (same coordinated icon collection).
+- **Project associations:** Resource Library Browser App.
+
+### IC-0082 — Arrow Down
+
+- **Status:** Approved
+- **Description:** A downward arrow for download and sorting actions.
+- **Tags:** arrow-down, download, sort, lucide, resource-library-browser-app
+- **Repository path:** `resources/icons/collections/resource-library-browser-app-icons.txt`
+- **Internal location:** Lines 70–88; bundle marker `RESOURCE: IC-0082`.
+- **Format:** SVG (stored inside a neutral mixed-format text bundle)
+- **Technical details:** 24 × 24 viewBox; 2-unit stroke; rounded line caps and joins; `currentColor` stroke; native Lucide geometry.
+- **Source / creation:** Unmodified icon source from Lucide v0.456.0, retrieved from the official `lucide-icons/lucide` repository at tag `0.456.0`.
+- **Licence / attribution:** Lucide ISC License; see `resources/icons/LUCIDE-LICENSE.txt`. Copyright attribution is retained in that licence file.
+- **Usage notes:** Extract the SVG between this item's `BEGIN-CONTENT` and `END-CONTENT` markers. Set stroke colour through the consuming UI. Selected for the Resource Library Browser App proposal; reusable by other projects.
+- **Related assets:** IC-0079–IC-0086 (same coordinated icon collection).
+- **Project associations:** Resource Library Browser App.
+
+### IC-0083 — GitHub
+
+- **Status:** Approved
+- **Description:** The GitHub Octocat mark for repository connection and source controls.
+- **Tags:** github, repository, source-control, account, lucide, resource-library-browser-app
+- **Repository path:** `resources/icons/collections/resource-library-browser-app-icons.txt`
+- **Internal location:** Lines 90–108; bundle marker `RESOURCE: IC-0083`.
+- **Format:** SVG (stored inside a neutral mixed-format text bundle)
+- **Technical details:** 24 × 24 viewBox; 2-unit stroke; rounded line caps and joins; `currentColor` stroke; native Lucide geometry.
+- **Source / creation:** Unmodified icon source from Lucide v0.456.0, retrieved from the official `lucide-icons/lucide` repository at tag `0.456.0`.
+- **Licence / attribution:** Lucide ISC License; see `resources/icons/LUCIDE-LICENSE.txt`. Copyright attribution is retained in that licence file.
+- **Usage notes:** Extract the SVG between this item's `BEGIN-CONTENT` and `END-CONTENT` markers. Set stroke colour through the consuming UI. Selected for the Resource Library Browser App proposal; reusable by other projects.
+- **Related assets:** IC-0079–IC-0086 (same coordinated icon collection).
+- **Project associations:** Resource Library Browser App.
+
+### IC-0084 — Smartphone
+
+- **Status:** Approved
+- **Description:** A phone outline for device and Android-related settings.
+- **Tags:** smartphone, phone, android, device, lucide, resource-library-browser-app
+- **Repository path:** `resources/icons/collections/resource-library-browser-app-icons.txt`
+- **Internal location:** Lines 110–128; bundle marker `RESOURCE: IC-0084`.
+- **Format:** SVG (stored inside a neutral mixed-format text bundle)
+- **Technical details:** 24 × 24 viewBox; 2-unit stroke; rounded line caps and joins; `currentColor` stroke; native Lucide geometry.
+- **Source / creation:** Unmodified icon source from Lucide v0.456.0, retrieved from the official `lucide-icons/lucide` repository at tag `0.456.0`.
+- **Licence / attribution:** Lucide ISC License; see `resources/icons/LUCIDE-LICENSE.txt`. Copyright attribution is retained in that licence file.
+- **Usage notes:** Extract the SVG between this item's `BEGIN-CONTENT` and `END-CONTENT` markers. Set stroke colour through the consuming UI. Selected for the Resource Library Browser App proposal; reusable by other projects.
+- **Related assets:** IC-0079–IC-0086 (same coordinated icon collection).
+- **Project associations:** Resource Library Browser App.
+
+### IC-0085 — Refresh CW
+
+- **Status:** Approved
+- **Description:** A pair of circular arrows for library update and refresh.
+- **Tags:** refresh-cw, refresh, update, sync, lucide, resource-library-browser-app
+- **Repository path:** `resources/icons/collections/resource-library-browser-app-icons.txt`
+- **Internal location:** Lines 130–150; bundle marker `RESOURCE: IC-0085`.
+- **Format:** SVG (stored inside a neutral mixed-format text bundle)
+- **Technical details:** 24 × 24 viewBox; 2-unit stroke; rounded line caps and joins; `currentColor` stroke; native Lucide geometry.
+- **Source / creation:** Unmodified icon source from Lucide v0.456.0, retrieved from the official `lucide-icons/lucide` repository at tag `0.456.0`.
+- **Licence / attribution:** Lucide ISC License; see `resources/icons/LUCIDE-LICENSE.txt`. Copyright attribution is retained in that licence file.
+- **Usage notes:** Extract the SVG between this item's `BEGIN-CONTENT` and `END-CONTENT` markers. Set stroke colour through the consuming UI. Selected for the Resource Library Browser App proposal; reusable by other projects.
+- **Related assets:** IC-0079–IC-0086 (same coordinated icon collection).
+- **Project associations:** Resource Library Browser App.
+
+### IC-0086 — Share
+
+- **Status:** Approved
+- **Description:** An upward arrow from a tray for sharing and exporting resources.
+- **Tags:** share, export, send, lucide, resource-library-browser-app
+- **Repository path:** `resources/icons/collections/resource-library-browser-app-icons.txt`
+- **Internal location:** Lines 152–171; bundle marker `RESOURCE: IC-0086`.
+- **Format:** SVG (stored inside a neutral mixed-format text bundle)
+- **Technical details:** 24 × 24 viewBox; 2-unit stroke; rounded line caps and joins; `currentColor` stroke; native Lucide geometry.
+- **Source / creation:** Unmodified icon source from Lucide v0.456.0, retrieved from the official `lucide-icons/lucide` repository at tag `0.456.0`.
+- **Licence / attribution:** Lucide ISC License; see `resources/icons/LUCIDE-LICENSE.txt`. Copyright attribution is retained in that licence file.
+- **Usage notes:** Extract the SVG between this item's `BEGIN-CONTENT` and `END-CONTENT` markers. Set stroke colour through the consuming UI. Selected for the Resource Library Browser App proposal; reusable by other projects.
+- **Related assets:** IC-0079–IC-0086 (same coordinated icon collection).
+- **Project associations:** Resource Library Browser App.
+
 ### BG-0001 — Resource name
 
 - **Status:** Approved
