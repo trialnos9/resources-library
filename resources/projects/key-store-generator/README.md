@@ -47,3 +47,14 @@ The same icon ID is intentionally reused where the meaning is identical. Retriev
 - **v1:** Original automatic naming icon, retained unchanged inside `icons/keystore-generator-icons.txt`.
 - **v2:** Minor alignment correction. The small plus mark is moved 3 units left in the 64 × 64 viewport (horizontal centre 45.5 instead of 48.5). This is the current recommended standalone source at `resources/icons/android-vector/20261221T010500Z (automatic-naming-v2).xml`.
 - Both revisions represent the same icon design and retain asset ID IC-0036. Use v2 in the app.
+
+
+## Navigation and utility icons
+
+- **Collection:** `icons/navigation-icons.txt`
+- **Format:** Neutral `RESOURCE-BUNDLE: 1` text bundle. Each of the 13 items declares `FORMAT: SVG` and contains the complete SVG source.
+- **Technical details:** All icons use a 24 × 24 viewBox, 2-unit stroke, rounded caps and joins, and `currentColor` stroke so the consuming UI can apply its theme colour.
+- **Source:** Unmodified Lucide icon sources from the official `lucide-icons/lucide` repository, tag **v0.456.0**. They were used in the recent navigation and project concept mockups; they are third-party source icons, not original artwork authored in this conversation.
+- **Licence / attribution:** ISC License. The library's existing `resources/icons/LUCIDE-LICENSE.txt` contains the full copyright and licence notice.
+- **Assets:** IC-0038 Key Round; IC-0039 Folder Key; IC-0040 Archive; IC-0041 File Input; IC-0042 Sliders Horizontal; IC-0043 Settings; IC-0044 Palette; IC-0045 Folder; IC-0046 Info; IC-0047 History; IC-0048 Notebook Pen; IC-0049 Shield Check; IC-0050 Chevron Right.
+- **Retrieval:** Search the root catalogue for the ID, then extract the SVG between its matching `BEGIN-CONTENT` and `END-CONTENT` markers. The exact line ranges are recorded in `CATALOG.md`.
