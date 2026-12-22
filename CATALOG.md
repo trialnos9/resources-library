@@ -583,7 +583,7 @@ Registered resources are listed below. New resources are added to their relevant
   - Current revision v2: `resources/icons/android-vector/20261221T010500Z (automatic-naming-v2).xml`
   - Previous revision v1: `resources/projects/key-store-generator/icons/keystore-generator-icons.txt`
 - **Internal location:** v2 is a standalone XML file (entire file); v1 is retained at lines 80–110 in the project icon bundle under resource ID `IC-0036`.
-- **Format:** Android Vector Drawable XML, stored in a neutral text bundle.
+- **Format:** Android Vector Drawable XML (current v2 is standalone; previous v1 is retained in a neutral text bundle).
 - **Technical details:** 24dp nominal size; 64 × 64 viewport; transparent fill; green (`#48D995`) strokes. In v2, the small plus mark is shifted 3 viewport units left (horizontal centre 45.5 instead of 48.5) to align more naturally beneath the automation spark.
 - **Source / creation:** Original code-drawn vector authored in this ChatGPT conversation on 2026-12-21. Revision v2 is a minor alignment correction; v1 remains preserved unchanged.
 - **Licence / attribution:** Original conversational artwork; no external source or third-party licence specified.
