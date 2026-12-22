@@ -112,9 +112,7 @@ class MainActivity : Activity() {
         applyThemeColors()
         WindowCompat.setDecorFitsSystemWindows(window, false)
         updateSystemBars()
-        entries = runCatching {
-            assets.open("library/CATALOG.md").bufferedReader().use { CatalogParser.parse(it.readText()) }
-        }.getOrDefault(emptyList())
+        reloadCatalogue()
 
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
@@ -241,8 +239,10 @@ class MainActivity : Activity() {
     }
 
     private fun readSource(entry: LibraryEntry): String? {
-        val path = entry.path.trim().removeSurrounding("`")
-        if (path.isBlank() || path.contains("resource-name.") || path.contains("collection-name.")) return null
+        val path = entry.path.trim()
+        if (path.isBlank() || !path.startsWith("resources/") || path.contains("..")) return null
+        val local = File(activeDir, path)
+        if (local.isFile) return runCatching { local.readText() }.getOrNull()
         return runCatching { assets.open("library/" + path).bufferedReader().use { it.readText() } }.getOrNull()
     }
 
