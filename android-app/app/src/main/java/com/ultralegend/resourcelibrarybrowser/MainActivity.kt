@@ -392,8 +392,13 @@ class MainActivity : Activity() {
             setTextColor(fg)
             setPadding(0, dp(10), 0, dp(10))
         })
-        AlertDialog.Builder(this).setTitle(e.name).setView(ScrollView(this).apply { addView(content) })
-            .setPositiveButton("CLOSE", null).show()
+        val dialog = AlertDialog.Builder(this).setTitle(e.name).setView(ScrollView(this).apply { addView(content) })
+        if (e.format.contains("SVG", true)) dialog.setNeutralButton("EDIT SVG") { _, _ ->
+            editorName = e.id.lowercase() + ".svg"
+            editorText = extractSvg(e, readSource(e).orEmpty()).orEmpty()
+            selectTab("Editor")
+        }
+        dialog.setPositiveButton("CLOSE", null).show()
     }
 
 
@@ -542,7 +547,11 @@ class MainActivity : Activity() {
         val version = runCatching { packageManager.getPackageInfo(packageName, 0).versionName ?: "0.3.0" }.getOrDefault("0.3.0")
         label("About", 18f, fg)
         label("RL Browser  v$version\nResource Library Browser\nOffline catalogue snapshot\n${entries.size} catalogue entries", 13f, muted)
-        label("This release reads resources bundled in the APK. Live GitHub synchronization is a separate phase and is not active yet.", 12f, muted)
+        val revision = File(activeDir, "revision.txt").takeIf { it.isFile }?.readText()?.trim()?.take(12) ?: "Bundled snapshot"
+        val updated = File(activeDir, "updated.txt").takeIf { it.isFile }?.readText()?.toLongOrNull()
+        val date = updated?.let { java.text.DateFormat.getDateTimeInstance().format(java.util.Date(it)) } ?: "Not updated yet"
+        label("Library revision: " + revision + "\nLast successful update: " + date, 12f, muted)
+        body.addView(Button(this).apply { text = "CHECK FOR LIBRARY UPDATE"; setOnClickListener { updateLibrary(this) } })
     }
 
     private fun colorHex(color: Int): String = String.format("#%06X", 0xFFFFFF and color)
