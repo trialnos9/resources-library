@@ -21,3 +21,7 @@
 - Added resource detail previews for standalone SVG and Android VectorDrawable XML files.
 - Displayed the catalogue's internal location in resource details.
 - Kept source resources read-only; collection-item extraction and raster previews remain pending.
+
+## 0.2.1 — SVG collection previews
+- Added extraction and preview support for individual SVG symbol and grouped-vector assets stored inside collection files.
+- Used catalogue asset IDs to select the matching collection item without modifying the source collection.
