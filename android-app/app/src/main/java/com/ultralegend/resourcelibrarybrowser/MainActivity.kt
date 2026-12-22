@@ -290,10 +290,10 @@ class MainActivity : Activity() {
             previewShown = true
         }
         if (source != null && e.format.contains("SVG", true)) {
-            val svg = Regex("""(?s)BEGIN-CONTENT\\s*(.*?)\\s*END-CONTENT""").find(source)?.groupValues?.get(1)
+            val svg = Regex("""(?s)BEGIN-CONTENT\s*(.*?)\s*END-CONTENT""").find(source)?.groupValues?.get(1)
                 ?: source.takeIf { it.contains("<svg") && !it.contains("<symbol") && !it.contains("ASSET:") }
                 ?: run {
-                    val symbol = Regex("""(?s)<symbol\\b[^>]*id=["']([^"']+)["'][^>]*>.*?</symbol>""")
+                    val symbol = Regex("""(?s)<symbol\b[^>]*id=["']([^"']+)["'][^>]*>.*?</symbol>""")
                         .findAll(source)
                         .firstOrNull { it.groupValues[1].startsWith(e.id.lowercase()) }
                     if (symbol != null) {
@@ -308,10 +308,10 @@ class MainActivity : Activity() {
                         val end = source.indexOf("ASSET: " + e.id + " END", start.coerceAtLeast(0))
                         if (start >= 0 && end > start) {
                             val group = Regex(
-                                """(?s)<g\\b[^>]*id=["']${Regex.escape(e.id)}["'][^>]*>.*?</g>"""
+                                """(?s)<g\b[^>]*id=["']${Regex.escape(e.id)}["'][^>]*>.*?</g>"""
                             ).find(source.substring(start, end))?.value
                             if (group != null) {
-                                val offset = Regex("""translate\\(([-0-9.]+)""").find(group)?.groupValues?.get(1) ?: "0"
+                                val offset = Regex("""translate\(([-0-9.]+)""").find(group)?.groupValues?.get(1) ?: "0"
                                 """<svg xmlns="http://www.w3.org/2000/svg" viewBox="$offset 0 24 24" width="160" height="160">""" +
                                     group + "</svg>"
                             } else null
