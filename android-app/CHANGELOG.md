@@ -15,3 +15,9 @@
 ## 0.1.2 — App bar identity
 - Added the RL Browser vector icon to the left side of the top app bar.
 - Updated the visible app title from Resource Library to RL Browser.
+
+## 0.2.0 — Offline source bundle and previews
+- Bundled the registered text-based SVG and Android vector source files referenced by the catalogue.
+- Added resource detail previews for standalone SVG and Android VectorDrawable XML files.
+- Displayed the catalogue's internal location in resource details.
+- Kept source resources read-only; collection-item extraction and raster previews remain pending.
