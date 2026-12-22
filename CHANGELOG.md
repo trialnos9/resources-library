@@ -5,6 +5,15 @@ A concise, append-only record of additions and changes to this repository. Each 
 All timestamps use UTC.
 
 ## Entries
+
+2026-12-22 UTC
+Added the original Personal IOU Manager launcher artwork and 27 interface vector icons for the IOU Droid port. Stored the launcher image as PNG and the vector drawings in one mixed-format collection, with individual catalogue entries.
+Locations:
+- `resources/projects/iou-droid/icons/20261222T120000Z (personal-iou-manager-launcher).png`
+- `resources/projects/iou-droid/icons/iou-droid-icons.txt`
+- `resources/projects/iou-droid/README.md`
+- `CATALOG.md`
+
 2026-12-22 10:57 UTC
 Added 13 reusable Lucide v0.456.0 navigation and utility icons (IC-0038–IC-0050) to the KeyStore Generator project icon bundle. Preserved the native SVG sources and recorded their individual catalogue entries and licence attribution.
 Locations:

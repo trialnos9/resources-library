@@ -814,6 +814,229 @@ Registered resources are listed below. New resources are added to their relevant
 - **Project associations:** KeyStore Generator; future Personal Text Editor and Password Manager concepts where appropriate.
 
 
+### IC-0051 — Personal IOU Manager Launcher Icon
+
+- **Repository path:** `resources/projects/iou-droid/icons/20261222T120000Z (personal-iou-manager-launcher).png`
+- **Format:** PNG
+- **Technical details:** 1254 × 1254 px; original square launcher image.
+- **Project association:** IOU Droid.
+
+### IC-0052 — Arrow Left
+
+- **Repository path:** `resources/projects/iou-droid/icons/iou-droid-icons.txt`
+- **Internal location:** Lines 3–8; bundle resource ID `IC-0052`.
+- **Format:** SVG
+- **Technical details:** 24 × 24 viewBox; vector path source.
+- **Project association:** IOU Droid.
+
+### IC-0053 — Magnify
+
+- **Repository path:** `resources/projects/iou-droid/icons/iou-droid-icons.txt`
+- **Internal location:** Lines 10–15; bundle resource ID `IC-0053`.
+- **Format:** SVG
+- **Technical details:** 24 × 24 viewBox; vector path source.
+- **Project association:** IOU Droid.
+
+### IC-0054 — Close Circle
+
+- **Repository path:** `resources/projects/iou-droid/icons/iou-droid-icons.txt`
+- **Internal location:** Lines 17–22; bundle resource ID `IC-0054`.
+- **Format:** SVG
+- **Technical details:** 24 × 24 viewBox; vector path source.
+- **Project association:** IOU Droid.
+
+### IC-0055 — Account Search Outline
+
+- **Repository path:** `resources/projects/iou-droid/icons/iou-droid-icons.txt`
+- **Internal location:** Lines 24–29; bundle resource ID `IC-0055`.
+- **Format:** SVG
+- **Technical details:** 24 × 24 viewBox; vector path source.
+- **Project association:** IOU Droid.
+
+### IC-0056 — Pencil Outline
+
+- **Repository path:** `resources/projects/iou-droid/icons/iou-droid-icons.txt`
+- **Internal location:** Lines 31–36; bundle resource ID `IC-0056`.
+- **Format:** SVG
+- **Technical details:** 24 × 24 viewBox; vector path source.
+- **Project association:** IOU Droid.
+
+### IC-0057 — Trash Can Outline
+
+- **Repository path:** `resources/projects/iou-droid/icons/iou-droid-icons.txt`
+- **Internal location:** Lines 38–43; bundle resource ID `IC-0057`.
+- **Format:** SVG
+- **Technical details:** 24 × 24 viewBox; vector path source.
+- **Project association:** IOU Droid.
+
+### IC-0058 — Alert Circle
+
+- **Repository path:** `resources/projects/iou-droid/icons/iou-droid-icons.txt`
+- **Internal location:** Lines 45–50; bundle resource ID `IC-0058`.
+- **Format:** SVG
+- **Technical details:** 24 × 24 viewBox; vector path source.
+- **Project association:** IOU Droid.
+
+### IC-0059 — Check Circle
+
+- **Repository path:** `resources/projects/iou-droid/icons/iou-droid-icons.txt`
+- **Internal location:** Lines 52–57; bundle resource ID `IC-0059`.
+- **Format:** SVG
+- **Technical details:** 24 × 24 viewBox; vector path source.
+- **Project association:** IOU Droid.
+
+### IC-0060 — Calendar Month Outline
+
+- **Repository path:** `resources/projects/iou-droid/icons/iou-droid-icons.txt`
+- **Internal location:** Lines 59–64; bundle resource ID `IC-0060`.
+- **Format:** SVG
+- **Technical details:** 24 × 24 viewBox; vector path source.
+- **Project association:** IOU Droid.
+
+### IC-0061 — Calendar Clock Outline
+
+- **Repository path:** `resources/projects/iou-droid/icons/iou-droid-icons.txt`
+- **Internal location:** Lines 66–71; bundle resource ID `IC-0061`.
+- **Format:** SVG
+- **Technical details:** 24 × 24 viewBox; vector path source.
+- **Project association:** IOU Droid.
+
+### IC-0062 — Calendar Alert Outline
+
+- **Repository path:** `resources/projects/iou-droid/icons/iou-droid-icons.txt`
+- **Internal location:** Lines 73–78; bundle resource ID `IC-0062`.
+- **Format:** SVG
+- **Technical details:** 24 × 24 viewBox; vector path source.
+- **Project association:** IOU Droid.
+
+### IC-0063 — Account Multiple Outline
+
+- **Repository path:** `resources/projects/iou-droid/icons/iou-droid-icons.txt`
+- **Internal location:** Lines 80–85; bundle resource ID `IC-0063`.
+- **Format:** SVG
+- **Technical details:** 24 × 24 viewBox; vector path source.
+- **Project association:** IOU Droid.
+
+### IC-0064 — History
+
+- **Repository path:** `resources/projects/iou-droid/icons/iou-droid-icons.txt`
+- **Internal location:** Lines 87–92; bundle resource ID `IC-0064`.
+- **Format:** SVG
+- **Technical details:** 24 × 24 viewBox; vector path source.
+- **Project association:** IOU Droid.
+
+### IC-0065 — Close
+
+- **Repository path:** `resources/projects/iou-droid/icons/iou-droid-icons.txt`
+- **Internal location:** Lines 94–99; bundle resource ID `IC-0065`.
+- **Format:** SVG
+- **Technical details:** 24 × 24 viewBox; vector path source.
+- **Project association:** IOU Droid.
+
+### IC-0066 — Chevron Left
+
+- **Repository path:** `resources/projects/iou-droid/icons/iou-droid-icons.txt`
+- **Internal location:** Lines 101–106; bundle resource ID `IC-0066`.
+- **Format:** SVG
+- **Technical details:** 24 × 24 viewBox; vector path source.
+- **Project association:** IOU Droid.
+
+### IC-0067 — Chevron Right
+
+- **Repository path:** `resources/projects/iou-droid/icons/iou-droid-icons.txt`
+- **Internal location:** Lines 108–113; bundle resource ID `IC-0067`.
+- **Format:** SVG
+- **Technical details:** 24 × 24 viewBox; vector path source.
+- **Project association:** IOU Droid.
+
+### IC-0068 — Pencil
+
+- **Repository path:** `resources/projects/iou-droid/icons/iou-droid-icons.txt`
+- **Internal location:** Lines 115–120; bundle resource ID `IC-0068`.
+- **Format:** SVG
+- **Technical details:** 24 × 24 viewBox; vector path source.
+- **Project association:** IOU Droid.
+
+### IC-0069 — Arrow Left Right
+
+- **Repository path:** `resources/projects/iou-droid/icons/iou-droid-icons.txt`
+- **Internal location:** Lines 122–127; bundle resource ID `IC-0069`.
+- **Format:** SVG
+- **Technical details:** 24 × 24 viewBox; vector path source.
+- **Project association:** IOU Droid.
+
+### IC-0070 — Package Check
+
+- **Repository path:** `resources/projects/iou-droid/icons/iou-droid-icons.txt`
+- **Internal location:** Lines 129–134; bundle resource ID `IC-0070`.
+- **Format:** SVG
+- **Technical details:** 24 × 24 viewBox; vector path source.
+- **Project association:** IOU Droid.
+
+### IC-0071 — Contacts Outline
+
+- **Repository path:** `resources/projects/iou-droid/icons/iou-droid-icons.txt`
+- **Internal location:** Lines 136–141; bundle resource ID `IC-0071`.
+- **Format:** SVG
+- **Technical details:** 24 × 24 viewBox; vector path source.
+- **Project association:** IOU Droid.
+
+### IC-0072 — Account Plus Outline
+
+- **Repository path:** `resources/projects/iou-droid/icons/iou-droid-icons.txt`
+- **Internal location:** Lines 143–148; bundle resource ID `IC-0072`.
+- **Format:** SVG
+- **Technical details:** 24 × 24 viewBox; vector path source.
+- **Project association:** IOU Droid.
+
+### IC-0073 — Backup Restore
+
+- **Repository path:** `resources/projects/iou-droid/icons/iou-droid-icons.txt`
+- **Internal location:** Lines 150–155; bundle resource ID `IC-0073`.
+- **Format:** SVG
+- **Technical details:** 24 × 24 viewBox; vector path source.
+- **Project association:** IOU Droid.
+
+### IC-0074 — File Import Outline
+
+- **Repository path:** `resources/projects/iou-droid/icons/iou-droid-icons.txt`
+- **Internal location:** Lines 157–162; bundle resource ID `IC-0074`.
+- **Format:** SVG
+- **Technical details:** 24 × 24 viewBox; vector path source.
+- **Project association:** IOU Droid.
+
+### IC-0075 — File Export Outline
+
+- **Repository path:** `resources/projects/iou-droid/icons/iou-droid-icons.txt`
+- **Internal location:** Lines 164–169; bundle resource ID `IC-0075`.
+- **Format:** SVG
+- **Technical details:** 24 × 24 viewBox; vector path source.
+- **Project association:** IOU Droid.
+
+### IC-0076 — Folder Cog Outline
+
+- **Repository path:** `resources/projects/iou-droid/icons/iou-droid-icons.txt`
+- **Internal location:** Lines 171–176; bundle resource ID `IC-0076`.
+- **Format:** SVG
+- **Technical details:** 24 × 24 viewBox; vector path source.
+- **Project association:** IOU Droid.
+
+### IC-0077 — Delete Outline
+
+- **Repository path:** `resources/projects/iou-droid/icons/iou-droid-icons.txt`
+- **Internal location:** Lines 178–183; bundle resource ID `IC-0077`.
+- **Format:** SVG
+- **Technical details:** 24 × 24 viewBox; vector path source.
+- **Project association:** IOU Droid.
+
+### IC-0078 — Lock
+
+- **Repository path:** `resources/projects/iou-droid/icons/iou-droid-icons.txt`
+- **Internal location:** Lines 185–190; bundle resource ID `IC-0078`.
+- **Format:** SVG
+- **Technical details:** 24 × 24 viewBox; vector path source.
+- **Project association:** IOU Droid.
+
 ## Background assets
 
 _No registered background assets yet._
