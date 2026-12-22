@@ -23,8 +23,7 @@ resources-library/
 ├── README.md
 ├── CATALOG.md
 ├── CHANGELOG.md
-├── viewer/                  # Browser-based visual catalogue
-│   ├── index.html
+├── index.html               # Browser-based Resource Library and SVG editor
 │   ├── viewer.css
 │   └── viewer.js
 └── resources/
@@ -64,9 +63,9 @@ These are extension examples, not a requirement to create every directory now.
 
 ## 3. Visual browser
 
-The `viewer/` directory contains a simple browser-based interface for browsing the catalogue visually. Open `viewer/index.html` directly in a browser, including from a downloaded copy: the standalone page requests the live `CATALOG.md` from the public GitHub repository and previews resources from their recorded repository paths. A copy of the catalogue is embedded as a fallback if the live request is unavailable. The selected resource's catalogue information appears beside the preview. SVG and common image formats are shown visually; source text can be expanded when available.
+The root `index.html` is the browser-based Resource Library. Open it directly in a browser, or publish the repository root with GitHub Pages. It reads `CATALOG.md` and previews resources from their recorded repository paths. The page includes Palette, SVG Visual Editor, Code Editor, and a Light/Dark theme switch.
 
-For GitHub Pages, publish the `main` branch from the repository root in **Settings → Pages**, then open the published site at `/viewer/`. Availability of Pages for a private repository depends on the GitHub plan and repository settings. For local testing, start a static server from the repository root, for example `python -m http.server 8000`, then open `http://localhost:8000/viewer/`.
+For GitHub Pages, publish the `main` branch from the repository root in **Settings → Pages**, then open the published site at the site root (`/`). For local testing, open the root `index.html` directly or start a static server from the repository root, for example `python -m http.server 8000`, then open `http://localhost:8000/`.
 
 The viewer is plain HTML, CSS, and JavaScript. It needs no NestJS/Node backend or build step. It reads the catalogue dynamically; when adding a resource, maintain the normal source + catalogue + changelog process and the viewer will pick up the new catalogue entry automatically, provided the entry follows the documented heading and field format. It renders standalone SVG and raster images, extracts individual icons from legacy SVG symbol/group collections using their catalogue IDs, converts Android Vector Drawable XML into browser previews, and reads the per-item format/content markers in neutral `.txt` resource bundles. Preview results are cached while browsing. Original resource files are never modified.
 
