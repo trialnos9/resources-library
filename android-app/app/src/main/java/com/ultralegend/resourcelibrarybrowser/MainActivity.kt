@@ -4,6 +4,7 @@ import android.app.Activity
 import android.app.AlertDialog
 import android.graphics.Color
 import android.graphics.Typeface
+import android.widget.ImageView
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
@@ -106,8 +107,13 @@ class MainActivity : Activity() {
             setBackgroundColor(bg)
         }
         val header = LinearLayout(this).apply { gravity = Gravity.CENTER_VERTICAL }
+        header.addView(ImageView(this).apply {
+            setImageResource(R.drawable.ic_launcher_foreground)
+            scaleType = ImageView.ScaleType.FIT_CENTER
+            contentDescription = "RL Browser icon"
+        }, LinearLayout.LayoutParams(dp(34), dp(34)).apply { rightMargin = dp(10) })
         header.addView(TextView(this).apply {
-            text = "Resource Library"
+            text = "RL Browser"
             textSize = 22f
             setTextColor(fg)
             typeface = Typeface.DEFAULT_BOLD
