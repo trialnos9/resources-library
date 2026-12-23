@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.3 — VectorDrawable and catalogue-template preview fixes
+- Render standalone Android VectorDrawable XML with the platform VectorDrawable parser so thumbnails and detail previews use the same reliable rendering path.
+- Ignore the catalogue's `BG-0001 — Resource name` example template; it is not a real asset and points to a non-existent placeholder PNG.
+- Updated version to 0.4.3 (versionCode 11).
+
 ## 0.4.2 — Kotlin escape fix
 - Replaced the invalid escaped backslash character literal and unnecessary escaped backtick with valid Kotlin literals.
 - Updated version to 0.4.2 (versionCode 10).

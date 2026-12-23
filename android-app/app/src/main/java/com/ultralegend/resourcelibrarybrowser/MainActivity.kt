@@ -7,7 +7,7 @@ import android.graphics.BitmapFactory
 import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Typeface
-import android.graphics.drawable.Drawable
+import android.graphics.drawable.VectorDrawable
 import android.util.Xml
 import android.webkit.WebView
 import java.io.StringReader
@@ -61,7 +61,11 @@ private object CatalogParser {
             val data = item ?: return
             val id = data["id"].orEmpty()
             val name = data["name"].orEmpty()
-            if (id.isNotBlank() && name.isNotBlank()) {
+            val repositoryPath = data["Repository path"].orEmpty().trim().removeSurrounding("`")
+            val isTemplate = name.equals("Resource name", ignoreCase = true) ||
+                repositoryPath.contains("resource-name.", ignoreCase = true) ||
+                data["Description"].orEmpty().startsWith("What it contains and intended use.", ignoreCase = true)
+            if (id.isNotBlank() && name.isNotBlank() && !isTemplate) {
                 entries.add(LibraryEntry(id, name, data["category"] ?: category,
                     data["Status"].orEmpty(), data["Description"].orEmpty(),
                     data["Tags"].orEmpty(), data["Repository path"].orEmpty(), data["Internal location"].orEmpty(), data["Format"].orEmpty()))
@@ -357,8 +361,12 @@ class MainActivity : Activity() {
             return runCatching {
                 val vector = Regex("""(?s)BEGIN-CONTENT\s*(.*?)\s*END-CONTENT""").find(source)?.groupValues?.get(1) ?: source
                 val parser = Xml.newPullParser()
-                parser.setInput(StringReader(vector))
-                val drawable: Drawable = Drawable.createFromXml(resources, parser)
+                parser.setInput(StringReader(vector.trim()))
+                while (parser.eventType != org.xmlpull.v1.XmlPullParser.START_TAG &&
+                    parser.next() != org.xmlpull.v1.XmlPullParser.END_DOCUMENT) {
+                    // Advance past the XML declaration and whitespace to the vector root.
+                }
+                val drawable = VectorDrawable.createFromXml(resources, parser, theme)
                 Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888).also { bitmap ->
                     drawable.setBounds(0, 0, size, size)
                     drawable.draw(Canvas(bitmap))

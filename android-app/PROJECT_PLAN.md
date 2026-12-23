@@ -1,6 +1,6 @@
 # RL Browser — Project Plan
 
-Current app release: **0.4.2** (versionCode **10**)
+Current app release: **0.4.3** (versionCode **11**)
 
 ## Project structure
 ```
@@ -50,6 +50,11 @@ The repository-root `CATALOG.md` is authoritative. The APK assets are a read-onl
 - Saves separate app-private copies, lists/reopens saved copies, and confirms replacement of an existing edited copy.
 - Exports through Android's document picker.
 - Never overwrites bundled or downloaded library originals.
+
+## Maintenance fix 0.4.3
+- Uses `VectorDrawable.createFromXml()` for Android VectorDrawable previews in Browse and details.
+- Filters the `BG-0001 — Resource name` catalogue template because its placeholder PNG path is not a committed asset.
+- Physical-device rebuild and preview retest pending.
 
 ## Maintenance fix 0.4.2
 - Corrected Kotlin character escaping in `safePath()`.
