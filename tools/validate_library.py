@@ -59,8 +59,8 @@ def validate_internal(rid,entry):
         has_asset_marker=f"ASSET: {rid} START" in text
         # A revision entry may point to both a current standalone file and a historical bundle.
         # Apply the bundle's line range only to the file that actually contains this ID marker.
-        if "Lines " in loc and (has_resource_marker or has_asset_marker or ("Standalone" in loc and "previous" not in loc.lower())):
-            m=re.search(r"Lines\s+(\d+)\s*[–-]\s*(\d+)",loc)
+        if re.search(r"\bLines?\s+\d+", loc, re.I) and (has_resource_marker or has_asset_marker or ("Standalone" in loc and "previous" not in loc.lower())):
+            m=re.search(r"Lines?\s+(\d+)\s*[–-]\s*(\d+)",loc,re.I)
             if m:
                 start,end=map(int,m.groups())
                 count=len(text.splitlines())
