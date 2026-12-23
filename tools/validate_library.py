@@ -140,7 +140,10 @@ def validate_sources(catalogue):
                     root=ET.parse(p).getroot()
                     if suffix==".svg" and not root.tag.lower().endswith("svg"): err(rel+": wrong SVG root.")
                     if suffix==".xml" and "vector" in entry["fields"].get("Format","").lower() and not root.tag.endswith("vector"): err(rel+": wrong VectorDrawable root.")
-                    sig=signature(root)
+                    # A marked SVG collection contains multiple distinct resources. Do not
+                    # compare its whole-file geometry once for every catalogue item.
+                    source_text=p.read_text(encoding="utf-8",errors="replace") if suffix==".svg" else ""
+                    sig="" if "ASSET:" in source_text else signature(root)
                     if sig: GEOMETRY[hashlib.sha256(sig.encode()).hexdigest()].append(rid+" "+entry["name"]+" ["+rel+"]")
                     ok(rel+": XML is well-formed.")
                 except ET.ParseError as exc: err(rel+": malformed XML: "+str(exc))
