@@ -1037,6 +1037,305 @@ Registered resources are listed below. New resources are added to their relevant
 - **Technical details:** 24 × 24 viewBox; vector path source.
 - **Project association:** IOU Droid.
 
+### IC-0088 — Account Clock Outline
+
+- **Status:** Approved
+- **Description:** Filled "account-clock-outline" symbol used in the IOU Droid interface.
+- **Tags:** account, clock, outline, material-design-icons, svg, iou-droid
+- **Repository path:** `resources/projects/iou-droid/icons/iou-droid-icons.txt`
+- **Internal location:** Lines 192–197; bundle resource ID `IC-0088`.
+- **Format:** SVG
+- **Technical details:** 24 × 24 viewBox; vector path source.
+- **Source / creation:** Unmodified `account-clock-outline` icon from Material Design Icons (`@mdi/svg` 7.4.47).
+- **Licence / attribution:** Pictogrammers Free License; icons under Apache License 2.0.
+- **Project association:** IOU Droid.
+
+### IC-0089 — Account Group Outline
+
+- **Status:** Approved
+- **Description:** Filled "account-group-outline" symbol used in the IOU Droid interface.
+- **Tags:** account, group, outline, material-design-icons, svg, iou-droid
+- **Repository path:** `resources/projects/iou-droid/icons/iou-droid-icons.txt`
+- **Internal location:** Lines 199–204; bundle resource ID `IC-0089`.
+- **Format:** SVG
+- **Technical details:** 24 × 24 viewBox; vector path source.
+- **Source / creation:** Unmodified `account-group-outline` icon from Material Design Icons (`@mdi/svg` 7.4.47).
+- **Licence / attribution:** Pictogrammers Free License; icons under Apache License 2.0.
+- **Project association:** IOU Droid.
+
+### IC-0090 — Account Outline
+
+- **Status:** Approved
+- **Description:** Filled "account-outline" symbol used in the IOU Droid interface.
+- **Tags:** account, outline, material-design-icons, svg, iou-droid
+- **Repository path:** `resources/projects/iou-droid/icons/iou-droid-icons.txt`
+- **Internal location:** Lines 206–211; bundle resource ID `IC-0090`.
+- **Format:** SVG
+- **Technical details:** 24 × 24 viewBox; vector path source.
+- **Source / creation:** Unmodified `account-outline` icon from Material Design Icons (`@mdi/svg` 7.4.47).
+- **Licence / attribution:** Pictogrammers Free License; icons under Apache License 2.0.
+- **Project association:** IOU Droid.
+
+### IC-0091 — Arrow Bottom Left
+
+- **Status:** Approved
+- **Description:** Filled "arrow-bottom-left" symbol used in the IOU Droid interface.
+- **Tags:** arrow, bottom, left, material-design-icons, svg, iou-droid
+- **Repository path:** `resources/projects/iou-droid/icons/iou-droid-icons.txt`
+- **Internal location:** Lines 213–218; bundle resource ID `IC-0091`.
+- **Format:** SVG
+- **Technical details:** 24 × 24 viewBox; vector path source.
+- **Source / creation:** Unmodified `arrow-bottom-left` icon from Material Design Icons (`@mdi/svg` 7.4.47).
+- **Licence / attribution:** Pictogrammers Free License; icons under Apache License 2.0.
+- **Project association:** IOU Droid.
+
+### IC-0092 — Arrow Top Right
+
+- **Status:** Approved
+- **Description:** Filled "arrow-top-right" symbol used in the IOU Droid interface.
+- **Tags:** arrow, top, right, material-design-icons, svg, iou-droid
+- **Repository path:** `resources/projects/iou-droid/icons/iou-droid-icons.txt`
+- **Internal location:** Lines 220–225; bundle resource ID `IC-0092`.
+- **Format:** SVG
+- **Technical details:** 24 × 24 viewBox; vector path source.
+- **Source / creation:** Unmodified `arrow-top-right` icon from Material Design Icons (`@mdi/svg` 7.4.47).
+- **Licence / attribution:** Pictogrammers Free License; icons under Apache License 2.0.
+- **Project association:** IOU Droid.
+
+### IC-0093 — Arrow U Left Top
+
+- **Status:** Approved
+- **Description:** Filled "arrow-u-left-top" symbol used in the IOU Droid interface.
+- **Tags:** arrow, u, left, top, material-design-icons, svg, iou-droid
+- **Repository path:** `resources/projects/iou-droid/icons/iou-droid-icons.txt`
+- **Internal location:** Lines 227–232; bundle resource ID `IC-0093`.
+- **Format:** SVG
+- **Technical details:** 24 × 24 viewBox; vector path source.
+- **Source / creation:** Unmodified `arrow-u-left-top` icon from Material Design Icons (`@mdi/svg` 7.4.47).
+- **Licence / attribution:** Pictogrammers Free License; icons under Apache License 2.0.
+- **Project association:** IOU Droid.
+
+### IC-0094 — Cash
+
+- **Status:** Approved
+- **Description:** Filled "cash" symbol used in the IOU Droid interface.
+- **Tags:** cash, material-design-icons, svg, iou-droid
+- **Repository path:** `resources/projects/iou-droid/icons/iou-droid-icons.txt`
+- **Internal location:** Lines 234–239; bundle resource ID `IC-0094`.
+- **Format:** SVG
+- **Technical details:** 24 × 24 viewBox; vector path source.
+- **Source / creation:** Unmodified `cash` icon from Material Design Icons (`@mdi/svg` 7.4.47).
+- **Licence / attribution:** Pictogrammers Free License; icons under Apache License 2.0.
+- **Project association:** IOU Droid.
+
+### IC-0095 — Cash Multiple
+
+- **Status:** Approved
+- **Description:** Filled "cash-multiple" symbol used in the IOU Droid interface.
+- **Tags:** cash, multiple, material-design-icons, svg, iou-droid
+- **Repository path:** `resources/projects/iou-droid/icons/iou-droid-icons.txt`
+- **Internal location:** Lines 241–246; bundle resource ID `IC-0095`.
+- **Format:** SVG
+- **Technical details:** 24 × 24 viewBox; vector path source.
+- **Source / creation:** Unmodified `cash-multiple` icon from Material Design Icons (`@mdi/svg` 7.4.47).
+- **Licence / attribution:** Pictogrammers Free License; icons under Apache License 2.0.
+- **Project association:** IOU Droid.
+
+### IC-0096 — Checkbox Blank Outline
+
+- **Status:** Approved
+- **Description:** Filled "checkbox-blank-outline" symbol used in the IOU Droid interface.
+- **Tags:** checkbox, blank, outline, material-design-icons, svg, iou-droid
+- **Repository path:** `resources/projects/iou-droid/icons/iou-droid-icons.txt`
+- **Internal location:** Lines 248–253; bundle resource ID `IC-0096`.
+- **Format:** SVG
+- **Technical details:** 24 × 24 viewBox; vector path source.
+- **Source / creation:** Unmodified `checkbox-blank-outline` icon from Material Design Icons (`@mdi/svg` 7.4.47).
+- **Licence / attribution:** Pictogrammers Free License; icons under Apache License 2.0.
+- **Project association:** IOU Droid.
+
+### IC-0097 — Checkbox Marked
+
+- **Status:** Approved
+- **Description:** Filled "checkbox-marked" symbol used in the IOU Droid interface.
+- **Tags:** checkbox, marked, material-design-icons, svg, iou-droid
+- **Repository path:** `resources/projects/iou-droid/icons/iou-droid-icons.txt`
+- **Internal location:** Lines 255–260; bundle resource ID `IC-0097`.
+- **Format:** SVG
+- **Technical details:** 24 × 24 viewBox; vector path source.
+- **Source / creation:** Unmodified `checkbox-marked` icon from Material Design Icons (`@mdi/svg` 7.4.47).
+- **Licence / attribution:** Pictogrammers Free License; icons under Apache License 2.0.
+- **Project association:** IOU Droid.
+
+### IC-0098 — Cog Outline
+
+- **Status:** Approved
+- **Description:** Filled "cog-outline" symbol used in the IOU Droid interface.
+- **Tags:** cog, outline, material-design-icons, svg, iou-droid
+- **Repository path:** `resources/projects/iou-droid/icons/iou-droid-icons.txt`
+- **Internal location:** Lines 262–267; bundle resource ID `IC-0098`.
+- **Format:** SVG
+- **Technical details:** 24 × 24 viewBox; vector path source.
+- **Source / creation:** Unmodified `cog-outline` icon from Material Design Icons (`@mdi/svg` 7.4.47).
+- **Licence / attribution:** Pictogrammers Free License; icons under Apache License 2.0.
+- **Project association:** IOU Droid.
+
+### IC-0099 — Comment Text Outline
+
+- **Status:** Approved
+- **Description:** Filled "comment-text-outline" symbol used in the IOU Droid interface.
+- **Tags:** comment, text, outline, material-design-icons, svg, iou-droid
+- **Repository path:** `resources/projects/iou-droid/icons/iou-droid-icons.txt`
+- **Internal location:** Lines 269–274; bundle resource ID `IC-0099`.
+- **Format:** SVG
+- **Technical details:** 24 × 24 viewBox; vector path source.
+- **Source / creation:** Unmodified `comment-text-outline` icon from Material Design Icons (`@mdi/svg` 7.4.47).
+- **Licence / attribution:** Pictogrammers Free License; icons under Apache License 2.0.
+- **Project association:** IOU Droid.
+
+### IC-0100 — Credit Card Outline
+
+- **Status:** Approved
+- **Description:** Filled "credit-card-outline" symbol used in the IOU Droid interface.
+- **Tags:** credit, card, outline, material-design-icons, svg, iou-droid
+- **Repository path:** `resources/projects/iou-droid/icons/iou-droid-icons.txt`
+- **Internal location:** Lines 276–281; bundle resource ID `IC-0100`.
+- **Format:** SVG
+- **Technical details:** 24 × 24 viewBox; vector path source.
+- **Source / creation:** Unmodified `credit-card-outline` icon from Material Design Icons (`@mdi/svg` 7.4.47).
+- **Licence / attribution:** Pictogrammers Free License; icons under Apache License 2.0.
+- **Project association:** IOU Droid.
+
+### IC-0101 — Currency Usd
+
+- **Status:** Approved
+- **Description:** Filled "currency-usd" symbol used in the IOU Droid interface.
+- **Tags:** currency, usd, material-design-icons, svg, iou-droid
+- **Repository path:** `resources/projects/iou-droid/icons/iou-droid-icons.txt`
+- **Internal location:** Lines 283–288; bundle resource ID `IC-0101`.
+- **Format:** SVG
+- **Technical details:** 24 × 24 viewBox; vector path source.
+- **Source / creation:** Unmodified `currency-usd` icon from Material Design Icons (`@mdi/svg` 7.4.47).
+- **Licence / attribution:** Pictogrammers Free License; icons under Apache License 2.0.
+- **Project association:** IOU Droid.
+
+### IC-0102 — Information Outline
+
+- **Status:** Approved
+- **Description:** Filled "information-outline" symbol used in the IOU Droid interface.
+- **Tags:** information, outline, material-design-icons, svg, iou-droid
+- **Repository path:** `resources/projects/iou-droid/icons/iou-droid-icons.txt`
+- **Internal location:** Lines 290–295; bundle resource ID `IC-0102`.
+- **Format:** SVG
+- **Technical details:** 24 × 24 viewBox; vector path source.
+- **Source / creation:** Unmodified `information-outline` icon from Material Design Icons (`@mdi/svg` 7.4.47).
+- **Licence / attribution:** Pictogrammers Free License; icons under Apache License 2.0.
+- **Project association:** IOU Droid.
+
+### IC-0103 — Loading
+
+- **Status:** Approved
+- **Description:** Filled "loading" symbol used in the IOU Droid interface.
+- **Tags:** loading, material-design-icons, svg, iou-droid
+- **Repository path:** `resources/projects/iou-droid/icons/iou-droid-icons.txt`
+- **Internal location:** Lines 297–302; bundle resource ID `IC-0103`.
+- **Format:** SVG
+- **Technical details:** 24 × 24 viewBox; vector path source.
+- **Source / creation:** Unmodified `loading` icon from Material Design Icons (`@mdi/svg` 7.4.47).
+- **Licence / attribution:** Pictogrammers Free License; icons under Apache License 2.0.
+- **Project association:** IOU Droid.
+
+### IC-0104 — Package Variant
+
+- **Status:** Approved
+- **Description:** Filled "package-variant" symbol used in the IOU Droid interface.
+- **Tags:** package, variant, material-design-icons, svg, iou-droid
+- **Repository path:** `resources/projects/iou-droid/icons/iou-droid-icons.txt`
+- **Internal location:** Lines 304–309; bundle resource ID `IC-0104`.
+- **Format:** SVG
+- **Technical details:** 24 × 24 viewBox; vector path source.
+- **Source / creation:** Unmodified `package-variant` icon from Material Design Icons (`@mdi/svg` 7.4.47).
+- **Licence / attribution:** Pictogrammers Free License; icons under Apache License 2.0.
+- **Project association:** IOU Droid.
+
+### IC-0105 — Radiobox Blank
+
+- **Status:** Approved
+- **Description:** Filled "radiobox-blank" symbol used in the IOU Droid interface.
+- **Tags:** radiobox, blank, material-design-icons, svg, iou-droid
+- **Repository path:** `resources/projects/iou-droid/icons/iou-droid-icons.txt`
+- **Internal location:** Lines 311–316; bundle resource ID `IC-0105`.
+- **Format:** SVG
+- **Technical details:** 24 × 24 viewBox; vector path source.
+- **Source / creation:** Unmodified `radiobox-blank` icon from Material Design Icons (`@mdi/svg` 7.4.47).
+- **Licence / attribution:** Pictogrammers Free License; icons under Apache License 2.0.
+- **Project association:** IOU Droid.
+
+### IC-0106 — Radiobox Marked
+
+- **Status:** Approved
+- **Description:** Filled "radiobox-marked" symbol used in the IOU Droid interface.
+- **Tags:** radiobox, marked, material-design-icons, svg, iou-droid
+- **Repository path:** `resources/projects/iou-droid/icons/iou-droid-icons.txt`
+- **Internal location:** Lines 318–323; bundle resource ID `IC-0106`.
+- **Format:** SVG
+- **Technical details:** 24 × 24 viewBox; vector path source.
+- **Source / creation:** Unmodified `radiobox-marked` icon from Material Design Icons (`@mdi/svg` 7.4.47).
+- **Licence / attribution:** Pictogrammers Free License; icons under Apache License 2.0.
+- **Project association:** IOU Droid.
+
+### IC-0107 — Shape Outline
+
+- **Status:** Approved
+- **Description:** Filled "shape-outline" symbol used in the IOU Droid interface.
+- **Tags:** shape, outline, material-design-icons, svg, iou-droid
+- **Repository path:** `resources/projects/iou-droid/icons/iou-droid-icons.txt`
+- **Internal location:** Lines 325–330; bundle resource ID `IC-0107`.
+- **Format:** SVG
+- **Technical details:** 24 × 24 viewBox; vector path source.
+- **Source / creation:** Unmodified `shape-outline` icon from Material Design Icons (`@mdi/svg` 7.4.47).
+- **Licence / attribution:** Pictogrammers Free License; icons under Apache License 2.0.
+- **Project association:** IOU Droid.
+
+### IC-0108 — Swap Horizontal
+
+- **Status:** Approved
+- **Description:** Filled "swap-horizontal" symbol used in the IOU Droid interface.
+- **Tags:** swap, horizontal, material-design-icons, svg, iou-droid
+- **Repository path:** `resources/projects/iou-droid/icons/iou-droid-icons.txt`
+- **Internal location:** Lines 332–337; bundle resource ID `IC-0108`.
+- **Format:** SVG
+- **Technical details:** 24 × 24 viewBox; vector path source.
+- **Source / creation:** Unmodified `swap-horizontal` icon from Material Design Icons (`@mdi/svg` 7.4.47).
+- **Licence / attribution:** Pictogrammers Free License; icons under Apache License 2.0.
+- **Project association:** IOU Droid.
+
+### IC-0109 — Theme Light Dark
+
+- **Status:** Approved
+- **Description:** Filled "theme-light-dark" symbol used in the IOU Droid interface.
+- **Tags:** theme, light, dark, material-design-icons, svg, iou-droid
+- **Repository path:** `resources/projects/iou-droid/icons/iou-droid-icons.txt`
+- **Internal location:** Lines 339–344; bundle resource ID `IC-0109`.
+- **Format:** SVG
+- **Technical details:** 24 × 24 viewBox; vector path source.
+- **Source / creation:** Unmodified `theme-light-dark` icon from Material Design Icons (`@mdi/svg` 7.4.47).
+- **Licence / attribution:** Pictogrammers Free License; icons under Apache License 2.0.
+- **Project association:** IOU Droid.
+
+### IC-0110 — View Dashboard Outline
+
+- **Status:** Approved
+- **Description:** Filled "view-dashboard-outline" symbol used in the IOU Droid interface.
+- **Tags:** view, dashboard, outline, material-design-icons, svg, iou-droid
+- **Repository path:** `resources/projects/iou-droid/icons/iou-droid-icons.txt`
+- **Internal location:** Lines 346–351; bundle resource ID `IC-0110`.
+- **Format:** SVG
+- **Technical details:** 24 × 24 viewBox; vector path source.
+- **Source / creation:** Unmodified `view-dashboard-outline` icon from Material Design Icons (`@mdi/svg` 7.4.47).
+- **Licence / attribution:** Pictogrammers Free License; icons under Apache License 2.0.
+- **Project association:** IOU Droid.
+
 ## Background assets
 
 _No registered background assets yet._
@@ -1061,7 +1360,7 @@ _No registered sound assets yet._
 
 ### IOU Droid icon collection
 - **Repository path:** `resources/projects/iou-droid/icons/iou-droid-icons.txt`
-- **Contents:** 27 individually indexed SVG drawings, IC-0052–IC-0078.
+- **Contents:** 50 individually indexed SVG drawings, IC-0052–IC-0078 and IC-0088–IC-0110.
 - **Project README:** `resources/projects/iou-droid/README.md`.
 - **Launcher image:** IC-0051.
 

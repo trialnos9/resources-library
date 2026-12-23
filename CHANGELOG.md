@@ -274,3 +274,7 @@ Location: `resources/icons/collections/resource-library-browser-app-icons.txt`; 
 2026-12-22 UTC
 Added the initial native Resource Library Browser Android Studio project under `android-app/`. The 0.1.0 foundation includes the Gradle project setup, bundled catalogue snapshot, catalogue parser, searchable resource list, category grouping, and resource details. GitHub authentication/library synchronization and the SVG editor remain planned work.
 Location: `android-app/`.
+
+2026-12-23 00:12 UTC
+Added 23 interface icons for IOU Droid (IC-0088 to IC-0110), completing the 50 icons the app uses. Compared path geometry with the existing vector sources; no duplicates found.
+Location: `resources/projects/iou-droid/icons/iou-droid-icons.txt`; `CATALOG.md`; `resources/projects/iou-droid/README.md`.
