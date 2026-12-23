@@ -7,8 +7,11 @@ import android.graphics.BitmapFactory
 import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Typeface
+import android.graphics.drawable.Drawable
 import android.graphics.drawable.VectorDrawable
 import android.util.Xml
+import android.util.Log
+import org.xmlpull.v1.XmlPullParser
 import android.webkit.WebView
 import java.io.StringReader
 import android.widget.ImageView
@@ -68,7 +71,7 @@ private object CatalogParser {
             if (id.isNotBlank() && name.isNotBlank() && !isTemplate) {
                 entries.add(LibraryEntry(id, name, data["category"] ?: category,
                     data["Status"].orEmpty(), data["Description"].orEmpty(),
-                    data["Tags"].orEmpty(), data["Repository path"].orEmpty(), data["Internal location"].orEmpty(), data["Format"].orEmpty()))
+                    data["Tags"].orEmpty(), repositoryPath, data["Internal location"].orEmpty(), data["Format"].orEmpty()))
             }
             item = null
         }
@@ -85,7 +88,9 @@ private object CatalogParser {
                 } else {
                     val target = item
                     val found = field.matchEntire(line)
-                    if (target != null && found != null && found.groupValues[1] !in target) {
+                    if (target != null && line.startsWith("- Current revision v2:")) {
+                        target["Repository path"] = line.substringAfter(":").trim()
+                    } else if (target != null && found != null && found.groupValues[1] !in target) {
                         target[found.groupValues[1]] = found.groupValues[2]
                     }
                 }
@@ -331,6 +336,18 @@ class MainActivity : Activity() {
         return value
     }
 
+    private fun extractVectorDrawable(entry: LibraryEntry, source: String): String? {
+        val header = Regex("""(?m)^RESOURCE:\\s*${Regex.escape(entry.id)}\\s*$""").find(source)
+        if (header != null) {
+            val remainder = source.substring(header.range.last + 1)
+            val next = Regex("""(?m)^RESOURCE:\\s*[A-Z]{2}-\\d{4}\\s*$""").find(remainder)
+            val block = if (next != null) remainder.substring(0, next.range.first) else remainder
+            return Regex("""(?s)BEGIN-CONTENT\\s*(.*?)\\s*END-CONTENT""").find(block)?.groupValues?.get(1)?.trim()
+        }
+        val content = Regex("""(?s)BEGIN-CONTENT\\s*(.*?)\\s*END-CONTENT""").find(source)?.groupValues?.get(1)?.trim()
+        if (content != null) return content
+        return source.trim().takeIf { it.startsWith("<vector") || (it.startsWith("<?xml") && it.contains("<vector")) }
+    }
     private fun loadPreview(entry: LibraryEntry, size: Int): Bitmap? {
         val path = entry.path.trim().removeSurrounding("`")
         if (entry.format.contains("PNG", true) || entry.format.contains("JPEG", true) ||
@@ -358,20 +375,18 @@ class MainActivity : Activity() {
             }.getOrNull()
         }
         if (entry.format.contains("VECTOR", true)) {
+            val vector = extractVectorDrawable(entry, source) ?: return null
             return runCatching {
-                val vector = Regex("""(?s)BEGIN-CONTENT\s*(.*?)\s*END-CONTENT""").find(source)?.groupValues?.get(1) ?: source
                 val parser = Xml.newPullParser()
-                parser.setInput(StringReader(vector.trim()))
-                while (parser.eventType != org.xmlpull.v1.XmlPullParser.START_TAG &&
-                    parser.next() != org.xmlpull.v1.XmlPullParser.END_DOCUMENT) {
-                    // Advance past the XML declaration and whitespace to the vector root.
-                }
-                val drawable = VectorDrawable.createFromXml(resources, parser, theme)
+                parser.setFeature(XmlPullParser.FEATURE_PROCESS_NAMESPACES, true)
+                parser.setInput(StringReader(vector))
+                val drawable = Drawable.createFromXml(resources, parser, theme)
+                require(drawable is VectorDrawable) { "XML root did not create a VectorDrawable." }
                 Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888).also { bitmap ->
                     drawable.setBounds(0, 0, size, size)
                     drawable.draw(Canvas(bitmap))
                 }
-            }.getOrNull()
+            }.onFailure { Log.e("RLBrowser", "VectorDrawable preview failed for ${entry.id}", it) }.getOrNull()
         }
         return null
     }
@@ -451,7 +466,7 @@ class MainActivity : Activity() {
                 val stage = File(filesDir, "library-stage")
                 stage.deleteRecursively()
                 stage.mkdirs()
-                val paths = list.map { it.path.trim() }.filter { it.startsWith("resources/") && !it.contains("..") }.distinct()
+                val paths = list.mapNotNull { safePath(it.path) }.filter { it.startsWith("resources/") && !it.contains("..") }.distinct()
                 var total = 0L
                 paths.forEach { path ->
                     val connection = URL("https://raw.githubusercontent.com/trialnos9/resources-library/main/" + path.split("/").joinToString("/") { java.net.URLEncoder.encode(it, "UTF-8").replace("+", "%20") }).openConnection() as HttpURLConnection

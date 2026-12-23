@@ -1,5 +1,10 @@
 # RL Browser
 
+## 0.4.4 vector preview fixes
+- Extracts the requested Android VectorDrawable by its exact resource ID from mixed-resource text bundles.
+- Uses namespace-aware platform drawable XML parsing for standalone and bundled vectors.
+- Supports current-revision paths declared under `Repository paths` and normalizes catalogue paths before library synchronization.
+
 ## 0.4.3 preview fixes
 - Uses the platform VectorDrawable parser for Android vector XML previews in Browse and resource details.
 - Excludes the non-resource `BG-0001` catalogue template so it is not shown as a broken PNG entry.
@@ -8,7 +13,7 @@ Native Kotlin Android application stored in this repository.
 
 ## App identity
 - Application ID: `com.ultralegend.resourcelibrarybrowser`
-- Version: **0.4.3** (versionCode **11**)
+- Version: **0.4.4** (versionCode **12**)
 - Minimum Android API 26; compile/target SDK 36
 - Android Gradle Plugin 9.5.3; Gradle 9.6.0; Gradle JDK 17
 

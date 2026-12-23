@@ -1,6 +1,6 @@
 # RL Browser — Project Plan
 
-Current app release: **0.4.3** (versionCode **11**)
+Current app release: **0.4.4** (versionCode **12**)
 
 ## Project structure
 ```
@@ -50,6 +50,13 @@ The repository-root `CATALOG.md` is authoritative. The APK assets are a read-onl
 - Saves separate app-private copies, lists/reopens saved copies, and confirms replacement of an existing edited copy.
 - Exports through Android's document picker.
 - Never overwrites bundled or downloaded library originals.
+
+## Maintenance fix 0.4.4
+- Vector bundle extraction is keyed to the selected IC ID; the loader no longer returns the first bundle item for every entry.
+- Vector XML is parsed namespace-aware through `Drawable.createFromXml()` and failures are logged with the resource ID.
+- Catalogue parser recognizes the current v2 path in `Repository paths` entries, including IC-0036.
+- Sync download paths are normalized to remove Markdown code delimiters before path validation and download.
+- Physical-device rebuild and preview retest pending.
 
 ## Maintenance fix 0.4.3
 - Uses `VectorDrawable.createFromXml()` for Android VectorDrawable previews in Browse and details.

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.4 — Correct vector resource extraction and sync paths
+- Extracts Android VectorDrawable XML from the matching `RESOURCE: IC-####` bundle section instead of always selecting the first vector in a bundle.
+- Parses standalone and bundled VectorDrawable XML through the platform Drawable XML loader with namespace processing enabled; logs the exact resource ID and parser failure for diagnosis.
+- Reads the current v2 path for catalogue entries that use `Repository paths` (IC-0036).
+- Normalizes catalogue paths before building the library download list, fixing paths wrapped in Markdown code ticks and allowing newly registered resources to sync.
+- Updated version to 0.4.4 (versionCode 12).
+
 ## 0.4.3 — VectorDrawable and catalogue-template preview fixes
 - Render standalone Android VectorDrawable XML with the platform VectorDrawable parser so thumbnails and detail previews use the same reliable rendering path.
 - Ignore the catalogue's `BG-0001 — Resource name` example template; it is not a real asset and points to a non-existent placeholder PNG.
