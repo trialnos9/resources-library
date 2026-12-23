@@ -67,6 +67,8 @@ def validate_internal(rid,entry):
                 if not (1<=start<=end<=count): err(f"{rid}: line range {start}-{end} exceeds {rel} ({count} lines).")
         if has_resource_marker and "BEGIN-CONTENT" not in text:
             err(f"{rid}: bundle content boundary missing in {rel}.")
+        if "ASSET:" in loc and path.suffix.lower() == ".svg" and not has_asset_marker:
+            err(f"{rid}: expected ASSET start marker missing in {rel}.")
         if has_asset_marker and f"ASSET: {rid} END" not in text:
             err(f"{rid}: ASSET end marker missing in {rel}.")
         if ("bundle resource ID" in loc or "bundle marker" in loc or "bundle item" in loc) and path.suffix.lower() == ".txt":
