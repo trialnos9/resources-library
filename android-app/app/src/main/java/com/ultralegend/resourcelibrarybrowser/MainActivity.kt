@@ -337,14 +337,14 @@ class MainActivity : Activity() {
     }
 
     private fun extractVectorDrawable(entry: LibraryEntry, source: String): String? {
-        val header = Regex("""(?m)^RESOURCE:\\s*${Regex.escape(entry.id)}\\s*$""").find(source)
+        val header = Regex("""(?m)^RESOURCE:\s*${Regex.escape(entry.id)}\s*$""").find(source)
         if (header != null) {
             val remainder = source.substring(header.range.last + 1)
-            val next = Regex("""(?m)^RESOURCE:\\s*[A-Z]{2}-\\d{4}\\s*$""").find(remainder)
+            val next = Regex("""(?m)^RESOURCE:\s*[A-Z]{2}-\\d{4}\s*$""").find(remainder)
             val block = if (next != null) remainder.substring(0, next.range.first) else remainder
-            return Regex("""(?s)BEGIN-CONTENT\\s*(.*?)\\s*END-CONTENT""").find(block)?.groupValues?.get(1)?.trim()
+            return Regex("""(?s)BEGIN-CONTENT\s*(.*?)\s*END-CONTENT""").find(block)?.groupValues?.get(1)?.trim()
         }
-        val content = Regex("""(?s)BEGIN-CONTENT\\s*(.*?)\\s*END-CONTENT""").find(source)?.groupValues?.get(1)?.trim()
+        val content = Regex("""(?s)BEGIN-CONTENT\s*(.*?)\s*END-CONTENT""").find(source)?.groupValues?.get(1)?.trim()
         if (content != null) return content
         return source.trim().takeIf { it.startsWith("<vector") || (it.startsWith("<?xml") && it.contains("<vector")) }
     }
