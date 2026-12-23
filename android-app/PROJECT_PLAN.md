@@ -1,6 +1,6 @@
 # RL Browser — Project Plan
 
-Current app release: **0.4.4** (versionCode **12**)
+Current app release: **0.4.5** (versionCode **13**)
 
 ## Project structure
 ```
@@ -51,6 +51,12 @@ The repository-root `CATALOG.md` is authoritative. The APK assets are a read-onl
 - Exports through Android's document picker.
 - Never overwrites bundled or downloaded library originals.
 
+## Maintenance fix 0.4.5
+- All previews use a 512 × 512 transparent square render canvas.
+- Raster images, SVG pictures and Android VectorDrawable assets are centred and uniformly scaled to fit a consistent safe margin.
+- Small artwork is enlarged for legibility; large artwork is fully contained. Native source files and geometry are never changed by preview rendering.
+- Physical-device rebuild and preview acceptance pending.
+
 ## Maintenance fix 0.4.4
 - Vector bundle extraction is keyed to the selected IC ID; the loader no longer returns the first bundle item for every entry.
 - Vector XML is parsed namespace-aware through `Drawable.createFromXml()` and failures are logged with the resource ID.
@@ -80,7 +86,7 @@ The repository-root `CATALOG.md` is authoritative. The APK assets are a read-onl
 - Physical device is the final acceptance gate.
 
 ## Physical-device acceptance checklist
-- [ ] Build/install 0.4.0 and verify the version label.
+- [ ] Build/install 0.4.5 and verify the version label.
 - [ ] Test offline browse/search and representative SVG, VectorDrawable and raster resources.
 - [ ] Test individual IDs in RESOURCE, ASSET and symbol collections.
 - [ ] Check Light, Dark and Black themes.

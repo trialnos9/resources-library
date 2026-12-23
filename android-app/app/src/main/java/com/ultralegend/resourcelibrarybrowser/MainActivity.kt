@@ -348,6 +348,54 @@ class MainActivity : Activity() {
         if (content != null) return content
         return source.trim().takeIf { it.startsWith("<vector") || (it.startsWith("<?xml") && it.contains("<vector")) }
     }
+    private fun fitBitmapToPreviewCanvas(source: Bitmap, canvasSize: Int = 512): Bitmap {
+        val output = Bitmap.createBitmap(canvasSize, canvasSize, Bitmap.Config.ARGB_8888)
+        val canvas = Canvas(output)
+        val safeSize = canvasSize * 0.88f
+        val scale = minOf(safeSize / source.width.coerceAtLeast(1), safeSize / source.height.coerceAtLeast(1))
+        val width = source.width * scale
+        val height = source.height * scale
+        val left = (canvasSize - width) / 2f
+        val top = (canvasSize - height) / 2f
+        val destination = android.graphics.RectF(left, top, left + width, top + height)
+        val paint = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG or android.graphics.Paint.FILTER_BITMAP_FLAG)
+        canvas.drawBitmap(source, null, destination, paint)
+        return output
+    }
+
+    private fun renderPictureToPreviewCanvas(picture: android.graphics.Picture, canvasSize: Int = 512): Bitmap {
+        val output = Bitmap.createBitmap(canvasSize, canvasSize, Bitmap.Config.ARGB_8888)
+        val canvas = Canvas(output)
+        val sourceWidth = picture.width.coerceAtLeast(1).toFloat()
+        val sourceHeight = picture.height.coerceAtLeast(1).toFloat()
+        val safeSize = canvasSize * 0.88f
+        val scale = minOf(safeSize / sourceWidth, safeSize / sourceHeight)
+        val left = (canvasSize - sourceWidth * scale) / 2f
+        val top = (canvasSize - sourceHeight * scale) / 2f
+        canvas.save()
+        canvas.translate(left, top)
+        canvas.scale(scale, scale)
+        canvas.drawPicture(picture)
+        canvas.restore()
+        return output
+    }
+
+    private fun renderDrawableToPreviewCanvas(drawable: Drawable, canvasSize: Int = 512): Bitmap {
+        val output = Bitmap.createBitmap(canvasSize, canvasSize, Bitmap.Config.ARGB_8888)
+        val canvas = Canvas(output)
+        val sourceWidth = drawable.intrinsicWidth.coerceAtLeast(1).toFloat()
+        val sourceHeight = drawable.intrinsicHeight.coerceAtLeast(1).toFloat()
+        val safeSize = canvasSize * 0.88f
+        val scale = minOf(safeSize / sourceWidth, safeSize / sourceHeight)
+        val width = (sourceWidth * scale).toInt().coerceAtLeast(1)
+        val height = (sourceHeight * scale).toInt().coerceAtLeast(1)
+        val left = (canvasSize - width) / 2
+        val top = (canvasSize - height) / 2
+        drawable.setBounds(left, top, left + width, top + height)
+        drawable.draw(canvas)
+        return output
+    }
+
     private fun loadPreview(entry: LibraryEntry, size: Int): Bitmap? {
         val path = entry.path.trim().removeSurrounding("`")
         if (entry.format.contains("PNG", true) || entry.format.contains("JPEG", true) ||
@@ -358,9 +406,7 @@ class MainActivity : Activity() {
                 val stream = if (local.isFile) local.inputStream() else assets.open("library/" + safe)
                 stream.use {
                     val decoded = BitmapFactory.decodeStream(it) ?: return@runCatching null
-                    val ratio = minOf(size.toFloat() / decoded.width, size.toFloat() / decoded.height)
-                    Bitmap.createScaledBitmap(decoded, (decoded.width * ratio).toInt().coerceAtLeast(1),
-                        (decoded.height * ratio).toInt().coerceAtLeast(1), true)
+                    fitBitmapToPreviewCanvas(decoded, 512).also { decoded.recycle() }
                 }
             }.getOrNull()
         }
@@ -368,10 +414,8 @@ class MainActivity : Activity() {
         if (entry.format.contains("SVG", true)) {
             val svg = extractSvg(entry, source) ?: return null
             return runCatching {
-                val picture = SVG.getFromString(svg).renderToPicture(size, size)
-                Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888).also { bitmap ->
-                    Canvas(bitmap).drawPicture(picture)
-                }
+                val picture = SVG.getFromString(svg).renderToPicture()
+                renderPictureToPreviewCanvas(picture, 512)
             }.getOrNull()
         }
         if (entry.format.contains("VECTOR", true)) {
@@ -382,10 +426,7 @@ class MainActivity : Activity() {
                 parser.setInput(StringReader(vector))
                 val drawable = Drawable.createFromXml(resources, parser, theme)
                 require(drawable is VectorDrawable) { "XML root did not create a VectorDrawable." }
-                Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888).also { bitmap ->
-                    drawable.setBounds(0, 0, size, size)
-                    drawable.draw(Canvas(bitmap))
-                }
+                renderDrawableToPreviewCanvas(drawable, 512)
             }.onFailure { Log.e("RLBrowser", "VectorDrawable preview failed for ${entry.id}", it) }.getOrNull()
         }
         return null
@@ -417,7 +458,7 @@ class MainActivity : Activity() {
             scaleType = ImageView.ScaleType.FIT_CENTER
             setBackgroundColor(previewBg)
             setPadding(dp(12), dp(12), dp(12), dp(12))
-        }, LinearLayout.LayoutParams(-1, dp(220)))
+        }, LinearLayout.LayoutParams(dp(220), dp(220)).apply { gravity = Gravity.CENTER })
         else content.addView(TextView(this).apply {
             text = "Preview unavailable for this resource."
             gravity = Gravity.CENTER
@@ -522,7 +563,7 @@ class MainActivity : Activity() {
         val preview = ImageView(this).apply { setBackgroundColor(previewBg); scaleType = ImageView.ScaleType.FIT_CENTER }
         body.addView(preview, LinearLayout.LayoutParams(-1, dp(170)))
         val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
-        row.addView(Button(this).apply { text = "PREVIEW"; setOnClickListener { editorText = source.text.toString(); val bmp = runCatching { val pic = SVG.getFromString(editorText).renderToPicture(480, 480); Bitmap.createBitmap(480, 480, Bitmap.Config.ARGB_8888).also { Canvas(it).drawPicture(pic) } }.getOrNull(); if (bmp == null) toast("Invalid SVG.") else preview.setImageBitmap(bmp) } }, LinearLayout.LayoutParams(0, dp(48), 1f))
+        row.addView(Button(this).apply { text = "PREVIEW"; setOnClickListener { editorText = source.text.toString(); val bmp = runCatching { val pic = SVG.getFromString(editorText).renderToPicture(); renderPictureToPreviewCanvas(pic, 512) }.getOrNull(); if (bmp == null) toast("Invalid SVG.") else preview.setImageBitmap(bmp) } }, LinearLayout.LayoutParams(0, dp(48), 1f))
         row.addView(Button(this).apply { text = "SAVE COPY"; setOnClickListener { editorText = source.text.toString(); saveSvgCopy() } }, LinearLayout.LayoutParams(0, dp(48), 1f))
         row.addView(Button(this).apply { text = "EXPORT"; setOnClickListener { editorText = source.text.toString(); exportSvg() } }, LinearLayout.LayoutParams(0, dp(48), 1f))
         body.addView(row)

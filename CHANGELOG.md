@@ -6,6 +6,15 @@ All timestamps use UTC.
 
 ## Entries
 
+2026-12-23 10:45 UTC
+Standardised repository guidance and metadata; kept CATALOG.md as one sorted, authoritative file. Relocated project-owned icon bundles without changing their artwork or permanent IDs:
+- resources/icons/collections/bmi-calculator.svg → resources/projects/bmi-calculator/icons/bmi-calculator.svg
+- resources/icons/collections/things-to-buy-icons.svg → resources/projects/things-to-buy/icons/things-to-buy-icons.svg
+- resources/icons/collections/resource-library-browser-app-icons.txt → resources/projects/rl-browser/icons/resource-library-browser-app-icons.txt
+Added project READMEs, font/development resource guidance, permanent revision rules, and a read-only Python validator with a PowerShell launcher. Standardised 512 × 512 centred, aspect-ratio-preserving preview canvases in the browser viewer and RL Browser. Moved the existing required notice file out of resources/ into root THIRD_PARTY_NOTICES/ rather than deleting it. Preserved original artwork, all permanent IDs, the temporary Bangla font experiment folder and historical changelog entries.
+Locations: README.md, CATALOG.md, tools/, resources/, index.html, android-app/.
+
+
 2026-12-22 UTC
 Added eight reusable Lucide v0.456.0 SVG icons selected for the Resource Library Browser App proposal (IC-0079–IC-0086). Reused existing library assets for Folder, Settings, Search, Copy, and Pencil rather than duplicating them. Preserved native SVG source and recorded per-icon bundle locations and attribution.
 Location: `resources/icons/collections/resource-library-browser-app-icons.txt`; catalogue: `CATALOG.md`.

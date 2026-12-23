@@ -1,5 +1,12 @@
 # RL Browser
 
+## 0.4.5 standard preview canvas
+- Renders all icon previews into a square 512 × 512 transparent canvas.
+- Centres the complete artwork and scales it uniformly to fit a consistent safe area; small artwork is enlarged and large artwork is contained without distortion.
+- Applies the same fit-to-canvas rendering to raster images, SVG and Android VectorDrawable resources in Browse and Details.
+- Preview scaling is display-only; original source files and native dimensions remain unchanged.
+
+
 ## 0.4.4 vector preview fixes
 - Extracts the requested Android VectorDrawable by its exact resource ID from mixed-resource text bundles.
 - Uses namespace-aware platform drawable XML parsing for standalone and bundled vectors.
@@ -13,7 +20,7 @@ Native Kotlin Android application stored in this repository.
 
 ## App identity
 - Application ID: `com.ultralegend.resourcelibrarybrowser`
-- Version: **0.4.4** (versionCode **12**)
+- Version: **0.4.5** (versionCode **13**)
 - Minimum Android API 26; compile/target SDK 36
 - Android Gradle Plugin 9.5.3; Gradle 9.6.0; Gradle JDK 17
 

@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.5 — Standard square preview canvas
+- Renders raster, SVG and Android VectorDrawable previews on a 512 × 512 transparent square canvas.
+- Uniformly scales and centres complete artwork within a consistent safe margin; preserves source aspect ratio and prevents clipping or distortion.
+- Enlarges small artwork for visibility and fits large artwork completely inside the preview area.
+- Uses the same preview-canvas rendering for Browse thumbnails, Details and the SVG editor preview.
+- Preview rendering does not rewrite, resize or compress library source files.
+- Updated version to 0.4.5 (versionCode 13).
+
 ## 0.4.4 — Correct vector resource extraction and sync paths
 - Extracts Android VectorDrawable XML from the matching `RESOURCE: IC-####` bundle section instead of always selecting the first vector in a bundle.
 - Parses standalone and bundled VectorDrawable XML through the platform Drawable XML loader with namespace processing enabled; logs the exact resource ID and parser failure for diagnosis.

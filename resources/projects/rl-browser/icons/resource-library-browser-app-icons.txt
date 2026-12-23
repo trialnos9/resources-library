@@ -172,7 +172,7 @@ END-CONTENT
 
 
 RESOURCE: IC-0087
-NAME: Pencil (Lucide)
+NAME: Pencil (Outline)
 FORMAT: SVG
 BEGIN-CONTENT
 <svg
