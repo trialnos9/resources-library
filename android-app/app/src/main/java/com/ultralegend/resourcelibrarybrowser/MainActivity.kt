@@ -651,13 +651,13 @@ class MainActivity : Activity() {
             setTextColor(muted)
         }, LinearLayout.LayoutParams(-1, dp(84)))
         val message = buildString {
-            append(e.id).append('\\n').append(e.category)
-            if (e.status.isNotBlank()) append("\\nStatus: ").append(e.status)
-            if (e.format.isNotBlank()) append("\\nFormat: ").append(e.format)
-            if (e.description.isNotBlank()) append("\\n\\n").append(e.description)
-            if (e.tags.isNotBlank()) append("\\n\\nTags: ").append(e.tags)
-            if (e.path.isNotBlank()) append("\\n\\nPath: ").append(e.path)
-            if (e.internalLocation.isNotBlank()) append("\\n\\nLocation: ").append(e.internalLocation)
+            append(e.id).append('\n').append(e.category)
+            if (e.status.isNotBlank()) append("\nStatus: ").append(e.status)
+            if (e.format.isNotBlank()) append("\nFormat: ").append(e.format)
+            if (e.description.isNotBlank()) append("\n\n").append(e.description)
+            if (e.tags.isNotBlank()) append("\n\nTags: ").append(e.tags)
+            if (e.path.isNotBlank()) append("\n\nPath: ").append(e.path)
+            if (e.internalLocation.isNotBlank()) append("\n\nLocation: ").append(e.internalLocation)
         }
         content.addView(TextView(this).apply {
             text = message
