@@ -1,3 +1,9 @@
+## 0.4.6 VectorDrawable XML inspector
+- Added a dedicated XML source viewer and rendered preview for Android VectorDrawable resources.
+- Supports multiple `RESOURCE` blocks in one collection file; separate XML files are not required.
+- Shows selectable source XML and a specific parser/rendering error when preview generation fails.
+- Uses AndroidX VectorDrawableCompat first, with the Android platform drawable parser as fallback.
+
 # RL Browser
 
 ## 0.4.5 standard preview canvas
