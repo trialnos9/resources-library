@@ -546,20 +546,33 @@ class MainActivity : Activity() {
      * Dedicated XML inspector: source remains visible even when Android cannot
      * inflate a particular vector, so preview failures are diagnosable on-device.
      */
+    /**
+     * Dedicated XML inspector: source remains visible even when extraction or
+     * drawable inflation fails, so the problem can be diagnosed on-device.
+     */
     private fun showVectorDetails(entry: LibraryEntry) {
         val source = readSource(entry)
         val xml = source?.let { extractVectorDrawable(entry, it) }
+        val displaySource = xml ?: source.orEmpty()
         val content = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(12), dp(8), dp(12), dp(8))
             setBackgroundColor(bg)
         }
 
-        if (xml == null) {
+        if (source == null) {
             content.addView(TextView(this).apply {
-                text = "Could not extract this resource's XML. Check the catalogue path and RESOURCE block."
-                setTextColor(Color.rgb(220, 90, 90))
+                text = "SOURCE LOAD FAILED: the app could not read the file at the catalogue path."
+                setTextColor(Color.rgb(235, 105, 105))
                 textSize = 13f
+                setPadding(0, dp(8), 0, dp(8))
+            })
+        } else if (xml == null) {
+            content.addView(TextView(this).apply {
+                text = "XML EXTRACTION FAILED: the selected RESOURCE block or <vector> root was not found. The original file is shown below."
+                setTextColor(Color.rgb(235, 105, 105))
+                textSize = 13f
+                setPadding(0, dp(8), 0, dp(8))
             })
         } else {
             val result = renderVectorPreview(xml, 512)
@@ -578,22 +591,25 @@ class MainActivity : Activity() {
                 })
             } else {
                 content.addView(TextView(this).apply {
-                    text = "Preview rendering failed\n${result.error}"
+                    text = "PREVIEW RENDERING FAILED\\n${result.error}"
                     textSize = 12f
                     setTextColor(Color.rgb(235, 105, 105))
                     setPadding(0, dp(8), 0, dp(8))
                 })
             }
+        }
 
+        if (displaySource.isNotBlank()) {
             content.addView(TextView(this).apply {
-                text = "XML SOURCE  •  ${xml.lineSequence().count()} lines"
+                text = if (xml == null) "ORIGINAL FILE SOURCE  •  ${displaySource.lineSequence().count()} lines"
+                    else "XML SOURCE  •  ${displaySource.lineSequence().count()} lines"
                 textSize = 12f
                 typeface = Typeface.DEFAULT_BOLD
                 setTextColor(fg)
                 setPadding(0, dp(10), 0, dp(6))
             })
             val sourceView = TextView(this).apply {
-                text = xml
+                text = displaySource
                 textSize = 11f
                 typeface = Typeface.MONOSPACE
                 setTextColor(fg)
@@ -602,7 +618,7 @@ class MainActivity : Activity() {
                 setBackgroundColor(panel)
                 gravity = Gravity.TOP or Gravity.START
             }
-            content.addView(sourceView, LinearLayout.LayoutParams(-1, dp(300)))
+            content.addView(sourceView, LinearLayout.LayoutParams(-1, dp(320)))
         }
 
         val metadata = buildString {
