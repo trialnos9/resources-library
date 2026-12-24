@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.8 — Simpler resource inspection and responsive search
+- Removed the in-app SVG editor and its save/export workflow; RL Browser remains a read-only resource browser.
+- Replaced the SVG edit action with a dedicated View Code popup and Copy Code action.
+- Added Light, Charcoal, Black and Green background controls directly below resource previews; these affect only the preview canvas.
+- Cached Browse thumbnails and precomputed searchable catalogue text; added a short input debounce so typing and backspace do not repeatedly decode every preview.
+- Included the on-screen keyboard in the window inset layout and enabled resize behavior so Browse results remain reachable while searching.
+- Updated version to 0.4.8 (versionCode 16).
+
 ## 0.4.7 — Direct VectorDrawable XML rendering
 - Replaced framework/AndroidX drawable inflation of arbitrary text XML, which fails with `XmlPullAttributes` / `XmlBlock.Parser` ClassCastException on this loading path.
 - Added direct XML parsing and native Canvas rendering for vector viewport, paths, fills, strokes, groups, group transforms and clip paths.
