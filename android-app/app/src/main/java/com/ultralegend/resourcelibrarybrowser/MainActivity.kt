@@ -345,7 +345,7 @@ class MainActivity : Activity() {
         val header = Regex("""(?m)^\s*RESOURCE:\s*${Regex.escape(entry.id)}\s*$""").find(clean)
         val candidate = if (header != null) {
             val remainder = clean.substring(header.range.last + 1)
-            val next = Regex("""(?m)^\s*RESOURCE:\s*[A-Z]{2}-\\d{4}\s*$""").find(remainder)
+            val next = Regex("""(?m)^\s*RESOURCE:\s*[A-Z]{2}-\d{4}\s*$""").find(remainder)
             val block = if (next != null) remainder.substring(0, next.range.first) else remainder
             Regex("""(?s)BEGIN-CONTENT\s*(.*?)\s*END-CONTENT""")
                 .find(block)?.groupValues?.get(1)
