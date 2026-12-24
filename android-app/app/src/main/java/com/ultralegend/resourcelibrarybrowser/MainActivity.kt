@@ -203,18 +203,29 @@ class MainActivity : Activity() {
         scroll.addView(body)
         root.addView(scroll, LinearLayout.LayoutParams(-1, 0, 1f))
 
-        val nav = LinearLayout(this).apply { gravity = Gravity.CENTER }
-        listOf("Browse", "Categories", "Settings").forEach { tab ->
+        val nav = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER
+        }
+        listOf("Browse", "Settings").forEachIndexed { index, tab ->
             nav.addView(TextView(this).apply {
                 text = tab
                 gravity = Gravity.CENTER
-                textSize = 12f
+                textSize = 15f
                 setTextColor(if (tab == "Browse") accent else muted)
-                setPadding(dp(2), dp(12), dp(2), dp(12))
+                setPadding(dp(4), dp(10), dp(4), dp(10))
                 setOnClickListener { selectTab(tab) }
-            }, LinearLayout.LayoutParams(0, dp(46), 1f))
+            }, LinearLayout.LayoutParams(0, dp(50), 1f))
+
+            if (index == 0) {
+                // A subtle divider separates the two active destinations.
+                nav.addView(View(this).apply {
+                    setBackgroundColor(muted)
+                    alpha = 0.55f
+                }, LinearLayout.LayoutParams(dp(1), dp(22)))
+            }
         }
-        root.addView(nav)
+        root.addView(nav, LinearLayout.LayoutParams(-1, dp(50)))
         setContentView(root)
         val baseTop = dp(12)
         val baseBottom = dp(6)
@@ -233,7 +244,6 @@ class MainActivity : Activity() {
         search.visibility = if (tab == "Browse") View.VISIBLE else View.GONE
         when (tab) {
             "Browse" -> renderBrowse()
-            "Categories" -> renderCategories()
             else -> renderSettings()
         }
     }
@@ -593,6 +603,17 @@ class MainActivity : Activity() {
         return null
     }
 
+    /*
+     * INACTIVE CATEGORY SCREEN — intentionally retained for future use.
+     *
+     * Intended purpose: group catalogue entries by their CATALOG.md category
+     * metadata and let a user tap a category to filter the Browse list.
+     *
+     * Why inactive: the current catalogue assigns the same broad "Icon Asset"
+     * category to all registered resources, so this screen currently offers
+     * only one unhelpful group. Keep this implementation as a reference and
+     * restore its navigation entry when the catalogue has meaningful groups.
+     */
     private fun renderCategories() {
         body.removeAllViews()
         entries.groupBy { it.category }.toSortedMap().forEach { (category, items) ->
