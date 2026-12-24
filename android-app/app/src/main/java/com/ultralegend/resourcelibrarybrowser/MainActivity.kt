@@ -11,7 +11,6 @@ import android.graphics.Path
 import androidx.core.graphics.PathParser
 import android.graphics.Color
 import android.graphics.Typeface
-import android.graphics.drawable.Drawable
 import android.util.Xml
 import android.util.Log
 import org.xmlpull.v1.XmlPullParser
@@ -537,7 +536,7 @@ class MainActivity : Activity() {
         return output
     }
 
-    private fun renderDrawableToPreviewCanvas(drawable: Drawable, canvasSize: Int = 512): Bitmap {
+    private fun renderDrawableToPreviewCanvas(drawable: android.graphics.drawable.Drawable, canvasSize: Int = 512): Bitmap {
         val output = Bitmap.createBitmap(canvasSize, canvasSize, Bitmap.Config.ARGB_8888)
         val canvas = Canvas(output)
         val sourceWidth = drawable.intrinsicWidth.coerceAtLeast(1).toFloat()
