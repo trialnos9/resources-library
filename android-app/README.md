@@ -1,3 +1,9 @@
+## 0.4.7 direct VectorDrawable XML renderer
+- VectorDrawable XML is now parsed from text and drawn directly with Android Canvas; no compiled-resource drawable inflater is used.
+- Supports vector viewports, path data, fill/stroke styling, groups/transforms and clip paths.
+- Supports standalone XML files and selected resources inside multi-entry collection files.
+- The XML inspector continues to show source and the actual error when a feature is unsupported.
+
 ## 0.4.6 VectorDrawable XML inspector
 - Added a dedicated XML source viewer and rendered preview for Android VectorDrawable resources.
 - Supports multiple `RESOURCE` blocks in one collection file; separate XML files are not required.
