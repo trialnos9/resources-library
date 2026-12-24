@@ -1,3 +1,10 @@
+## 0.4.8 resource inspection and search
+- Removed the SVG editor; the app is a read-only resource browser.
+- SVG resources open in a View Code popup with a Copy Code action.
+- Preview popups provide Light, Charcoal, Black and Green canvas backgrounds.
+- Search uses cached previews and precomputed catalogue text to keep typing responsive.
+- Browse layout accounts for the on-screen keyboard.
+
 ## 0.4.7 direct VectorDrawable XML renderer
 - VectorDrawable XML is now parsed from text and drawn directly with Android Canvas; no compiled-resource drawable inflater is used.
 - Supports vector viewports, path data, fill/stroke styling, groups/transforms and clip paths.
@@ -32,7 +39,7 @@ Native Kotlin Android application stored in this repository.
 
 ## App identity
 - Application ID: `com.ultralegend.resourcelibrarybrowser`
-- Version: **0.4.6** (versionCode **14**)
+- Version: **0.4.8** (versionCode **16**)
 - Minimum Android API 26; compile/target SDK 36
 - Android Gradle Plugin 9.5.3; Gradle 9.6.0; Gradle JDK 17
 
@@ -49,7 +56,7 @@ Native Kotlin Android application stored in this repository.
 - Light, Dark and Black themes with persisted selection.
 - Public GitHub revision check and HTTPS download of the authoritative catalogue and referenced resource files; public read needs no sign-in or token.
 - Download limits, safe resource-path filtering, staging, validation and preservation of the prior snapshot if activation fails.
-- SVG editor with source editing, preview, separate app-private save copies, saved-copy reopening, explicit overwrite confirmation for edited copies, and Android document-picker export.
+- Read-only SVG and Android VectorDrawable source inspection with copy-to-clipboard support.
 - Original bundled/downloaded resources remain read-only.
 - Settings shows installed revision and last successful update time.
 - Internet permission is present; cleartext traffic is disabled.
