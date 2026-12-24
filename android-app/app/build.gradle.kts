@@ -6,8 +6,8 @@ android {
         applicationId = "com.ultralegend.resourcelibrarybrowser"
         minSdk = 26
         targetSdk = 36
-        versionCode = 15
-        versionName = "0.4.7"
+        versionCode = 16
+        versionName = "0.4.8"
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
