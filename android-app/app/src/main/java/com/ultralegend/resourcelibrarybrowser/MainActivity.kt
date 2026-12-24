@@ -8,7 +8,6 @@ import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Typeface
 import android.graphics.drawable.Drawable
-import android.graphics.drawable.VectorDrawable
 import android.util.Xml
 import android.util.Log
 import org.xmlpull.v1.XmlPullParser
@@ -25,6 +24,7 @@ import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
+import androidx.vectordrawable.graphics.drawable.VectorDrawableCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
@@ -336,18 +336,73 @@ class MainActivity : Activity() {
         return value
     }
 
+    /**
+     * Extracts one vector without requiring one file per drawable.
+     * Supports standalone XML and RESOURCE/BEGIN-CONTENT collections.
+     */
     private fun extractVectorDrawable(entry: LibraryEntry, source: String): String? {
-        val header = Regex("""(?m)^RESOURCE:\s*${Regex.escape(entry.id)}\s*$""").find(source)
-        if (header != null) {
-            val remainder = source.substring(header.range.last + 1)
-            val next = Regex("""(?m)^RESOURCE:\s*[A-Z]{2}-\d{4}\s*$""").find(remainder)
+        val clean = source.removePrefix("\uFEFF").replace("\r\n", "\n")
+        val header = Regex("""(?m)^\\s*RESOURCE:\\s*${Regex.escape(entry.id)}\\s*$""").find(clean)
+        val candidate = if (header != null) {
+            val remainder = clean.substring(header.range.last + 1)
+            val next = Regex("""(?m)^\\s*RESOURCE:\\s*[A-Z]{2}-\\d{4}\\s*$""").find(remainder)
             val block = if (next != null) remainder.substring(0, next.range.first) else remainder
-            return Regex("""(?s)BEGIN-CONTENT\s*(.*?)\s*END-CONTENT""").find(block)?.groupValues?.get(1)?.trim()
-        }
-        val content = Regex("""(?s)BEGIN-CONTENT\s*(.*?)\s*END-CONTENT""").find(source)?.groupValues?.get(1)?.trim()
-        if (content != null) return content
-        return source.trim().takeIf { it.startsWith("<vector") || (it.startsWith("<?xml") && it.contains("<vector")) }
+            Regex("""(?s)BEGIN-CONTENT\\s*(.*?)\\s*END-CONTENT""")
+                .find(block)?.groupValues?.get(1)
+        } else {
+            Regex("""(?s)BEGIN-CONTENT\\s*(.*?)\\s*END-CONTENT""")
+                .find(clean)?.groupValues?.get(1) ?: clean
+        } ?: return null
+
+        val xml = candidate.removePrefix("\uFEFF").trim()
+        val vectorStart = Regex("""<vector\\b""").find(xml) ?: return null
+        val vectorEnd = xml.lastIndexOf("</vector>")
+        if (vectorEnd < vectorStart.range.first) return null
+        return xml.substring(vectorStart.range.first, vectorEnd + "</vector>".length).trim()
     }
+
+    private data class VectorPreviewResult(val bitmap: Bitmap?, val error: String?)
+
+    /**
+     * Parse the selected vector as XML, explicitly position the parser on its
+     * root tag, and use AndroidX VectorDrawableCompat before the platform fallback.
+     */
+    private fun renderVectorPreview(xml: String, canvasSize: Int = 512): VectorPreviewResult {
+        fun newParser(): XmlPullParser {
+            return Xml.newPullParser().apply {
+                setFeature(XmlPullParser.FEATURE_PROCESS_NAMESPACES, true)
+                setInput(StringReader(xml))
+                var event = eventType
+                while (event != XmlPullParser.START_TAG && event != XmlPullParser.END_DOCUMENT) {
+                    event = next()
+                }
+                require(event == XmlPullParser.START_TAG) { "No XML start element was found." }
+                require(name == "vector") { "Expected <vector> root but found <$name>." }
+            }
+        }
+
+        return try {
+            val drawable = try {
+                val parser = newParser()
+                VectorDrawableCompat.createFromXmlInner(resources, parser, Xml.asAttributeSet(parser), theme)
+                    ?: error("AndroidX could not create a VectorDrawable.")
+            } catch (compatError: Exception) {
+                try {
+                    val parser = newParser()
+                    Drawable.createFromXmlInner(resources, parser, Xml.asAttributeSet(parser), theme)
+                        ?: throw compatError
+                } catch (platformError: Exception) {
+                    platformError.addSuppressed(compatError)
+                    throw platformError
+                }
+            }
+            VectorPreviewResult(renderDrawableToPreviewCanvas(drawable, canvasSize), null)
+        } catch (error: Exception) {
+            Log.e("RLBrowser", "VectorDrawable XML preview failed", error)
+            VectorPreviewResult(null, "${error.javaClass.simpleName}: ${error.message ?: "No additional error message."}")
+        }
+    }
+
     private fun fitBitmapToPreviewCanvas(source: Bitmap, canvasSize: Int = 512): Bitmap {
         val output = Bitmap.createBitmap(canvasSize, canvasSize, Bitmap.Config.ARGB_8888)
         val canvas = Canvas(output)
@@ -418,16 +473,9 @@ class MainActivity : Activity() {
                 renderPictureToPreviewCanvas(picture, 512)
             }.getOrNull()
         }
-        if (entry.format.contains("VECTOR", true)) {
+        if (entry.format.contains("VECTOR", true) || entry.format.contains("ANDROID VECTOR", true)) {
             val vector = extractVectorDrawable(entry, source) ?: return null
-            return runCatching {
-                val parser = Xml.newPullParser()
-                parser.setFeature(XmlPullParser.FEATURE_PROCESS_NAMESPACES, true)
-                parser.setInput(StringReader(vector))
-                val drawable = Drawable.createFromXml(resources, parser, theme)
-                require(drawable is VectorDrawable) { "XML root did not create a VectorDrawable." }
-                renderDrawableToPreviewCanvas(drawable, 512)
-            }.onFailure { Log.e("RLBrowser", "VectorDrawable preview failed for ${entry.id}", it) }.getOrNull()
+            return renderVectorPreview(vector, 512).bitmap
         }
         return null
     }
@@ -447,6 +495,10 @@ class MainActivity : Activity() {
     }
 
     private fun showDetails(e: LibraryEntry) {
+        if (e.format.contains("VECTOR", true) || e.format.contains("ANDROID VECTOR", true)) {
+            showVectorDetails(e)
+            return
+        }
         val content = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(14), dp(8), dp(14), dp(4))
@@ -489,6 +541,87 @@ class MainActivity : Activity() {
         dialog.setPositiveButton("CLOSE", null).show()
     }
 
+
+    /**
+     * Dedicated XML inspector: source remains visible even when Android cannot
+     * inflate a particular vector, so preview failures are diagnosable on-device.
+     */
+    private fun showVectorDetails(entry: LibraryEntry) {
+        val source = readSource(entry)
+        val xml = source?.let { extractVectorDrawable(entry, it) }
+        val content = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(12), dp(8), dp(12), dp(8))
+            setBackgroundColor(bg)
+        }
+
+        if (xml == null) {
+            content.addView(TextView(this).apply {
+                text = "Could not extract this resource's XML. Check the catalogue path and RESOURCE block."
+                setTextColor(Color.rgb(220, 90, 90))
+                textSize = 13f
+            })
+        } else {
+            val result = renderVectorPreview(xml, 512)
+            if (result.bitmap != null) {
+                content.addView(ImageView(this).apply {
+                    setImageBitmap(result.bitmap)
+                    scaleType = ImageView.ScaleType.FIT_CENTER
+                    setBackgroundColor(previewBg)
+                    setPadding(dp(10), dp(10), dp(10), dp(10))
+                }, LinearLayout.LayoutParams(-1, dp(220)))
+                content.addView(TextView(this).apply {
+                    text = "XML parsed successfully"
+                    textSize = 12f
+                    setTextColor(accent)
+                    setPadding(0, dp(6), 0, dp(6))
+                })
+            } else {
+                content.addView(TextView(this).apply {
+                    text = "Preview rendering failed\n${result.error}"
+                    textSize = 12f
+                    setTextColor(Color.rgb(235, 105, 105))
+                    setPadding(0, dp(8), 0, dp(8))
+                })
+            }
+
+            content.addView(TextView(this).apply {
+                text = "XML SOURCE  •  ${xml.lineSequence().count()} lines"
+                textSize = 12f
+                typeface = Typeface.DEFAULT_BOLD
+                setTextColor(fg)
+                setPadding(0, dp(10), 0, dp(6))
+            })
+            val sourceView = TextView(this).apply {
+                text = xml
+                textSize = 11f
+                typeface = Typeface.MONOSPACE
+                setTextColor(fg)
+                setTextIsSelectable(true)
+                setPadding(dp(10), dp(10), dp(10), dp(10))
+                setBackgroundColor(panel)
+                gravity = Gravity.TOP or Gravity.START
+            }
+            content.addView(sourceView, LinearLayout.LayoutParams(-1, dp(300)))
+        }
+
+        val metadata = buildString {
+            append(entry.id).append("  •  ").append(entry.format)
+            if (entry.path.isNotBlank()) append("\\n").append(entry.path)
+        }
+        content.addView(TextView(this).apply {
+            text = metadata
+            textSize = 11f
+            setTextColor(muted)
+            setPadding(0, dp(10), 0, dp(4))
+        })
+
+        AlertDialog.Builder(this)
+            .setTitle(entry.name)
+            .setView(ScrollView(this).apply { addView(content) })
+            .setPositiveButton("CLOSE", null)
+            .show()
+    }
 
     private fun updateLibrary(button: Button) {
         button.isEnabled = false
