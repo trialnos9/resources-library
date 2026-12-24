@@ -1,6 +1,11 @@
+## 0.4.9 direct drawable code copying
+- Preview dialogs provide a left-side COPY CODE action and a right-side CLOSE action.
+- Supports SVG source, Android VectorDrawable XML and other text-based XML drawable root elements.
+- Copies only the selected drawable element, excluding collection wrappers and adjacent resources.
+
 ## 0.4.8 resource inspection and search
 - Removed the SVG editor; the app is a read-only resource browser.
-- SVG resources open in a View Code popup with a Copy Code action.
+- SVG and XML drawable source can be copied directly from the resource preview popup.
 - Preview popups provide Light, Charcoal, Black and Green canvas backgrounds.
 - Search uses cached previews and precomputed catalogue text to keep typing responsive.
 - Browse layout accounts for the on-screen keyboard.
@@ -39,7 +44,7 @@ Native Kotlin Android application stored in this repository.
 
 ## App identity
 - Application ID: `com.ultralegend.resourcelibrarybrowser`
-- Version: **0.4.8** (versionCode **16**)
+- Version: **0.4.9** (versionCode **17**)
 - Minimum Android API 26; compile/target SDK 36
 - Android Gradle Plugin 9.5.3; Gradle 9.6.0; Gradle JDK 17
 
