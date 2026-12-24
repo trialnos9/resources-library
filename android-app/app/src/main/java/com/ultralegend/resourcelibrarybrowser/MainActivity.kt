@@ -5,6 +5,10 @@ import android.app.AlertDialog
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Canvas
+import android.graphics.Matrix
+import android.graphics.Paint
+import android.graphics.Path
+import androidx.core.graphics.PathParser
 import android.graphics.Color
 import android.graphics.Typeface
 import android.graphics.drawable.Drawable
@@ -24,7 +28,6 @@ import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
-import androidx.vectordrawable.graphics.drawable.VectorDrawableCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
@@ -363,42 +366,141 @@ class MainActivity : Activity() {
 
     private data class VectorPreviewResult(val bitmap: Bitmap?, val error: String?)
 
+    private val androidXmlNamespace = "http://schemas.android.com/apk/res/android"
+
+    private fun vectorAttribute(parser: XmlPullParser, name: String): String? =
+        parser.getAttributeValue(androidXmlNamespace, name)
+
+    private fun vectorFloat(parser: XmlPullParser, name: String, default: Float = 0f): Float =
+        vectorAttribute(parser, name)?.removeSuffix("dp")?.removeSuffix("px")?.toFloatOrNull() ?: default
+
+    private fun vectorColor(value: String?, default: Int): Int {
+        if (value.isNullOrBlank()) return default
+        val normalized = value.trim()
+        if (normalized == "@android:color/transparent") return Color.TRANSPARENT
+        if (normalized == "@android:color/black") return Color.BLACK
+        if (normalized == "@android:color/white") return Color.WHITE
+        require(!normalized.startsWith("@") && !normalized.startsWith("?")) {
+            "Unsupported color reference: $normalized"
+        }
+        return Color.parseColor(normalized)
+    }
+
+    private fun vectorPaint(parser: XmlPullParser, fill: Boolean): Paint {
+        val colorName = if (fill) "fillColor" else "strokeColor"
+        val alphaName = if (fill) "fillAlpha" else "strokeAlpha"
+        val color = vectorColor(vectorAttribute(parser, colorName), if (fill) Color.BLACK else Color.TRANSPARENT)
+        val alpha = vectorFloat(parser, alphaName, 1f).coerceIn(0f, 1f)
+        return Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            style = if (fill) Paint.Style.FILL else Paint.Style.STROKE
+            this.color = color
+            this.alpha = (Color.alpha(color) * alpha).toInt()
+            if (!fill) {
+                strokeWidth = vectorFloat(parser, "strokeWidth", 0f)
+                strokeMiter = vectorFloat(parser, "strokeMiterLimit", 4f)
+                strokeCap = when (vectorAttribute(parser, "strokeLineCap")) {
+                    "round" -> Paint.Cap.ROUND
+                    "square" -> Paint.Cap.SQUARE
+                    else -> Paint.Cap.BUTT
+                }
+                strokeJoin = when (vectorAttribute(parser, "strokeLineJoin")) {
+                    "round" -> Paint.Join.ROUND
+                    "bevel" -> Paint.Join.BEVEL
+                    else -> Paint.Join.MITER
+                }
+            }
+        }
+    }
+
+    private fun vectorPath(parser: XmlPullParser): Path {
+        val data = vectorAttribute(parser, "pathData")
+            ?: error("<path> is missing android:pathData.")
+        val path = PathParser.createPathFromPathData(data)
+        path.fillType = if (vectorAttribute(parser, "fillType") == "evenOdd") {
+            Path.FillType.EVEN_ODD
+        } else Path.FillType.WINDING
+        val trimStart = vectorFloat(parser, "trimPathStart")
+        val trimEnd = vectorFloat(parser, "trimPathEnd", 1f)
+        val trimOffset = vectorFloat(parser, "trimPathOffset")
+        require(trimStart == 0f && trimEnd == 1f && trimOffset == 0f) {
+            "Trimmed vector paths are not supported by this preview renderer yet."
+        }
+        return path
+    }
+
+    private fun drawVectorChildren(parser: XmlPullParser, canvas: Canvas) {
+        val parentDepth = parser.depth
+        while (true) {
+            when (parser.next()) {
+                XmlPullParser.START_TAG -> when (parser.name) {
+                    "group" -> {
+                        val matrix = Matrix()
+                        val px = vectorFloat(parser, "pivotX")
+                        val py = vectorFloat(parser, "pivotY")
+                        matrix.setTranslate(-px, -py)
+                        matrix.postScale(vectorFloat(parser, "scaleX", 1f), vectorFloat(parser, "scaleY", 1f))
+                        matrix.postRotate(vectorFloat(parser, "rotation"))
+                        matrix.postTranslate(px + vectorFloat(parser, "translateX"), py + vectorFloat(parser, "translateY"))
+                        canvas.save()
+                        canvas.concat(matrix)
+                        drawVectorChildren(parser, canvas)
+                        canvas.restore()
+                    }
+                    "path" -> {
+                        val path = vectorPath(parser)
+                        val fill = vectorPaint(parser, true)
+                        if (fill.alpha > 0) canvas.drawPath(path, fill)
+                        val stroke = vectorPaint(parser, false)
+                        if (stroke.alpha > 0 && stroke.strokeWidth > 0f) canvas.drawPath(path, stroke)
+                    }
+                    "clip-path" -> {
+                        val path = vectorPath(parser)
+                        canvas.clipPath(path)
+                    }
+                    else -> error("Unsupported VectorDrawable element <${parser.name}>.")
+                }
+                XmlPullParser.END_TAG -> if (parser.depth == parentDepth) return
+                XmlPullParser.END_DOCUMENT -> return
+            }
+        }
+    }
+
     /**
-     * Parse the selected vector as XML, explicitly position the parser on its
-     * root tag, and use AndroidX VectorDrawableCompat before the platform fallback.
+     * Renders VectorDrawable XML directly from text. Android's framework drawable
+     * inflater expects compiled resource XML on some API paths, so this renderer
+     * deliberately avoids Drawable.createFromXml/Xml.asAttributeSet.
      */
     private fun renderVectorPreview(xml: String, canvasSize: Int = 512): VectorPreviewResult {
-        fun newParser(): XmlPullParser {
-            return Xml.newPullParser().apply {
+        return try {
+            val parser = Xml.newPullParser().apply {
                 setFeature(XmlPullParser.FEATURE_PROCESS_NAMESPACES, true)
                 setInput(StringReader(xml))
                 var event = eventType
-                while (event != XmlPullParser.START_TAG && event != XmlPullParser.END_DOCUMENT) {
-                    event = next()
-                }
-                require(event == XmlPullParser.START_TAG) { "No XML start element was found." }
-                require(name == "vector") { "Expected <vector> root but found <$name>." }
-            }
-        }
-
-        return try {
-            val drawable = try {
-                val parser = newParser()
-                VectorDrawableCompat.createFromXmlInner(resources, parser, Xml.asAttributeSet(parser), theme)
-                    ?: error("AndroidX could not create a VectorDrawable.")
-            } catch (compatError: Exception) {
-                try {
-                    val parser = newParser()
-                    Drawable.createFromXmlInner(resources, parser, Xml.asAttributeSet(parser), theme)
-                        ?: throw compatError
-                } catch (platformError: Exception) {
-                    platformError.addSuppressed(compatError)
-                    throw platformError
+                while (event != XmlPullParser.START_TAG && event != XmlPullParser.END_DOCUMENT) event = next()
+                require(event == XmlPullParser.START_TAG && name == "vector") {
+                    "Expected a <vector> root element."
                 }
             }
-            VectorPreviewResult(renderDrawableToPreviewCanvas(drawable, canvasSize), null)
+            val viewportWidth = vectorFloat(parser, "viewportWidth")
+            val viewportHeight = vectorFloat(parser, "viewportHeight")
+            require(viewportWidth > 0f && viewportHeight > 0f) {
+                "Vector viewportWidth and viewportHeight must be greater than zero."
+            }
+            val rootAlpha = vectorFloat(parser, "alpha", 1f).coerceIn(0f, 1f)
+            val output = Bitmap.createBitmap(canvasSize, canvasSize, Bitmap.Config.ARGB_8888)
+            val canvas = Canvas(output)
+            val safeSize = canvasSize * 0.88f
+            val scale = minOf(safeSize / viewportWidth, safeSize / viewportHeight)
+            val left = (canvasSize - viewportWidth * scale) / 2f
+            val top = (canvasSize - viewportHeight * scale) / 2f
+            canvas.translate(left, top)
+            canvas.scale(scale, scale)
+            canvas.saveLayerAlpha(0f, 0f, viewportWidth, viewportHeight, (rootAlpha * 255).toInt())
+            drawVectorChildren(parser, canvas)
+            canvas.restore()
+            VectorPreviewResult(output, null)
         } catch (error: Exception) {
-            Log.e("RLBrowser", "VectorDrawable XML preview failed", error)
+            Log.e("RLBrowser", "Direct VectorDrawable XML rendering failed", error)
             VectorPreviewResult(null, "${error.javaClass.simpleName}: ${error.message ?: "No additional error message."}")
         }
     }
