@@ -342,20 +342,20 @@ class MainActivity : Activity() {
      */
     private fun extractVectorDrawable(entry: LibraryEntry, source: String): String? {
         val clean = source.removePrefix("\uFEFF").replace("\r\n", "\n")
-        val header = Regex("""(?m)^\\s*RESOURCE:\\s*${Regex.escape(entry.id)}\\s*$""").find(clean)
+        val header = Regex("""(?m)^\s*RESOURCE:\s*${Regex.escape(entry.id)}\s*$""").find(clean)
         val candidate = if (header != null) {
             val remainder = clean.substring(header.range.last + 1)
-            val next = Regex("""(?m)^\\s*RESOURCE:\\s*[A-Z]{2}-\\d{4}\\s*$""").find(remainder)
+            val next = Regex("""(?m)^\s*RESOURCE:\s*[A-Z]{2}-\\d{4}\s*$""").find(remainder)
             val block = if (next != null) remainder.substring(0, next.range.first) else remainder
-            Regex("""(?s)BEGIN-CONTENT\\s*(.*?)\\s*END-CONTENT""")
+            Regex("""(?s)BEGIN-CONTENT\s*(.*?)\s*END-CONTENT""")
                 .find(block)?.groupValues?.get(1)
         } else {
-            Regex("""(?s)BEGIN-CONTENT\\s*(.*?)\\s*END-CONTENT""")
+            Regex("""(?s)BEGIN-CONTENT\s*(.*?)\s*END-CONTENT""")
                 .find(clean)?.groupValues?.get(1) ?: clean
         } ?: return null
 
         val xml = candidate.removePrefix("\uFEFF").trim()
-        val vectorStart = Regex("""<vector\\b""").find(xml) ?: return null
+        val vectorStart = Regex("""<vector\b""").find(xml) ?: return null
         val vectorEnd = xml.lastIndexOf("</vector>")
         if (vectorEnd < vectorStart.range.first) return null
         return xml.substring(vectorStart.range.first, vectorEnd + "</vector>".length).trim()
