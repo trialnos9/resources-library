@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.7 — Direct VectorDrawable XML rendering
+- Replaced framework/AndroidX drawable inflation of arbitrary text XML, which fails with `XmlPullAttributes` / `XmlBlock.Parser` ClassCastException on this loading path.
+- Added direct XML parsing and native Canvas rendering for vector viewport, paths, fills, strokes, groups, group transforms and clip paths.
+- Kept multi-resource collection extraction and the dedicated source/error inspector.
+- Removed the now-unneeded VectorDrawableCompat dependency.
+- Updated version to 0.4.7 (versionCode 15).
+
+
 ## 0.4.6 — Dedicated VectorDrawable XML viewer
 - Added a dedicated Android VectorDrawable XML inspector for standalone files and multi-resource collection files.
 - Extracts only the selected `RESOURCE: IC-####` block; collection files remain unchanged and do not need to be split.
