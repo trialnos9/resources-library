@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.4.6 — Dedicated VectorDrawable XML viewer
+- Added a dedicated Android VectorDrawable XML inspector for standalone files and multi-resource collection files.
+- Extracts only the selected `RESOURCE: IC-####` block; collection files remain unchanged and do not need to be split.
+- Shows the extracted XML source in a selectable, monospaced, scrollable viewer even when rendering fails.
+- Parses the `<vector>` root explicitly and uses AndroidX VectorDrawableCompat with a platform drawable fallback.
+- Displays the actual parsing/rendering error in the viewer instead of hiding it behind the generic preview-unavailable message.
+- Preserves the existing centred 512 × 512 preview canvas and leaves source artwork untouched.
+- Updated version to 0.4.6 (versionCode 14).
+
+
 ## 0.4.5 — Standard square preview canvas
 - Renders raster, SVG and Android VectorDrawable previews on a 512 × 512 transparent square canvas.
 - Uniformly scales and centres complete artwork within a consistent safe margin; preserves source aspect ratio and prevents clipping or distortion.
