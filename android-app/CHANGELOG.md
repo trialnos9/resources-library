@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.9 — One-tap drawable code copying
+- Replaced the separate SVG code viewer with a direct COPY CODE action in the preview dialog's left/neutral button position; CLOSE remains on the right.
+- Added the same direct copy action to Android VectorDrawable XML preview dialogs.
+- Extended extraction to other text-based XML drawable roots, returning only the selected root element from its opening tag through its matching closing tag and excluding collection wrappers and neighbouring resources.
+- Copying now places the extracted source directly on the clipboard without opening another screen.
+- Updated version to 0.4.9 (versionCode 17).
+
 ## 0.4.8 — Simpler resource inspection and responsive search
 - Removed the in-app SVG editor and its save/export workflow; RL Browser remains a read-only resource browser.
 - Replaced the SVG edit action with a dedicated View Code popup and Copy Code action.
