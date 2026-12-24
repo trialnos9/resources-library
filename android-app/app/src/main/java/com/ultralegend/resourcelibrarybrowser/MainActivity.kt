@@ -14,7 +14,6 @@ import android.graphics.Typeface
 import android.util.Xml
 import android.util.Log
 import org.xmlpull.v1.XmlPullParser
-import android.webkit.WebView
 import java.io.StringReader
 import android.widget.ImageView
 import android.os.Bundle
@@ -32,8 +31,8 @@ import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import com.caverock.androidsvg.SVG
-import android.content.Intent
-import android.net.Uri
+import android.content.ClipboardManager
+import android.content.ClipData
 import org.json.JSONObject
 import android.os.Handler
 import android.os.Looper
@@ -115,11 +114,11 @@ class MainActivity : Activity() {
     private var query = ""
     private lateinit var body: LinearLayout
     private lateinit var search: EditText
-    private var editorName = "new-resource.svg"
-    private var editorText = ""
-    private var pendingExport = ""
     private val worker = java.util.concurrent.Executors.newSingleThreadExecutor()
     private val mainHandler = Handler(Looper.getMainLooper())
+    private val previewCache = mutableMapOf<String, Bitmap?>()
+    private var searchIndex: Map<String, String> = emptyMap()
+    private val searchRunnable = Runnable { renderBrowse() }
     private val activeDir get() = File(filesDir, "library-active")
 
     private fun reloadCatalogue() {
@@ -131,6 +130,11 @@ class MainActivity : Activity() {
             assets.open("library/CATALOG.md").bufferedReader().use { it.readText() }
         }.getOrNull()
         entries = CatalogParser.parse(installedText ?: bundledText.orEmpty())
+        searchIndex = entries.associate { entry ->
+            entry.id to listOf(entry.id, entry.name, entry.category, entry.status, entry.description,
+                entry.tags, entry.path, entry.format).joinToString(" ").lowercase()
+        }
+        previewCache.clear()
     }
 
     private fun safePath(rawPath: String): String? {
@@ -186,20 +190,21 @@ class MainActivity : Activity() {
                 override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) = Unit
                 override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
                     query = s?.toString().orEmpty()
-                    renderBrowse()
+                    mainHandler.removeCallbacks(searchRunnable)
+                    mainHandler.postDelayed(searchRunnable, 90L)
                 }
                 override fun afterTextChanged(s: Editable?) = Unit
             })
         }
         root.addView(search, LinearLayout.LayoutParams(-1, dp(48)).apply { topMargin = dp(10) })
 
-        val scroll = ScrollView(this)
+        val scroll = ScrollView(this).apply { isFillViewport = true }
         body = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(0, dp(10), 0, dp(10)) }
         scroll.addView(body)
         root.addView(scroll, LinearLayout.LayoutParams(-1, 0, 1f))
 
         val nav = LinearLayout(this).apply { gravity = Gravity.CENTER }
-        listOf("Browse", "Categories", "Editor", "Settings").forEach { tab ->
+        listOf("Browse", "Categories", "Settings").forEach { tab ->
             nav.addView(TextView(this).apply {
                 text = tab
                 gravity = Gravity.CENTER
@@ -213,9 +218,11 @@ class MainActivity : Activity() {
         setContentView(root)
         val baseTop = dp(12)
         val baseBottom = dp(6)
+        window.setSoftInputMode(android.view.WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE)
         ViewCompat.setOnApplyWindowInsetsListener(root) { view, windowInsets ->
             val bars = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars())
-            view.setPadding(dp(16), baseTop + bars.top, dp(16), baseBottom + bars.bottom)
+            val ime = windowInsets.getInsets(WindowInsetsCompat.Type.ime())
+            view.setPadding(dp(16), baseTop + bars.top, dp(16), baseBottom + maxOf(bars.bottom, ime.bottom))
             windowInsets
         }
         ViewCompat.requestApplyInsets(root)
@@ -227,16 +234,15 @@ class MainActivity : Activity() {
         when (tab) {
             "Browse" -> renderBrowse()
             "Categories" -> renderCategories()
-            "Editor" -> renderEditor()
             else -> renderSettings()
         }
     }
 
     private fun renderBrowse() {
         body.removeAllViews()
-        val filtered = entries.filter { e ->
-            (e.id + " " + e.name + " " + e.category + " " + e.status + " " + e.description + " " + e.tags + " " + e.path + " " + e.format)
-                .contains(query.trim(), ignoreCase = true)
+        val term = query.trim().lowercase()
+        val filtered = if (term.isEmpty()) entries else entries.filter { e ->
+            searchIndex[e.id]?.contains(term) == true
         }
         label(filtered.size.toString() + " resources", 13f, muted)
         filtered.forEach { e ->
@@ -247,7 +253,8 @@ class MainActivity : Activity() {
                 setBackgroundColor(panel)
                 setOnClickListener { showDetails(e) }
             }
-            val thumbnail = loadPreview(e, 112)
+            val thumbnail = if (previewCache.containsKey(e.id)) previewCache[e.id]
+                else loadPreview(e, 112).also { previewCache[e.id] = it }
             card.addView(ImageView(this).apply {
                 if (thumbnail != null) setImageBitmap(thumbnail)
                 scaleType = ImageView.ScaleType.FIT_CENTER
@@ -596,36 +603,35 @@ class MainActivity : Activity() {
     }
 
     private fun showDetails(e: LibraryEntry) {
-        if (e.format.contains("VECTOR", true) || e.format.contains("ANDROID VECTOR", true)) {
-            showVectorDetails(e)
-            return
-        }
         val content = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(14), dp(8), dp(14), dp(4))
             setBackgroundColor(bg)
         }
         val preview = loadPreview(e, 480)
-        if (preview != null) content.addView(ImageView(this).apply {
-            setImageBitmap(preview)
-            scaleType = ImageView.ScaleType.FIT_CENTER
-            setBackgroundColor(previewBg)
-            setPadding(dp(12), dp(12), dp(12), dp(12))
-        }, LinearLayout.LayoutParams(dp(220), dp(220)).apply { gravity = Gravity.CENTER })
-        else content.addView(TextView(this).apply {
+        if (preview != null) {
+            val previewView = ImageView(this).apply {
+                setImageBitmap(preview)
+                scaleType = ImageView.ScaleType.FIT_CENTER
+                setBackgroundColor(previewBg)
+                setPadding(dp(12), dp(12), dp(12), dp(12))
+            }
+            content.addView(previewView, LinearLayout.LayoutParams(dp(220), dp(220)).apply { gravity = Gravity.CENTER })
+            addPreviewBackgroundControls(content, previewView)
+        } else content.addView(TextView(this).apply {
             text = "Preview unavailable for this resource."
             gravity = Gravity.CENTER
             textSize = 13f
             setTextColor(muted)
         }, LinearLayout.LayoutParams(-1, dp(84)))
         val message = buildString {
-            append(e.id).append('\n').append(e.category)
-            if (e.status.isNotBlank()) append("\nStatus: ").append(e.status)
-            if (e.format.isNotBlank()) append("\nFormat: ").append(e.format)
-            if (e.description.isNotBlank()) append("\n\n").append(e.description)
-            if (e.tags.isNotBlank()) append("\n\nTags: ").append(e.tags)
-            if (e.path.isNotBlank()) append("\n\nPath: ").append(e.path)
-            if (e.internalLocation.isNotBlank()) append("\n\nLocation: ").append(e.internalLocation)
+            append(e.id).append('\\n').append(e.category)
+            if (e.status.isNotBlank()) append("\\nStatus: ").append(e.status)
+            if (e.format.isNotBlank()) append("\\nFormat: ").append(e.format)
+            if (e.description.isNotBlank()) append("\\n\\n").append(e.description)
+            if (e.tags.isNotBlank()) append("\\n\\nTags: ").append(e.tags)
+            if (e.path.isNotBlank()) append("\\n\\nPath: ").append(e.path)
+            if (e.internalLocation.isNotBlank()) append("\\n\\nLocation: ").append(e.internalLocation)
         }
         content.addView(TextView(this).apply {
             text = message
@@ -633,15 +639,78 @@ class MainActivity : Activity() {
             setTextColor(fg)
             setPadding(0, dp(10), 0, dp(10))
         })
-        val dialog = AlertDialog.Builder(this).setTitle(e.name).setView(ScrollView(this).apply { addView(content) })
-        if (e.format.contains("SVG", true)) dialog.setNeutralButton("EDIT SVG") { _, _ ->
-            editorName = e.id.lowercase() + ".svg"
-            editorText = extractSvg(e, readSource(e).orEmpty()).orEmpty()
-            selectTab("Editor")
+        val dialog = AlertDialog.Builder(this).setTitle(e.name)
+            .setView(ScrollView(this).apply { addView(content) })
+        if (e.format.contains("SVG", true)) {
+            dialog.setNeutralButton("VIEW CODE") { _, _ ->
+                val code = readSource(e)?.let { extractSvg(e, it) }
+                if (code.isNullOrBlank()) toast("SVG source could not be loaded.")
+                else showCodeViewer(e.name, code)
+            }
         }
         dialog.setPositiveButton("CLOSE", null).show()
     }
 
+    private fun addPreviewBackgroundControls(container: LinearLayout, preview: ImageView) {
+        container.addView(TextView(this).apply {
+            text = "PREVIEW BACKGROUND"
+            textSize = 10f
+            typeface = Typeface.DEFAULT_BOLD
+            setTextColor(muted)
+            setPadding(0, dp(8), 0, dp(4))
+        })
+        val row = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER
+        }
+        val choices = listOf(
+            "LIGHT" to Color.rgb(238, 241, 243),
+            "CHARCOAL" to Color.rgb(55, 59, 64),
+            "BLACK" to Color.BLACK,
+            "GREEN" to Color.rgb(18, 75, 53)
+        )
+        choices.forEach { (name, color) ->
+            row.addView(Button(this).apply {
+                text = name
+                textSize = 9f
+                minWidth = 0
+                setPadding(dp(3), 0, dp(3), 0)
+                setOnClickListener { preview.setBackgroundColor(color) }
+            }, LinearLayout.LayoutParams(0, dp(40), 1f).apply { marginEnd = dp(3) })
+        }
+        container.addView(row)
+    }
+
+    private fun showCodeViewer(title: String, code: String) {
+        val content = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(10), dp(8), dp(10), dp(8))
+            setBackgroundColor(bg)
+        }
+        val sourceView = TextView(this).apply {
+            text = code
+            textSize = 11f
+            typeface = Typeface.MONOSPACE
+            setTextColor(fg)
+            setTextIsSelectable(true)
+            gravity = Gravity.TOP or Gravity.START
+            setPadding(dp(10), dp(10), dp(10), dp(10))
+            setBackgroundColor(panel)
+        }
+        content.addView(sourceView, LinearLayout.LayoutParams(-1, dp(360)))
+        content.addView(Button(this).apply {
+            text = "COPY CODE"
+            setOnClickListener {
+                val clipboard = getSystemService(CLIPBOARD_SERVICE) as ClipboardManager
+                clipboard.setPrimaryClip(ClipData.newPlainText(title, code))
+                toast("Code copied.")
+            }
+        }, LinearLayout.LayoutParams(-1, dp(46)).apply { topMargin = dp(8) })
+        AlertDialog.Builder(this).setTitle("SVG Code — $title")
+            .setView(content)
+            .setPositiveButton("CLOSE", null)
+            .show()
+    }
 
     /**
      * Dedicated XML inspector: source remains visible even when Android cannot
@@ -660,30 +729,29 @@ class MainActivity : Activity() {
             setPadding(dp(12), dp(8), dp(12), dp(8))
             setBackgroundColor(bg)
         }
-
         if (source == null) {
             content.addView(TextView(this).apply {
                 text = "SOURCE LOAD FAILED: the app could not read the file at the catalogue path."
                 setTextColor(Color.rgb(235, 105, 105))
                 textSize = 13f
-                setPadding(0, dp(8), 0, dp(8))
             })
         } else if (xml == null) {
             content.addView(TextView(this).apply {
-                text = "XML EXTRACTION FAILED: the selected RESOURCE block or <vector> root was not found. The original file is shown below."
+                text = "XML EXTRACTION FAILED: the selected resource block or <vector> root was not found."
                 setTextColor(Color.rgb(235, 105, 105))
                 textSize = 13f
-                setPadding(0, dp(8), 0, dp(8))
             })
         } else {
             val result = renderVectorPreview(xml, 512)
             if (result.bitmap != null) {
-                content.addView(ImageView(this).apply {
+                val preview = ImageView(this).apply {
                     setImageBitmap(result.bitmap)
                     scaleType = ImageView.ScaleType.FIT_CENTER
                     setBackgroundColor(previewBg)
                     setPadding(dp(10), dp(10), dp(10), dp(10))
-                }, LinearLayout.LayoutParams(-1, dp(220)))
+                }
+                content.addView(preview, LinearLayout.LayoutParams(-1, dp(220)))
+                addPreviewBackgroundControls(content, preview)
                 content.addView(TextView(this).apply {
                     text = "XML parsed successfully"
                     textSize = 12f
@@ -699,17 +767,15 @@ class MainActivity : Activity() {
                 })
             }
         }
-
         if (displaySource.isNotBlank()) {
             content.addView(TextView(this).apply {
-                text = if (xml == null) "ORIGINAL FILE SOURCE  •  ${displaySource.lineSequence().count()} lines"
-                    else "XML SOURCE  •  ${displaySource.lineSequence().count()} lines"
+                text = "XML CODE  •  ${displaySource.lineSequence().count()} lines"
                 textSize = 12f
                 typeface = Typeface.DEFAULT_BOLD
                 setTextColor(fg)
                 setPadding(0, dp(10), 0, dp(6))
             })
-            val sourceView = TextView(this).apply {
+            content.addView(TextView(this).apply {
                 text = displaySource
                 textSize = 11f
                 typeface = Typeface.MONOSPACE
@@ -718,10 +784,16 @@ class MainActivity : Activity() {
                 setPadding(dp(10), dp(10), dp(10), dp(10))
                 setBackgroundColor(panel)
                 gravity = Gravity.TOP or Gravity.START
-            }
-            content.addView(sourceView, LinearLayout.LayoutParams(-1, dp(320)))
+            }, LinearLayout.LayoutParams(-1, dp(280)))
+            content.addView(Button(this).apply {
+                text = "COPY CODE"
+                setOnClickListener {
+                    val clipboard = getSystemService(CLIPBOARD_SERVICE) as ClipboardManager
+                    clipboard.setPrimaryClip(ClipData.newPlainText(entry.id, displaySource))
+                    toast("Code copied.")
+                }
+            }, LinearLayout.LayoutParams(-1, dp(44)).apply { topMargin = dp(6) })
         }
-
         val metadata = buildString {
             append(entry.id).append("  •  ").append(entry.format)
             if (entry.path.isNotBlank()) append("\\n").append(entry.path)
@@ -732,7 +804,6 @@ class MainActivity : Activity() {
             setTextColor(muted)
             setPadding(0, dp(10), 0, dp(4))
         })
-
         AlertDialog.Builder(this)
             .setTitle(entry.name)
             .setView(ScrollView(this).apply { addView(content) })
@@ -786,6 +857,11 @@ class MainActivity : Activity() {
                 backup.deleteRecursively()
                 mainHandler.post {
                     entries = CatalogParser.parse(File(activeDir, "CATALOG.md").readText())
+                    searchIndex = entries.associate { entry ->
+                        entry.id to listOf(entry.id, entry.name, entry.category, entry.status, entry.description,
+                            entry.tags, entry.path, entry.format).joinToString(" ").lowercase()
+                    }
+                    previewCache.clear()
                     button.isEnabled = true
                     button.text = "UPDATE LIBRARY"
                     renderBrowse()
@@ -799,57 +875,6 @@ class MainActivity : Activity() {
     }
 
     private fun toast(message: String) = Toast.makeText(this, message, Toast.LENGTH_LONG).show()
-
-    private fun renderEditor() {
-        body.removeAllViews()
-        label("SVG Editor", 19f, fg)
-        label("Edit SVG source offline. Save as a separate copy or export; the original resource is not changed.", 13f, muted)
-        if (editorText.isBlank()) {
-            body.addView(Button(this).apply { text = "NEW SVG"; setOnClickListener { editorName = "new-resource.svg"; editorText = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"8\" fill=\"none\" stroke=\"#16865B\" stroke-width=\"2\"/></svg>"; renderEditor() } })
-            return
-        }
-        val source = EditText(this).apply { setText(editorText); setTextColor(fg); textSize = 12f; minLines = 12; gravity = Gravity.TOP; setBackgroundColor(panel) }
-        body.addView(source, LinearLayout.LayoutParams(-1, dp(260)))
-        val preview = ImageView(this).apply { setBackgroundColor(previewBg); scaleType = ImageView.ScaleType.FIT_CENTER }
-        body.addView(preview, LinearLayout.LayoutParams(-1, dp(170)))
-        val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
-        row.addView(Button(this).apply { text = "PREVIEW"; setOnClickListener { editorText = source.text.toString(); val bmp = runCatching { val pic = SVG.getFromString(editorText).renderToPicture(); renderPictureToPreviewCanvas(pic, 512) }.getOrNull(); if (bmp == null) toast("Invalid SVG.") else preview.setImageBitmap(bmp) } }, LinearLayout.LayoutParams(0, dp(48), 1f))
-        row.addView(Button(this).apply { text = "SAVE COPY"; setOnClickListener { editorText = source.text.toString(); saveSvgCopy() } }, LinearLayout.LayoutParams(0, dp(48), 1f))
-        row.addView(Button(this).apply { text = "EXPORT"; setOnClickListener { editorText = source.text.toString(); exportSvg() } }, LinearLayout.LayoutParams(0, dp(48), 1f))
-        body.addView(row)
-        body.addView(Button(this).apply { text = "OPEN SAVED COPIES"; setOnClickListener { openSavedCopies() } })
-    }
-    private fun saveSvgCopy() {
-        if (!editorText.trimStart().startsWith("<svg")) { toast("Invalid SVG."); return }
-        val dir = File(filesDir, "edited-resources").apply { mkdirs() }
-        val safe = editorName.replace(Regex("[^A-Za-z0-9._-]"), "-")
-        val file = File(dir, if (safe.endsWith(".svg", true)) safe else safe + ".svg")
-        val save = { runCatching { file.writeText(editorText); toast("Saved " + file.name) }.onFailure { toast("Save failed: " + it.message) } }
-        if (file.exists()) AlertDialog.Builder(this).setTitle("Replace saved copy?")
-            .setNegativeButton("CANCEL", null).setPositiveButton("REPLACE") { _, _ -> save() }.show()
-        else save()
-    }
-    private fun openSavedCopies() {
-        val files = File(filesDir, "edited-resources").listFiles()?.filter { it.isFile && it.extension.equals("svg", true) }.orEmpty()
-        if (files.isEmpty()) { toast("No saved SVG copies."); return }
-        AlertDialog.Builder(this).setTitle("Saved SVG copies")
-            .setItems(files.map { it.name }.toTypedArray()) { _, which ->
-                editorName = files[which].name
-                editorText = files[which].readText()
-                selectTab("Editor")
-            }.show()
-    }
-    private fun exportSvg() {
-        if (!editorText.trimStart().startsWith("<svg")) { toast("Invalid SVG."); return }
-        pendingExport = editorText
-        val intent = Intent(Intent.ACTION_CREATE_DOCUMENT).apply { addCategory(Intent.CATEGORY_OPENABLE); type = "image/svg+xml"; putExtra(Intent.EXTRA_TITLE, editorName) }
-        startActivityForResult(intent, 4102)
-    }
-    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
-        super.onActivityResult(requestCode, resultCode, data)
-        if (requestCode == 4102 && resultCode == RESULT_OK) data?.data?.let { uri -> runCatching { contentResolver.openOutputStream(uri)?.bufferedWriter()?.use { it.write(pendingExport) } ?: error("No output stream."); toast("SVG exported.") }.onFailure { toast("Export failed: " + it.message) } }
-    }
-
 
     private fun applyThemeColors() {
         when (themeName) {
