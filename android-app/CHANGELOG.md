@@ -1,3 +1,9 @@
+## 0.4.10 — Navigation and launcher icon refinement
+- Deactivated the Categories navigation destination but retained its implementation with comments documenting its intended category-grouping/filtering purpose and why it is inactive until catalogue metadata provides meaningful groups.
+- Increased Browse and Settings navigation label size and added a thin vertical divider between them.
+- Scaled the launcher foreground mark inward to avoid clipping from adaptive launcher masks and the in-app header image.
+- Updated version to 0.4.10 (versionCode 18).
+
 # Changelog
 
 ## 0.4.9 — One-tap drawable code copying
