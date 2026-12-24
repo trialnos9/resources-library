@@ -3,7 +3,7 @@
 ## 0.4.6 — Dedicated VectorDrawable XML viewer
 - Added a dedicated Android VectorDrawable XML inspector for standalone files and multi-resource collection files.
 - Extracts only the selected `RESOURCE: IC-####` block; collection files remain unchanged and do not need to be split.
-- Shows the extracted XML source in a selectable, monospaced, scrollable viewer even when rendering fails.
+- Shows extracted XML in a selectable, monospaced, scrollable viewer; if extraction fails, shows the original collection/file source instead.
 - Parses the `<vector>` root explicitly and uses AndroidX VectorDrawableCompat with a platform drawable fallback.
 - Displays the actual parsing/rendering error in the viewer instead of hiding it behind the generic preview-unavailable message.
 - Preserves the existing centred 512 × 512 preview canvas and leaves source artwork untouched.
