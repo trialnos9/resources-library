@@ -12,7 +12,7 @@
 
 # RL Browser
 
-## 0.4.6 dedicated XML viewer and standard preview canvas
+## 0.4.7 direct XML renderer and standard preview canvas
 - Renders all icon previews into a square 512 × 512 transparent canvas.
 - Centres the complete artwork and scales it uniformly to fit a consistent safe area; small artwork is enlarged and large artwork is contained without distortion.
 - Applies the same fit-to-canvas rendering to raster images, SVG and Android VectorDrawable resources in Browse and Details.
