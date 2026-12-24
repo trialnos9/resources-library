@@ -630,13 +630,13 @@ class MainActivity : Activity() {
             setTextColor(muted)
         }, LinearLayout.LayoutParams(-1, dp(84)))
         val message = buildString {
-            append(e.id).append('\n').append(e.category)
-            if (e.status.isNotBlank()) append("\nStatus: ").append(e.status)
-            if (e.format.isNotBlank()) append("\nFormat: ").append(e.format)
-            if (e.description.isNotBlank()) append("\n\n").append(e.description)
-            if (e.tags.isNotBlank()) append("\n\nTags: ").append(e.tags)
-            if (e.path.isNotBlank()) append("\n\nPath: ").append(e.path)
-            if (e.internalLocation.isNotBlank()) append("\n\nLocation: ").append(e.internalLocation)
+            append(e.id).append('\\n').append(e.category)
+            if (e.status.isNotBlank()) append("\\nStatus: ").append(e.status)
+            if (e.format.isNotBlank()) append("\\nFormat: ").append(e.format)
+            if (e.description.isNotBlank()) append("\\n\\n").append(e.description)
+            if (e.tags.isNotBlank()) append("\\n\\nTags: ").append(e.tags)
+            if (e.path.isNotBlank()) append("\\n\\nPath: ").append(e.path)
+            if (e.internalLocation.isNotBlank()) append("\\n\\nLocation: ").append(e.internalLocation)
         }
         content.addView(TextView(this).apply {
             text = message
@@ -644,16 +644,56 @@ class MainActivity : Activity() {
             setTextColor(fg)
             setPadding(0, dp(10), 0, dp(10))
         })
+        val code = readSource(e)?.let { extractDrawableCode(e, it) }
         val dialog = AlertDialog.Builder(this).setTitle(e.name)
             .setView(ScrollView(this).apply { addView(content) })
-        if (e.format.contains("SVG", true)) {
-            dialog.setNeutralButton("VIEW CODE") { _, _ ->
-                val code = readSource(e)?.let { extractSvg(e, it) }
-                if (code.isNullOrBlank()) toast("SVG source could not be loaded.")
-                else showCodeViewer(e.name, code)
-            }
+        if (!code.isNullOrBlank()) {
+            dialog.setNeutralButton("COPY CODE") { _, _ -> copyDrawableCode(e, code) }
         }
         dialog.setPositiveButton("CLOSE", null).show()
+    }
+
+    private fun copyDrawableCode(entry: LibraryEntry, code: String) {
+        val clipboard = getSystemService(CLIPBOARD_SERVICE) as ClipboardManager
+        clipboard.setPrimaryClip(ClipData.newPlainText(entry.id, code))
+        toast("Drawable code copied.")
+    }
+
+    /**
+     * Returns only the selected drawable's root element, not its surrounding
+     * collection markers or neighbouring resources.
+     */
+    private fun extractDrawableCode(entry: LibraryEntry, source: String): String? {
+        if (entry.format.contains("SVG", true)) return extractSvg(entry, source)
+        extractVectorDrawable(entry, source)?.let { return it }
+
+        val clean = source.removePrefix("\uFEFF").replace("\\r\\n", "\\n")
+        val header = Regex("""(?m)^\\s*RESOURCE:\\s*${Regex.escape(entry.id)}\\s*$""").find(clean)
+        val candidate = if (header != null) {
+            val remainder = clean.substring(header.range.last + 1)
+            val next = Regex("""(?m)^\\s*RESOURCE:\\s*[A-Z]{2}-\\d{4}\\s*$""").find(remainder)
+            val block = if (next != null) remainder.substring(0, next.range.first) else remainder
+            Regex("""(?s)BEGIN-CONTENT\\s*(.*?)\\s*END-CONTENT""").find(block)?.groupValues?.get(1) ?: block
+        } else {
+            Regex("""(?s)BEGIN-CONTENT\\s*(.*?)\\s*END-CONTENT""").find(clean)?.groupValues?.get(1) ?: clean
+        }
+        return extractRootElement(candidate)
+    }
+
+    private fun extractRootElement(source: String): String? {
+        val start = Regex("""<([A-Za-z_][A-Za-z0-9_.:-]*)\\b[^>]*>""").find(source) ?: return null
+        val tag = start.groupValues[1]
+        val tokenRegex = Regex("""</?${Regex.escape(tag)}\\b[^>]*>""")
+        var depth = 0
+        for (token in tokenRegex.findAll(source, start.range.first)) {
+            val value = token.value
+            val closing = value.startsWith("</")
+            val selfClosing = value.endsWith("/>")
+            if (closing) depth--
+            else if (!selfClosing) depth++
+            if (depth == 0) return source.substring(start.range.first, token.range.last + 1).trim()
+        }
+        return null
     }
 
     private fun addPreviewBackgroundControls(container: LinearLayout, preview: ImageView) {
@@ -686,36 +726,7 @@ class MainActivity : Activity() {
         container.addView(row)
     }
 
-    private fun showCodeViewer(title: String, code: String) {
-        val content = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            setPadding(dp(10), dp(8), dp(10), dp(8))
-            setBackgroundColor(bg)
-        }
-        val sourceView = TextView(this).apply {
-            text = code
-            textSize = 11f
-            typeface = Typeface.MONOSPACE
-            setTextColor(fg)
-            setTextIsSelectable(true)
-            gravity = Gravity.TOP or Gravity.START
-            setPadding(dp(10), dp(10), dp(10), dp(10))
-            setBackgroundColor(panel)
-        }
-        content.addView(sourceView, LinearLayout.LayoutParams(-1, dp(360)))
-        content.addView(Button(this).apply {
-            text = "COPY CODE"
-            setOnClickListener {
-                val clipboard = getSystemService(CLIPBOARD_SERVICE) as ClipboardManager
-                clipboard.setPrimaryClip(ClipData.newPlainText(title, code))
-                toast("Code copied.")
-            }
-        }, LinearLayout.LayoutParams(-1, dp(46)).apply { topMargin = dp(8) })
-        AlertDialog.Builder(this).setTitle("SVG Code — $title")
-            .setView(content)
-            .setPositiveButton("CLOSE", null)
-            .show()
-    }
+
 
     /**
      * Dedicated XML inspector: source remains visible even when Android cannot
@@ -728,7 +739,6 @@ class MainActivity : Activity() {
     private fun showVectorDetails(entry: LibraryEntry) {
         val source = readSource(entry)
         val xml = source?.let { extractVectorDrawable(entry, it) }
-        val displaySource = xml ?: source.orEmpty()
         val content = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(12), dp(8), dp(12), dp(8))
@@ -765,43 +775,16 @@ class MainActivity : Activity() {
                 })
             } else {
                 content.addView(TextView(this).apply {
-                    text = "PREVIEW RENDERING FAILED\n${result.error}"
+                    text = "PREVIEW RENDERING FAILED\\n${result.error}"
                     textSize = 12f
                     setTextColor(Color.rgb(235, 105, 105))
                     setPadding(0, dp(8), 0, dp(8))
                 })
             }
         }
-        if (displaySource.isNotBlank()) {
-            content.addView(TextView(this).apply {
-                text = "XML CODE  •  ${displaySource.lineSequence().count()} lines"
-                textSize = 12f
-                typeface = Typeface.DEFAULT_BOLD
-                setTextColor(fg)
-                setPadding(0, dp(10), 0, dp(6))
-            })
-            content.addView(TextView(this).apply {
-                text = displaySource
-                textSize = 11f
-                typeface = Typeface.MONOSPACE
-                setTextColor(fg)
-                setTextIsSelectable(true)
-                setPadding(dp(10), dp(10), dp(10), dp(10))
-                setBackgroundColor(panel)
-                gravity = Gravity.TOP or Gravity.START
-            }, LinearLayout.LayoutParams(-1, dp(280)))
-            content.addView(Button(this).apply {
-                text = "COPY CODE"
-                setOnClickListener {
-                    val clipboard = getSystemService(CLIPBOARD_SERVICE) as ClipboardManager
-                    clipboard.setPrimaryClip(ClipData.newPlainText(entry.id, displaySource))
-                    toast("Code copied.")
-                }
-            }, LinearLayout.LayoutParams(-1, dp(44)).apply { topMargin = dp(6) })
-        }
         val metadata = buildString {
             append(entry.id).append("  •  ").append(entry.format)
-            if (entry.path.isNotBlank()) append("\n").append(entry.path)
+            if (entry.path.isNotBlank()) append("\\n").append(entry.path)
         }
         content.addView(TextView(this).apply {
             text = metadata
@@ -809,11 +792,14 @@ class MainActivity : Activity() {
             setTextColor(muted)
             setPadding(0, dp(10), 0, dp(4))
         })
-        AlertDialog.Builder(this)
+        val code = source?.let { extractDrawableCode(entry, it) }
+        val dialog = AlertDialog.Builder(this)
             .setTitle(entry.name)
             .setView(ScrollView(this).apply { addView(content) })
-            .setPositiveButton("CLOSE", null)
-            .show()
+        if (!code.isNullOrBlank()) {
+            dialog.setNeutralButton("COPY CODE") { _, _ -> copyDrawableCode(entry, code) }
+        }
+        dialog.setPositiveButton("CLOSE", null).show()
     }
 
     private fun updateLibrary(button: Button) {
