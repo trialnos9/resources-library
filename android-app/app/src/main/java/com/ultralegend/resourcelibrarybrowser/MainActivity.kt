@@ -254,7 +254,12 @@ class MainActivity : Activity() {
                 setOnClickListener { showDetails(e) }
             }
             val thumbnail = if (previewCache.containsKey(e.id)) previewCache[e.id]
-                else loadPreview(e, 112).also { previewCache[e.id] = it }
+                else loadPreview(e, 112)?.let { fullSize ->
+                    Bitmap.createScaledBitmap(fullSize, 128, 128, true).also { thumbnail ->
+                        if (thumbnail !== fullSize) fullSize.recycle()
+                        previewCache[e.id] = thumbnail
+                    }
+                }.also { if (it == null) previewCache[e.id] = null }
             card.addView(ImageView(this).apply {
                 if (thumbnail != null) setImageBitmap(thumbnail)
                 scaleType = ImageView.ScaleType.FIT_CENTER
@@ -628,10 +633,10 @@ class MainActivity : Activity() {
             append(e.id).append('\n').append(e.category)
             if (e.status.isNotBlank()) append("\nStatus: ").append(e.status)
             if (e.format.isNotBlank()) append("\nFormat: ").append(e.format)
-            if (e.description.isNotBlank()) append("\n\\n").append(e.description)
-            if (e.tags.isNotBlank()) append("\n\\nTags: ").append(e.tags)
-            if (e.path.isNotBlank()) append("\n\\nPath: ").append(e.path)
-            if (e.internalLocation.isNotBlank()) append("\n\\nLocation: ").append(e.internalLocation)
+            if (e.description.isNotBlank()) append("\n\n").append(e.description)
+            if (e.tags.isNotBlank()) append("\n\nTags: ").append(e.tags)
+            if (e.path.isNotBlank()) append("\n\nPath: ").append(e.path)
+            if (e.internalLocation.isNotBlank()) append("\n\nLocation: ").append(e.internalLocation)
         }
         content.addView(TextView(this).apply {
             text = message
@@ -760,7 +765,7 @@ class MainActivity : Activity() {
                 })
             } else {
                 content.addView(TextView(this).apply {
-                    text = "PREVIEW RENDERING FAILED\\n${result.error}"
+                    text = "PREVIEW RENDERING FAILED\n${result.error}"
                     textSize = 12f
                     setTextColor(Color.rgb(235, 105, 105))
                     setPadding(0, dp(8), 0, dp(8))
