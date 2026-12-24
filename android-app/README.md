@@ -1,3 +1,9 @@
+## 0.4.10 navigation and icon spacing
+- Deactivated the Categories navigation destination while retaining its implementation and comments for future use; the current catalogue has only one broad category.
+- Enlarged the Browse and Settings navigation labels and added a thin vertical separator.
+- Scaled the launcher mark inward to keep it clear of adaptive-icon masks and prevent right-edge clipping in the app header.
+- Version: 0.4.10 (versionCode 18).
+
 ## 0.4.9 direct drawable code copying
 - Preview dialogs provide a left-side COPY CODE action and a right-side CLOSE action.
 - Supports SVG source, Android VectorDrawable XML and other text-based XML drawable root elements.
@@ -56,7 +62,7 @@ Native Kotlin Android application stored in this repository.
 - Removed the duplicate `toast(String)` declaration that prevented Kotlin compilation.
 
 ## Implemented
-- Offline-first catalogue browser with search, categories, details and visible app version.
+- Offline-first catalogue browser with search, details and visible app version; category grouping code is retained but its navigation is currently inactive.
 - SVG, Android VectorDrawable and raster preview rendering.
 - Light, Dark and Black themes with persisted selection.
 - Public GitHub revision check and HTTPS download of the authoritative catalogue and referenced resource files; public read needs no sign-in or token.
