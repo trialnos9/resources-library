@@ -667,23 +667,23 @@ class MainActivity : Activity() {
         if (entry.format.contains("SVG", true)) return extractSvg(entry, source)
         extractVectorDrawable(entry, source)?.let { return it }
 
-        val clean = source.removePrefix("\uFEFF").replace("\\r\\n", "\\n")
-        val header = Regex("""(?m)^\\s*RESOURCE:\\s*${Regex.escape(entry.id)}\\s*$""").find(clean)
+        val clean = source.removePrefix("\uFEFF").replace("\r\n", "\n")
+        val header = Regex("""(?m)^\s*RESOURCE:\s*${Regex.escape(entry.id)}\s*$""").find(clean)
         val candidate = if (header != null) {
             val remainder = clean.substring(header.range.last + 1)
-            val next = Regex("""(?m)^\\s*RESOURCE:\\s*[A-Z]{2}-\\d{4}\\s*$""").find(remainder)
+            val next = Regex("""(?m)^\s*RESOURCE:\s*[A-Z]{2}-\d{4}\s*$""").find(remainder)
             val block = if (next != null) remainder.substring(0, next.range.first) else remainder
-            Regex("""(?s)BEGIN-CONTENT\\s*(.*?)\\s*END-CONTENT""").find(block)?.groupValues?.get(1) ?: block
+            Regex("""(?s)BEGIN-CONTENT\s*(.*?)\s*END-CONTENT""").find(block)?.groupValues?.get(1) ?: block
         } else {
-            Regex("""(?s)BEGIN-CONTENT\\s*(.*?)\\s*END-CONTENT""").find(clean)?.groupValues?.get(1) ?: clean
+            Regex("""(?s)BEGIN-CONTENT\s*(.*?)\s*END-CONTENT""").find(clean)?.groupValues?.get(1) ?: clean
         }
         return extractRootElement(candidate)
     }
 
     private fun extractRootElement(source: String): String? {
-        val start = Regex("""<([A-Za-z_][A-Za-z0-9_.:-]*)\\b[^>]*>""").find(source) ?: return null
+        val start = Regex("""<([A-Za-z_][A-Za-z0-9_.:-]*)\b[^>]*>""").find(source) ?: return null
         val tag = start.groupValues[1]
-        val tokenRegex = Regex("""</?${Regex.escape(tag)}\\b[^>]*>""")
+        val tokenRegex = Regex("""</?${Regex.escape(tag)}\b[^>]*>""")
         var depth = 0
         for (token in tokenRegex.findAll(source, start.range.first)) {
             val value = token.value
