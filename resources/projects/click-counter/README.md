@@ -1,0 +1,27 @@
+# Click Counter — Resources Library Notes
+
+This folder is reserved for **Click Counter-specific resources** contributed to the central [Resources Library](https://github.com/trialnos9/resources-library).
+
+## Permission rule
+
+Create and use assets in the Click Counter app as needed, but do not publish/register them in Resources Library until the project owner explicitly commands a push. A request to create or use an icon is not automatic permission to contribute it. One explicit batch-push command covers the assets in that requested batch.
+
+## Storage
+
+- Keep project-owned assets under this folder, normally in `icons/`, `images/`, `fonts/`, or another necessary project-specific subfolder.
+- Do not put Click Counter assets in `resources/icons/collections/`; project bundles are not general collections.
+- Preserve native editable sources. Use descriptive stable filenames for project bundles and preserve previous revisions.
+- If an asset is genuinely general-purpose and shared across projects, store one canonical copy in the appropriate general category and list Click Counter as a project association rather than duplicating it.
+
+## Before every approved contribution
+
+1. Read the Resources Library root `README.md` and relevant category guidance.
+2. Search the complete root `CATALOG.md`; inspect actual source artwork for every plausible match.
+3. Skip exact duplicates. Reuse the existing permanent ID for the same drawing and record a revision/representation when appropriate. Colour, size, scale, resolution, or equivalent SVG/VectorDrawable format alone does not make a new design. Assign a new ID only to materially different artwork. Leave uncertain matches unregistered pending inspection.
+4. Give each independently retrievable item its own permanent ID and complete catalogue entry. Record exact repository path, native format, and internal line/item/crop location. A bundle has no ID of its own.
+5. Update this project README with the contributed assets and their IDs/locations.
+6. Append a concise UTC entry at the top of root `CHANGELOG.md`; never rewrite changelog history. Keep root `CATALOG.md` as one authoritative file.
+7. Run `python tools/validate_library.py` from the repository root. Resolve errors and inspect duplicate warnings; verify every path, ID, and internal locator.
+8. Commit the source files, catalogue, this README, and changelog together.
+
+The root README is the full authority for ID allocation, catalogue field order, revisions, source preservation, bundles, validation, and all other repository rules. These notes are only a project-specific quick reference.
