@@ -6,6 +6,11 @@ All timestamps use UTC.
 
 ## Entries
 
+2026-12-28 UTC
+Created the Click Counter project resource guide and established its explicit-command-only contribution workflow. No artwork was added or registered in this documentation-only setup.
+Location: `resources/projects/click-counter/README.md`.
+
+
 2026-12-23 10:45 UTC
 Standardised repository guidance and metadata; kept CATALOG.md as one sorted, authoritative file. Relocated project-owned icon bundles without changing their artwork or permanent IDs:
 - resources/icons/collections/bmi-calculator.svg → resources/projects/bmi-calculator/icons/bmi-calculator.svg
