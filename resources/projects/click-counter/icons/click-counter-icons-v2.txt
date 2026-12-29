@@ -1,0 +1,72 @@
+RESOURCE-BUNDLE: 1
+
+RESOURCE: IC-0111
+NAME: Click Counter Mechanical Odometer
+FORMAT: ANDROID-VECTOR-DRAWABLE
+BEGIN-CONTENT
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path android:fillColor="#17232E" android:pathData="M0,0H108V108H0Z"/>
+    <path android:fillColor="#263746" android:pathData="M20,9H88C94.5,9 101,15.5 101,22V86C101,92.5 94.5,99 88 99H20C13.5,99 7,92.5 7,86V22C7,15.5 13.5,9 20 9Z"/>
+    <path android:fillColor="#101923" android:pathData="M21,15H87C91.5,15 96,19.5 96,24V72C96,76.5 91.5,81 87 81H21C16.5,81 12,76.5 12,72V24C12,19.5 16.5,15 21 15Z"/>
+    <path android:fillColor="#EAF0F4" android:pathData="M22,27H36C38,27 40,29 40,31V66C40,68 38,70 36 70H22C20,70 18,68 18,66V31C18,29 20,27 22 27Z"/>
+    <path android:fillColor="#EAF0F4" android:pathData="M47,27H61C63,27 65,29 65,31V66C65,68 63,70 61 70H47C45,70 43,68 43,66V31C43,29 45,27 47 27Z"/>
+    <path android:fillColor="#EAF0F4" android:pathData="M72,27H86C88,27 90,29 90,31V66C90,68 88,70 86 70H72C70,70 68,68 68,66V31C68,29 70,27 72 27Z"/>
+    <path android:fillColor="#00000000" android:strokeColor="#17232E" android:strokeWidth="2.5" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M34,34V46 M34,51V63"/>
+    <path android:fillColor="#00000000" android:strokeColor="#17232E" android:strokeWidth="2.5" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M50,33H58 M59,34V46 M50,48H58 M49,51V63 M50,64H58"/>
+    <path android:fillColor="#00000000" android:strokeColor="#17232E" android:strokeWidth="2.5" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M75,33H83 M84,34V46 M84,51V63 M75,64H83 M74,51V63 M74,34V46 M75,48H83"/>
+    <path android:fillColor="#168DE2" android:pathData="M26,75H82C83.5,75 85,76.5 85,78V79C85,80.5 83.5,82 82 82H26C24.5,82 23,80.5 23,79V78C23,76.5 24.5,75 26 75Z"/>
+    <path android:fillColor="#62798A" android:pathData="M25,88H83"/>
+    <path android:fillColor="#718596" android:pathData="M14,17H15C16,17 17,18 17,19V20C17,21 16,22 15 22H14C13,22 12,21 12,20V19C12,18 13,17 14 17Z"/>
+    <path android:fillColor="#718596" android:pathData="M93,17H94C95,17 96,18 96,19V20C96,21 95,22 94 22H93C92,22 91,21 91,20V19C91,18 92,17 93 17Z"/>
+    <path android:fillColor="#0A1118" android:pathData="M18,84H90"/>
+</vector>
+END-CONTENT
+
+RESOURCE: IC-0112
+NAME: Click Counter Digital Counter
+FORMAT: ANDROID-VECTOR-DRAWABLE
+BEGIN-CONTENT
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path android:fillColor="#101820" android:pathData="M0,0H108V108H0Z"/>
+    <path android:fillColor="#243442" android:pathData="M19,7H89C95.5,7 102,13.5 102,20V88C102,94.5 95.5,101 89 101H19C12.5,101 6,94.5 6,88V20C6,13.5 12.5,7 19 7Z"/>
+    <path android:fillColor="#080F16" android:pathData="M20,15H88C92,15 96,19 96,23V60C96,64 92,68 88 68H20C16,68 12,64 12,60V23C12,19 16,15 20 15Z"/>
+    <path android:fillColor="#102B3B" android:pathData="M22,20H86C88.5,20 91,22.5 91,25V58C91,60.5 88.5,63 86 63H22C19.5,63 17,60.5 17,58V25C17,22.5 19.5,20 22 20Z"/>
+    <path android:fillColor="#00000000" android:strokeColor="#54C8FF" android:strokeWidth="3.1" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M34,27V39 M34,44V56"/>
+    <path android:fillColor="#00000000" android:strokeColor="#54C8FF" android:strokeWidth="3.1" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M50,26H58 M59,27V39 M50,41H58 M49,44V56 M50,57H58"/>
+    <path android:fillColor="#00000000" android:strokeColor="#54C8FF" android:strokeWidth="3.1" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M75,26H83 M84,27V39 M84,44V56 M75,57H83 M74,44V56 M74,27V39 M75,41H83"/>
+    <path android:fillColor="#4E7185" android:pathData="M24,77H84"/>
+    <path android:fillColor="#168DE2" android:pathData="M41.5,81H66.5C67.75,81 69,82.25 69,83.5V83.5C69,84.75 67.75,86 66.5 86H41.5C40.25,86 39,84.75 39,83.5V83.5C39,82.25 40.25,81 41.5 81Z"/>
+    <path android:fillColor="#E3263A" android:pathData="M54,89V94"/>
+    <path android:fillColor="#E3263A" android:pathData="M49.5,92H58.5C59.75,92 61,93.25 61,94.5V94.5C61,95.75 59.75,97 58.5 97H49.5C48.25,97 47,95.75 47,94.5V94.5C47,93.25 48.25,92 49.5 92Z"/>
+</vector>
+END-CONTENT
+
+RESOURCE: IC-0113
+NAME: Click Counter Tally Marks
+FORMAT: ANDROID-VECTOR-DRAWABLE
+BEGIN-CONTENT
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path android:fillColor="#F3F6F8" android:pathData="M0,0H108V108H0Z"/>
+    <path android:fillColor="#168DE2" android:pathData="M20,8H88C94.5,8 101,14.5 101,21V87C101,93.5 94.5,100 88 100H20C13.5,100 7,93.5 7,87V21C7,14.5 13.5,8 20 8Z"/>
+    <path android:fillColor="#00000000" android:strokeColor="#FFFFFF" android:strokeWidth="6" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M24,29V69"/>
+    <path android:fillColor="#00000000" android:strokeColor="#FFFFFF" android:strokeWidth="6" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M39,29V69"/>
+    <path android:fillColor="#00000000" android:strokeColor="#FFFFFF" android:strokeWidth="6" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M54,29V69"/>
+    <path android:fillColor="#00000000" android:strokeColor="#FFFFFF" android:strokeWidth="6" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M69,29V69"/>
+    <path android:fillColor="#00000000" android:strokeColor="#E3263A" android:strokeWidth="7" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M21,70L76,27"/>
+    <path android:fillColor="#F3F6F8" android:pathData="M46,79H62C65,79 68,82 68,85V86C68,89 65,92 62 92H46C43,92 40,89 40,86V85C40,82 43,79 46 79Z"/>
+    <path android:fillColor="#00000000" android:strokeColor="#17212B" android:strokeWidth="1.9" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M61,82H48L47,85H57Q61,85 61,88Q61,91 57,91H48"/>
+</vector>
+END-CONTENT
+

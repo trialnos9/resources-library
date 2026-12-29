@@ -36,3 +36,14 @@ The owner explicitly approved contributing all three launcher concepts to the ce
 - **IC-0113 — Click Counter Tally Marks:** retained as a reusable alternative for future projects.
 
 All three are approved, independently retrievable assets. Extract the relevant XML item using its RESOURCE ID and content boundaries. The bundle itself has no resource ID.
+
+
+## Icon artwork correction — v2
+
+The owner reported that the first library previews did not match the intended visual quality: the number windows lacked numerals and the geometry appeared poorly aligned. The artwork was corrected as revision v2 while retaining the same resource identities:
+
+- **IC-0111:** Mechanical Odometer, now with readable 128 numerals.
+- **IC-0112:** Digital Counter, now with luminous 128 seven-segment numerals.
+- **IC-0113:** Tally Marks, now with five rounded tally strokes and an explicit numeral 5.
+
+Current sources: `icons/click-counter-icons-v2.txt`. Previous v1 sources remain unchanged in `icons/click-counter-icons.txt`. The app launcher and project drawables use the v2 Mechanical Odometer artwork.
