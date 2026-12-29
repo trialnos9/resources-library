@@ -3,19 +3,49 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <path android:fillColor="#424B54"
+
+    <!-- Pocket Clicker body -->
+    <path
+        android:fillColor="#424B54"
         android:pathData="M31,12 H77 Q91,12 91,26 V82 Q91,96 77,96 H31 Q17,96 17,82 V26 Q17,12 31,12 Z"/>
-    <path android:fillColor="#B8F3D0"
+
+    <!-- Mint display -->
+    <path
+        android:fillColor="#B8F3D0"
         android:pathData="M31,23 H77 Q83,23 83,29 V53 Q83,59 77,59 H31 Q25,59 25,53 V29 Q25,23 31,23 Z"/>
-    <path android:fillColor="#00000000"
+
+    <!-- Rounded, consistent seven-segment numerals: 159 -->
+    <path
+        android:fillColor="#00000000"
         android:strokeColor="#183B30"
         android:strokeWidth="2.8"
         android:strokeLineCap="round"
         android:strokeLineJoin="round"
-        android:pathData="M39,31 L43,28 M43,31 V39 M43,42 V50 M51,29 H59 M50,31 V39 M51,40 H59 M60,42 V50 M51,52 H59 M69,29 H77 M68,31 V39 M78,31 V39 M69,40 H77 M78,42 V50 M69,52 H77"/>
-    <path android:fillColor="#F2AD45"
+        android:pathData="
+            M39,31 L43,28
+            M43,31 V39
+            M43,42 V50
+
+            M51,29 H59
+            M50,31 V39
+            M51,40 H59
+            M60,42 V50
+            M51,52 H59
+
+            M69,29 H77
+            M68,31 V39
+            M78,31 V39
+            M69,40 H77
+            M78,42 V50
+            M69,52 H77"/>
+
+    <!-- Amber increment button -->
+    <path
+        android:fillColor="#F2AD45"
         android:pathData="M54,64 A13,13 0,1 0 54.01,64 Z"/>
-    <path android:fillColor="#00000000"
+
+    <path
+        android:fillColor="#00000000"
         android:strokeColor="#573719"
         android:strokeWidth="3"
         android:strokeLineCap="round"
