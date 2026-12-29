@@ -7,6 +7,11 @@ All timestamps use UTC.
 ## Entries
 
 2026-12-29 UTC
+Revised Click Counter mechanical icon IC-0111 to v4: selected Pocket Clicker with rounded seven-segment numerals reading 159 and an amber increment button. Preserved all earlier revisions and updated the authoritative catalogue and project notes.
+Location: `resources/projects/click-counter/icons/pocket-clicker-159.xml`; `resources/projects/click-counter/README.md`; `CATALOG.md`.
+
+
+2026-12-29 UTC
 Restored the original approved Click Counter icon designs from the reference screenshot as revision v3 for IC-0111–IC-0113. Preserved v1 and v2 source bundles; updated catalogue revision locators and project notes.
 Locations: `resources/projects/click-counter/icons/click-counter-icons-v3.txt`; `resources/projects/click-counter/README.md`; `CATALOG.md`.
 
