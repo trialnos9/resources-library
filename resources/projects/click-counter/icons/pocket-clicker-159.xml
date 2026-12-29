@@ -42,7 +42,7 @@
     <!-- Amber increment button -->
     <path
         android:fillColor="#F2AD45"
-        android:pathData="M54,64 A13,13 0,1 0 54.01,64 Z"/>
+        android:pathData="M54,64 A13,13 0,1 0 54,90 A13,13 0,1 0 54,64 Z"/>
 
     <path
         android:fillColor="#00000000"
