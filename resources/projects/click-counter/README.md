@@ -31,7 +31,7 @@ The root README is the full authority for ID allocation, catalogue field order, 
 
 The owner explicitly approved contributing all three launcher concepts to the central Resources Library on 2026-12-29. They are stored together as native Android Vector Drawable XML source in `icons/click-counter-icons.txt`, with individual permanent catalogue entries:
 
-- **IC-0111 — Click Counter Mechanical Odometer:** selected for the Click Counter app launcher.
+- **IC-0111 — Click Counter Mechanical Odometer:** original mechanical-counter identity; current selected revision is Pocket Clicker v4.
 - **IC-0112 — Click Counter Digital Counter:** retained as a reusable alternative for future projects.
 - **IC-0113 — Click Counter Tally Marks:** retained as a reusable alternative for future projects.
 
@@ -57,7 +57,7 @@ The owner supplied the original three-concept screenshot at the root of the Clic
 - **IC-0112 — Digital:** dark enclosure, three blue display windows with white 888 numerals, and a red circular plus control.
 - **IC-0113 — Tally:** light outer field, blue rounded panel, four white tally strokes crossed by a red fifth stroke, and a red circular plus control.
 
-Current source: `icons/click-counter-icons-v3.txt`. Revisions v1 and v2 remain preserved unchanged. The Click Counter app drawables are byte-identical to the v3 bundle sources.
+Historical v3 source: `icons/click-counter-icons-v3.txt`. It remains preserved unchanged. IC-0111 was subsequently revised to Pocket Clicker v4; IC-0112 and IC-0113 continue to use their v3 artwork.
 
 
 ## Selected launcher icon — Pocket Clicker (IC-0111 v4)
