@@ -58,3 +58,14 @@ The owner supplied the original three-concept screenshot at the root of the Clic
 - **IC-0113 — Tally:** light outer field, blue rounded panel, four white tally strokes crossed by a red fifth stroke, and a red circular plus control.
 
 Current source: `icons/click-counter-icons-v3.txt`. Revisions v1 and v2 remain preserved unchanged. The Click Counter app drawables are byte-identical to the v3 bundle sources.
+
+
+## Selected launcher icon — Pocket Clicker (IC-0111 v4)
+
+The owner selected the Pocket Clicker design with the display reading **159**. This is the current approved revision and the Click Counter app launcher source:
+
+- Current source: `icons/pocket-clicker-159.xml`.
+- Permanent resource ID: IC-0111 (same mechanical-counter identity, revised to v4).
+- Native format: Android Vector Drawable XML, 108 × 108 dp viewport.
+- Visual details: charcoal handheld body, mint display, consistent rounded dark-green numeral strokes showing 159, and amber plus button.
+- Previous v3, v2 and v1 sources remain preserved in their original bundles. IC-0112 and IC-0113 remain available as alternate concepts.
