@@ -1686,21 +1686,21 @@ Each actual resource has exactly one heading and one entry. Entries are sorted b
 - **Related assets:** None recorded.
 - **Project associations:** IOU Droid.
 
-### IC-0111 — Click Counter Mechanical Odometer
+### IC-0111 — Click Counter Pocket Clicker
 
 - **Status:** Approved
-- **Description:** Original approved mechanical odometer icon: dark rounded charcoal housing, three ivory number drums displaying black 888 numerals, and a small red circular control at lower right.
-- **Tags:** click-counter, launcher-icon, app-icon, odometer, mechanical, rolling-digits, 888, android-vector-drawable
-- **Repository path:** `resources/projects/click-counter/icons/click-counter-icons-v3.txt`
-- **Internal location:** Lines 3-18; bundle resource ID `IC-0111`; `RESOURCE` / `BEGIN-CONTENT` / `END-CONTENT` boundaries.
-- **Format:** Android Vector Drawable XML, stored in a neutral mixed-format text bundle.
-- **Technical details:** 108 × 108 dp; dark charcoal tile and housing; three ivory windows with dark separators and black 888 numerals; red lower-right control.
-- **Creation method:** Native Android Vector Drawable XML, hand-authored vector paths.
-- **Revision:** v3 (current); v1 and v2 are retained unchanged in previous revision bundles.
-- **Usage notes:** Extract the complete XML between the item’s `BEGIN-CONTENT` and `END-CONTENT` markers. This revision restores the owner's original approved screenshot design.
-- **Related assets:** IC-0112 and IC-0113 are alternate Click Counter identity concepts.
+- **Description:** Pocket Clicker launcher icon: compact charcoal handheld counter with a mint display reading 159 in consistent rounded seven-segment numerals and an amber increment button.
+- **Tags:** click-counter, launcher-icon, app-icon, pocket-clicker, handheld-counter, 159, seven-segment, android-vector-drawable
+- **Repository path:** `resources/projects/click-counter/icons/pocket-clicker-159.xml`
+- **Internal location:** Standalone file; entire file.
+- **Format:** Android Vector Drawable XML.
+- **Technical details:** 108 × 108 dp viewport; charcoal rounded housing, mint display, dark green rounded numeral strokes, amber circular plus button.
+- **Creation method:** Native Android Vector Drawable XML, hand-authored vector paths and rounded strokes.
+- **Revision:** v4 (current); v3 is retained in `click-counter-icons-v3.txt`; v1 and v2 remain preserved in their original bundles.
+- **Usage notes:** Selected as the current Click Counter launcher icon. Display numeral is the fixed sample value 159; it is decorative artwork, not a live counter value.
+- **Related assets:** IC-0112 and IC-0113 remain alternate Click Counter identity concepts.
 - **Project associations:** Click Counter.
-- **Previous revision path:** `resources/projects/click-counter/icons/click-counter-icons-v2.txt` (v2); `click-counter-icons.txt` (v1).
+- **Previous revision path:** `resources/projects/click-counter/icons/click-counter-icons-v3.txt` (v3); `click-counter-icons-v2.txt` (v2); `click-counter-icons.txt` (v1).
 ### IC-0112 — Click Counter Digital Counter
 
 - **Status:** Approved
