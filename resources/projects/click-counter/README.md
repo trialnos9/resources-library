@@ -25,3 +25,14 @@ Create and use assets in the Click Counter app as needed, but do not publish/reg
 8. Commit the source files, catalogue, this README, and changelog together.
 
 The root README is the full authority for ID allocation, catalogue field order, revisions, source preservation, bundles, validation, and all other repository rules. These notes are only a project-specific quick reference.
+
+
+## Contributed icon resources
+
+The owner explicitly approved contributing all three launcher concepts to the central Resources Library on 2026-12-29. They are stored together as native Android Vector Drawable XML source in `icons/click-counter-icons.txt`, with individual permanent catalogue entries:
+
+- **IC-0111 — Click Counter Mechanical Odometer:** selected for the Click Counter app launcher.
+- **IC-0112 — Click Counter Digital Counter:** retained as a reusable alternative for future projects.
+- **IC-0113 — Click Counter Tally Marks:** retained as a reusable alternative for future projects.
+
+All three are approved, independently retrievable assets. Extract the relevant XML item using its RESOURCE ID and content boundaries. The bundle itself has no resource ID.

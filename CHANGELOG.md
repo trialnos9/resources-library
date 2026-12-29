@@ -6,6 +6,11 @@ All timestamps use UTC.
 
 ## Entries
 
+2026-12-29 UTC
+Added three distinct Click Counter launcher icon designs (IC-0111–IC-0113): Mechanical Odometer, Digital Counter, and Tally Marks. Preserved each native Android Vector Drawable source in a project-specific resource bundle; Mechanical Odometer is selected for the Click Counter app launcher.
+Locations: `resources/projects/click-counter/icons/click-counter-icons.txt`; `resources/projects/click-counter/README.md`; `CATALOG.md`.
+
+
 2026-12-28 UTC
 Created the Click Counter project resource guide and established its explicit-command-only contribution workflow. No artwork was added or registered in this documentation-only setup.
 Location: `resources/projects/click-counter/README.md`.

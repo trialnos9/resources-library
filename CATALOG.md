@@ -1686,6 +1686,51 @@ Each actual resource has exactly one heading and one entry. Entries are sorted b
 - **Related assets:** None recorded.
 - **Project associations:** IOU Droid.
 
+### IC-0111 — Click Counter Mechanical Odometer
+
+- **Status:** Approved
+- **Description:** Launcher mark depicting a compact mechanical odometer with three rolling number windows, dark housing, and a small red control detail.
+- **Tags:** click-counter, launcher-icon, app-icon, odometer, mechanical, rolling-digits, counter, android-vector-drawable
+- **Repository path:** `resources/projects/click-counter/icons/click-counter-icons.txt`
+- **Internal location:** Lines 4–21; bundle resource ID `IC-0111`; `RESOURCE` / `BEGIN-CONTENT` / `END-CONTENT` boundaries.
+- **Format:** Android Vector Drawable XML, stored in a neutral mixed-format text bundle.
+- **Technical details:** 108 × 108 dp; 108 × 108 viewport; layered dark housing, three light digit windows, dark digit marks, blue accent, and red circular detail.
+- **Creation method:** Native Android Vector Drawable XML source; original path geometry and fills preserved from the Click Counter project resource.
+- **Revision:** v1 (current).
+- **Usage notes:** Extract the complete XML between the item’s `BEGIN-CONTENT` and `END-CONTENT` markers. Preserve viewport proportions and path geometry; adapt only platform-specific presentation as needed.
+- **Related assets:** IC-0111, IC-0112, and IC-0113 are alternate Click Counter identity concepts; each is a distinct drawing.
+- **Project associations:** Click Counter.
+
+### IC-0112 — Click Counter Digital Counter
+
+- **Status:** Approved
+- **Description:** Launcher mark depicting a modern digital counter display with three illuminated digit columns and a red increment control.
+- **Tags:** click-counter, launcher-icon, app-icon, digital-display, digits, counter, increment, android-vector-drawable
+- **Repository path:** `resources/projects/click-counter/icons/click-counter-icons.txt`
+- **Internal location:** Lines 24–40; bundle resource ID `IC-0112`; `RESOURCE` / `BEGIN-CONTENT` / `END-CONTENT` boundaries.
+- **Format:** Android Vector Drawable XML, stored in a neutral mixed-format text bundle.
+- **Technical details:** 108 × 108 dp; 108 × 108 viewport; dark device housing and display, blue digit blocks with pale highlights, and red circular increment symbol.
+- **Creation method:** Native Android Vector Drawable XML source; original path geometry and fills preserved from the Click Counter project resource.
+- **Revision:** v1 (current).
+- **Usage notes:** Extract the complete XML between the item’s `BEGIN-CONTENT` and `END-CONTENT` markers. Preserve viewport proportions and path geometry; adapt only platform-specific presentation as needed.
+- **Related assets:** IC-0111, IC-0112, and IC-0113 are alternate Click Counter identity concepts; each is a distinct drawing.
+- **Project associations:** Click Counter.
+
+### IC-0113 — Click Counter Tally Marks
+
+- **Status:** Approved
+- **Description:** Launcher mark depicting a five-mark tally group with a diagonal fifth stroke and a red increment control.
+- **Tags:** click-counter, launcher-icon, app-icon, tally-marks, counting, tally, counter, android-vector-drawable
+- **Repository path:** `resources/projects/click-counter/icons/click-counter-icons.txt`
+- **Internal location:** Lines 43–59; bundle resource ID `IC-0113`; `RESOURCE` / `BEGIN-CONTENT` / `END-CONTENT` boundaries.
+- **Format:** Android Vector Drawable XML, stored in a neutral mixed-format text bundle.
+- **Technical details:** 108 × 108 dp; 108 × 108 viewport; pale background, blue tally panel, four vertical white strokes, red diagonal fifth stroke, and red circular increment symbol.
+- **Creation method:** Native Android Vector Drawable XML source; original path geometry and fills preserved from the Click Counter project resource.
+- **Revision:** v1 (current).
+- **Usage notes:** Extract the complete XML between the item’s `BEGIN-CONTENT` and `END-CONTENT` markers. Preserve viewport proportions and path geometry; adapt only platform-specific presentation as needed.
+- **Related assets:** IC-0111, IC-0112, and IC-0113 are alternate Click Counter identity concepts; each is a distinct drawing.
+- **Project associations:** Click Counter.
+
 ## Background assets
 
 No registered background resources yet. Add entries here when actual resources are approved.
