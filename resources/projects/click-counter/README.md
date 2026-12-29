@@ -47,3 +47,14 @@ The owner reported that the first library previews did not match the intended vi
 - **IC-0113:** Tally Marks, now with five rounded tally strokes and an explicit numeral 5.
 
 Current sources: `icons/click-counter-icons-v2.txt`. Previous v1 sources remain unchanged in `icons/click-counter-icons.txt`. The app launcher and project drawables use the v2 Mechanical Odometer artwork.
+
+
+## Original reference-matched artwork — v3
+
+The owner supplied the original three-concept screenshot at the root of the Click Counter repository. Revision v3 restores that exact visual direction rather than the later reinterpretation:
+
+- **IC-0111 — Mechanical:** dark charcoal rounded housing, three ivory odometer windows, black 888 numerals, and a small red control at lower right.
+- **IC-0112 — Digital:** dark enclosure, three blue display windows with white 888 numerals, and a red circular plus control.
+- **IC-0113 — Tally:** light outer field, blue rounded panel, four white tally strokes crossed by a red fifth stroke, and a red circular plus control.
+
+Current source: `icons/click-counter-icons-v3.txt`. Revisions v1 and v2 remain preserved unchanged. The Click Counter app drawables are byte-identical to the v3 bundle sources.
