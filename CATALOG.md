@@ -1731,6 +1731,50 @@ Each actual resource has exactly one heading and one entry. Entries are sorted b
 - **Related assets:** IC-0111 and IC-0112 are alternate Click Counter identity concepts.
 - **Project associations:** Click Counter.
 - **Previous revision path:** `resources/projects/click-counter/icons/click-counter-icons-v2.txt` (v2); `click-counter-icons.txt` (v1).
+### IC-0114 — Fast Notepad Trash
+
+- **Status:** Approved
+- **Description:** Solid outline trash-can icon used for moving notes to Trash and identifying the trash action in Fast Notepad.
+- **Tags:** fast-notepad, trash, delete, recycle-bin, android-vector-drawable
+- **Repository path:** `resources/projects/fast-notepad/icons/fast-notepad-icons.txt`
+- **Internal location:** Lines 3-9; bundle resource ID `IC-0114`; `RESOURCE` / `BEGIN-CONTENT` / `END-CONTENT` boundaries.
+- **Format:** Android Vector Drawable XML, stored in a project-specific text bundle.
+- **Technical details:** 24 × 24 dp vector; solid trash-can silhouette.
+- **Creation method:** Native Android Vector Drawable.
+- **Revision:** v1 (current).
+- **Usage notes:** Extract the complete XML between the resource markers. The application tint controls the displayed color.
+- **Related assets:** IC-0115 and IC-0116 are the Empty Trash design and its rotated variant.
+- **Project associations:** Fast Notepad.
+
+### IC-0115 — Fast Notepad Empty Trash
+
+- **Status:** Approved
+- **Description:** Detailed empty-trash icon used for the Empty action in Fast Notepad.
+- **Tags:** fast-notepad, empty-trash, delete, recycle-bin, android-vector-drawable
+- **Repository path:** `resources/projects/fast-notepad/icons/fast-notepad-icons.txt`
+- **Internal location:** Lines 11-19; bundle resource ID `IC-0115`; `RESOURCE` / `BEGIN-CONTENT` / `END-CONTENT` boundaries.
+- **Format:** Android Vector Drawable XML, stored in a project-specific text bundle.
+- **Technical details:** 24 × 24 dp vector; filled stylized open trash-can artwork.
+- **Creation method:** Native Android Vector Drawable.
+- **Revision:** v1 (current).
+- **Usage notes:** Extract the complete XML between the resource markers. This is the unrotated original.
+- **Related assets:** IC-0116 is the same artwork rotated 90° clockwise.
+- **Project associations:** Fast Notepad.
+
+### IC-0116 — Fast Notepad Empty Trash (Rotated 90 Degrees)
+
+- **Status:** Approved
+- **Description:** The IC-0115 Empty Trash icon rotated 90° clockwise for the permanent-delete action in Fast Notepad's multi-selection bar.
+- **Tags:** fast-notepad, empty-trash, delete-selected, rotated, android-vector-drawable
+- **Repository path:** `resources/projects/fast-notepad/icons/fast-notepad-icons.txt`
+- **Internal location:** Lines 21-31; bundle resource ID `IC-0116`; `RESOURCE` / `BEGIN-CONTENT` / `END-CONTENT` boundaries.
+- **Format:** Android Vector Drawable XML, stored in a project-specific text bundle.
+- **Technical details:** 24 × 24 dp vector; IC-0115 artwork inside a group rotated 90° clockwise around the 12,12 pivot.
+- **Creation method:** Native Android Vector Drawable.
+- **Revision:** v1 (current).
+- **Usage notes:** Use for permanent deletion of selected Trash items; keep IC-0115 as the unrotated Empty Trash action.
+- **Related assets:** IC-0115 is the source artwork; IC-0023 is the Undo/Restore icon used beside it.
+- **Project associations:** Fast Notepad.
 ### Standalone resource template
 
 ~~~markdown
