@@ -1,3 +1,7 @@
+2027-01-01
+Registered the existing Fast Notepad project Trash, Empty Trash, and 90° clockwise rotated Empty Trash vectors as IC-0114–IC-0116 in the authoritative catalogue. Confirmed IC-0023 (Undo) is already catalogued and is reused for restore actions; no duplicate Undo artwork was added.
+Location: `resources/projects/fast-notepad/icons/fast-notepad-icons.txt`; `resources/projects/fast-notepad/README.md`; `CATALOG.md`.
+
 # Changelog
 
 A concise, append-only record of additions and changes to this repository. Each entry records the date/time, what changed, and the repository location. Detailed asset metadata belongs in [CATALOG.md](CATALOG.md), not here.
