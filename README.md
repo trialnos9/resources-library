@@ -38,6 +38,7 @@ resources-library/
 │       ├── rl-browser/
 │       ├── key-store-generator/
 │       ├── iou-droid/
+│       ├── fast-notepad/
 │       └── gold-n-silver-weight-n-price-converter/
 └── android-app/
 ~~~
