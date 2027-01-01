@@ -378,7 +378,7 @@ Each actual resource has exactly one heading and one entry. Entries are sorted b
 - **Revision:** v1 (current).
 - **Usage notes:** Extract the `<symbol>` with ID `ic-0023-undo-2` for standalone SVG or Android Vector Drawable use. Preserve its 24 × 24 viewBox and native SVG geometry.
 - **Related assets:** None registered.
-- **Project associations:** Things to Buy.
+- **Project associations:** Things to Buy; Fast Notepad.
 
 ### IC-0024 — Shopping Basket
 
