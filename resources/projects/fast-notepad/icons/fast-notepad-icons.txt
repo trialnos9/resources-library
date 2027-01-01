@@ -1,0 +1,31 @@
+RESOURCE-BUNDLE: 1
+
+RESOURCE: IC-0114
+NAME: Trash
+FORMAT: ANDROID-VECTOR-DRAWABLE
+BEGIN-CONTENT
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24"><path android:fillColor="#FF000000" android:pathData="M6,19C6,20.1 6.9,21 8,21H16C17.1,21 18,20.1 18,19V7H6V19M19,4H15.5L14.5,3H9.5L8.5,4H5V6H19V4Z"/></vector>
+END-CONTENT
+
+RESOURCE: IC-0115
+NAME: Empty Trash
+FORMAT: ANDROID-VECTOR-DRAWABLE
+BEGIN-CONTENT
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+    <path android:fillColor="#FF000000" android:pathData="M6.5,8H18L16.8,20H8L6.5,8ZM5,6.5L4.5,5L15.5,1.8L16,3.3L5,6.5ZM8,3.4L9.2,1.8L10.7,3.1L9.5,4.7L8,3.4ZM16.7,5.2L18.3,3.7L19.6,5L18,6.5L16.7,5.2ZM12,2.1L13.4,0.8L14.7,2.1L13.3,3.4L12,2.1Z"/>
+</vector>
+END-CONTENT
+
+RESOURCE: IC-0116
+NAME: Empty Trash (Rotated 90 Degrees)
+FORMAT: ANDROID-VECTOR-DRAWABLE
+BEGIN-CONTENT
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+    <group android:pivotX="12" android:pivotY="12" android:rotation="90">
+        <path android:fillColor="#FF000000" android:pathData="M6.5,8H18L16.8,20H8L6.5,8ZM5,6.5L4.5,5L15.5,1.8L16,3.3L5,6.5ZM8,3.4L9.2,1.8L10.7,3.1L9.5,4.7L8,3.4ZM16.7,5.2L18.3,3.7L19.6,5L18,6.5L16.7,5.2ZM12,2.1L13.4,0.8L14.7,2.1L13.3,3.4L12,2.1Z"/>
+    </group>
+</vector>
+END-CONTENT
