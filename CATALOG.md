@@ -1775,6 +1775,21 @@ Each actual resource has exactly one heading and one entry. Entries are sorted b
 - **Usage notes:** Use for permanent deletion of selected Trash items; keep IC-0115 as the unrotated Empty Trash action.
 - **Related assets:** IC-0115 is the source artwork; IC-0023 is the Undo/Restore icon used beside it.
 - **Project associations:** Fast Notepad.
+### IC-0117 — Ultra Legend Logo (UL Monogram)
+
+- **Status:** Approved
+- **Description:** White U framing a gold L on a near-black rounded square.
+- **Tags:** ultra-legend, ul, monogram, logo, initials, brand, gold, dark, android-vector
+- **Repository path:** `resources/icons/android-vector/20270101T202350Z (ul-monogram).xml`
+- **Internal location:** Standalone file.
+- **Format:** Android Vector Drawable XML
+- **Technical details:** 108dp x 108dp; viewport 108 x 108; three filled paths; no strokes or groups.
+- **Creation method:** Hand-authored Android Vector Drawable XML.
+- **Revision:** v1 (current).
+- **Usage notes:** Scale the letters down before adaptive launcher use to avoid mask clipping.
+- **Related assets:** None recorded.
+- **Project associations:** None.
+
 ### Standalone resource template
 
 ~~~markdown
