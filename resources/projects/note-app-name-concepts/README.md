@@ -1,18 +1,22 @@
 # Note App Name Concepts
 
-A small icon set for the six notepad names explored on 2027-01-02. The four new SVG symbols are stored in `icons/note-app-name-icons.svg`. They use a 24 × 24 viewBox, 2-unit `currentColor` strokes, and rounded caps/joins.
+## Screenshot-matched concept icon tiles
 
-## Name-to-icon mapping
+The six individual SVG files in this folder reproduce the icon tiles shown in the supplied name-shortlist screenshot. They are standalone 96 × 96 SVGs with the coloured rounded-square background and white line icon included.
 
-| App name | Icon | Resource |
-|---|---|---|
-| NoteForge | Notebook Tabs | IC-0118 |
-| NoteNest | Layers | IC-0119 |
-| NoteVault | Library Big | IC-0120 |
-| NoteCraft | Notebook Pen | IC-0048 (reused; no duplicate artwork) |
-| NoteSphere | Book Open | IC-0121 |
-| MemoBase | Archive | IC-0012 (reused; no duplicate artwork) |
+| App name | Icon | Resource ID | File |
+|---|---|---:|---|
+| NoteForge | Spiral notebook | IC-0122 | `noteforge.svg` |
+| NoteNest | Stacked layers | IC-0123 | `notenest.svg` |
+| NoteVault | Three upright books | IC-0124 | `notevault.svg` |
+| NoteCraft | Spiral notepad and pen | IC-0125 | `notecraft.svg` |
+| NoteSphere | Open book | IC-0126 | `notesphere.svg` |
+| MemoBase | Archive box | IC-0127 | `memobase.svg` |
 
-IC-0048 is the existing Notebook Pen icon in the KeyStore Generator navigation collection. IC-0012 is the existing Archive icon in the Things to Buy collection. These existing assets are reused rather than duplicated.
+These are native SVG drawings reconstructed from the screenshot, rather than the earlier generic icon approximations. The designs are Lucide-like outline icons, but the complete coloured tile compositions are custom reconstructions, not verbatim Lucide package files.
 
-These are concept icons associated with the proposed app names, not approved launcher icons. The names and icon pairings remain exploratory until an app identity is selected.
+## Earlier icon draft
+
+IC-0118–IC-0121 and `note-app-name-icons.svg` were an earlier generic concept draft. Use IC-0122–IC-0127 above for the screenshot-matched versions. Existing generic assets IC-0048 and IC-0012 are no longer the mapped icons for NoteCraft and MemoBase in this concept set.
+
+These remain exploratory concept tiles, not approved final launcher artwork.
