@@ -1847,20 +1847,20 @@ Each actual resource has exactly one heading and one entry. Entries are sorted b
 - **Related assets:** None recorded.
 - **Project associations:** Note App Name Concepts.
 
-### IC-0122 — Notebook (NoteForge)
+### IC-0122 — NoteForge Notebook Mark
 
 - **Status:** Approved
-- **Description:** Screenshot-matched concept tile for NoteForge: notebook spiral with right-side binding slots.
-- **Tags:** notebook, noteforge, note-app-name-concept, svg, launcher-concept
-- **Repository path:** `resources/projects/note-app-name-concepts/icons/noteforge.svg`
+- **Description:** NoteForge app identity mark: a white outlined spiral notebook with a compact N monogram on its cover, set on a slate-blue rounded-square tile.
+- **Tags:** noteforge, notebook, app-icon, launcher-icon, monogram, svg
+- **Repository path:** `resources/projects/noteforge/icons/noteforge.svg`
 - **Internal location:** Complete standalone SVG file.
 - **Format:** SVG
-- **Technical details:** 96 × 96 viewBox; rounded-square coloured tile background (#263f56); white 4-unit stroke icon; rounded caps and joins.
-- **Creation method:** Native SVG vector source, reconstructed from the supplied screenshot.
-- **Revision:** v1 (current).
-- **Usage notes:** Reproduces the icon tile appearance shown in the 2027-01-02 name shortlist screenshot. This is a concept tile, not a final app launcher icon.
-- **Related assets:** None recorded.
-- **Project associations:** Note App Name Concepts.
+- **Technical details:** 96 × 96 viewBox; rounded-square background (#263f56); white notebook outline and binding marks at 4-unit stroke; centred N monogram at 2.8-unit stroke; rounded caps and joins.
+- **Creation method:** Native SVG vector source.
+- **Revision:** v2 (current); v1 retained in Git history.
+- **Usage notes:** Canonical NoteForge identity artwork. Android launcher Vector Drawable adaptation is stored in the NoteForge app repository as `app/src/main/res/drawable/ic_app_logo.xml`.
+- **Related assets:** IC-0128 — Lucide Notebook Tabs (independent glyph, not the same artwork).
+- **Project associations:** NoteForge; originally explored in Note App Name Concepts.
 
 ### IC-0123 — Layers (NoteNest)
 
