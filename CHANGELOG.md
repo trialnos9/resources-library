@@ -6,6 +6,10 @@ All timestamps use UTC.
 
 ## Entries
 
+2027-01-02 UTC
+Added four new note-app concept SVG icons (IC-0118–IC-0121) for NoteForge, NoteNest, NoteVault, and NoteSphere. Reused the existing Notebook Pen (IC-0048) for NoteCraft and Archive (IC-0012) for MemoBase instead of duplicating artwork. Added the name-to-icon mapping and concept status notes.
+Locations: `resources/projects/note-app-name-concepts/icons/note-app-name-icons.svg`; `resources/projects/note-app-name-concepts/README.md`; `CATALOG.md`.
+
 2027-01-01 UTC
 Added the Ultra Legend Logo (UL monogram) as IC-0117.
 Location: `resources/icons/android-vector/20270101T202350Z (ul-monogram).xml`; `CATALOG.md`.
