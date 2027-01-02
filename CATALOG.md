@@ -1937,6 +1937,97 @@ Each actual resource has exactly one heading and one entry. Entries are sorted b
 - **Related assets:** None recorded.
 - **Project associations:** Note App Name Concepts.
 
+
+### IC-0128 — Lucide Notebook Tabs
+
+- **Status:** Approved
+- **Description:** Original Lucide outline icon, notebook-tabs, stored independently as a standalone SVG.
+- **Tags:** lucide, notebook-tabs, notebook, notes, svg, outline
+- **Repository path:** `resources/icons/svg/lucide-notebook-tabs.svg`
+- **Internal location:** Complete standalone SVG file.
+- **Format:** SVG
+- **Technical details:** 24 × 24 viewBox; no fill; currentColor stroke, width 2; rounded caps and joins.
+- **Creation method:** Original Lucide SVG source.
+- **Revision:** v1 (current).
+- **Usage notes:** Standalone glyph only; no coloured tile or app-specific background.
+- **Related assets:** IC-0122 — NoteForge concept tile; independent artwork.
+- **Project associations:** Note App Name Concepts; Lucide icon set.
+
+### IC-0129 — Lucide Layers
+
+- **Status:** Approved
+- **Description:** Original Lucide outline icon, layers, stored independently as a standalone SVG.
+- **Tags:** lucide, layers, stacked, svg, outline
+- **Repository path:** `resources/icons/svg/lucide-layers.svg`
+- **Internal location:** Complete standalone SVG file.
+- **Format:** SVG
+- **Technical details:** 24 × 24 viewBox; no fill; currentColor stroke, width 2; rounded caps and joins.
+- **Creation method:** Original Lucide SVG source.
+- **Revision:** v1 (current).
+- **Usage notes:** Standalone glyph only; no coloured tile or app-specific background.
+- **Related assets:** IC-0123 — NoteNest concept tile; independent artwork.
+- **Project associations:** Note App Name Concepts; Lucide icon set.
+
+### IC-0130 — Lucide Library Big
+
+- **Status:** Approved
+- **Description:** Original Lucide outline icon, library-big, stored independently as a standalone SVG.
+- **Tags:** lucide, library-big, library, books, svg, outline
+- **Repository path:** `resources/icons/svg/lucide-library-big.svg`
+- **Internal location:** Complete standalone SVG file.
+- **Format:** SVG
+- **Technical details:** 24 × 24 viewBox; no fill; currentColor stroke, width 2; rounded caps and joins.
+- **Creation method:** Original Lucide SVG source.
+- **Revision:** v1 (current).
+- **Usage notes:** Standalone glyph only; no coloured tile or app-specific background.
+- **Related assets:** IC-0124 — NoteVault concept tile; independent artwork.
+- **Project associations:** Note App Name Concepts; Lucide icon set.
+
+### IC-0131 — Lucide Notebook Pen
+
+- **Status:** Approved
+- **Description:** Original Lucide outline icon, notebook-pen, stored independently as a standalone SVG.
+- **Tags:** lucide, notebook-pen, notebook, pencil, svg, outline
+- **Repository path:** `resources/icons/svg/lucide-notebook-pen.svg`
+- **Internal location:** Complete standalone SVG file.
+- **Format:** SVG
+- **Technical details:** 24 × 24 viewBox; no fill; currentColor stroke, width 2; rounded caps and joins.
+- **Creation method:** Original Lucide SVG source.
+- **Revision:** v1 (current).
+- **Usage notes:** Standalone glyph only; no coloured tile or app-specific background.
+- **Related assets:** IC-0125 — NoteCraft concept tile; independent artwork.
+- **Project associations:** Note App Name Concepts; Lucide icon set.
+
+### IC-0132 — Lucide Book Open
+
+- **Status:** Approved
+- **Description:** Original Lucide outline icon, book-open, stored independently as a standalone SVG.
+- **Tags:** lucide, book-open, open-book, knowledge, svg, outline
+- **Repository path:** `resources/icons/svg/lucide-book-open.svg`
+- **Internal location:** Complete standalone SVG file.
+- **Format:** SVG
+- **Technical details:** 24 × 24 viewBox; no fill; currentColor stroke, width 2; rounded caps and joins.
+- **Creation method:** Original Lucide SVG source.
+- **Revision:** v1 (current).
+- **Usage notes:** Standalone glyph only; no coloured tile or app-specific background.
+- **Related assets:** IC-0126 — NoteSphere concept tile; independent artwork.
+- **Project associations:** Note App Name Concepts; Lucide icon set.
+
+### IC-0133 — Lucide Archive
+
+- **Status:** Approved
+- **Description:** Original Lucide outline icon, archive, stored independently as a standalone SVG.
+- **Tags:** lucide, archive, storage, box, svg, outline
+- **Repository path:** `resources/icons/svg/lucide-archive.svg`
+- **Internal location:** Complete standalone SVG file.
+- **Format:** SVG
+- **Technical details:** 24 × 24 viewBox; no fill; currentColor stroke, width 2; rounded caps and joins.
+- **Creation method:** Original Lucide SVG source.
+- **Revision:** v1 (current).
+- **Usage notes:** Standalone glyph only; no coloured tile or app-specific background.
+- **Related assets:** IC-0127 — MemoBase concept tile; independent artwork.
+- **Project associations:** Note App Name Concepts; Lucide icon set.
+
 ### Standalone resource template
 
 ~~~markdown
