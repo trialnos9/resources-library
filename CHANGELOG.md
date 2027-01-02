@@ -7,6 +7,11 @@ All timestamps use UTC.
 ## Entries
 
 2027-01-02 UTC
+Added six original Lucide SVG glyphs as independent standalone resources IC-0128–IC-0133. Each has its own file under `resources/icons/svg/` and its own permanent catalogue ID. These are separate from, and do not revise or replace, the coloured Note App Name Concepts tiles IC-0122–IC-0127.
+Locations: `resources/icons/svg/lucide-*.svg`; `CATALOG.md`; `resources/projects/note-app-name-concepts/README.md`.
+
+
+2027-01-02 UTC
 Added screenshot-matched, standalone SVG icon tiles IC-0122–IC-0127 for NoteForge, NoteNest, NoteVault, NoteCraft, NoteSphere and MemoBase. Each includes the coloured rounded-square background and white outline glyph. Updated the project README and catalogue. Earlier generic icon drafts IC-0118–IC-0121 remain historical; use the new six standalone files for the screenshot designs.
 Locations: `resources/projects/note-app-name-concepts/icons/`; `resources/projects/note-app-name-concepts/README.md`; `CATALOG.md`.
 
