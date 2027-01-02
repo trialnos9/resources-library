@@ -1847,6 +1847,96 @@ Each actual resource has exactly one heading and one entry. Entries are sorted b
 - **Related assets:** None recorded.
 - **Project associations:** Note App Name Concepts.
 
+### IC-0122 — Notebook (NoteForge)
+
+- **Status:** Approved
+- **Description:** Screenshot-matched concept tile for NoteForge: notebook spiral with right-side binding slots.
+- **Tags:** notebook, noteforge, note-app-name-concept, svg, launcher-concept
+- **Repository path:** `resources/projects/note-app-name-concepts/icons/noteforge.svg`
+- **Internal location:** Complete standalone SVG file.
+- **Format:** SVG
+- **Technical details:** 96 × 96 viewBox; rounded-square coloured tile background (#263f56); white 4-unit stroke icon; rounded caps and joins.
+- **Creation method:** Native SVG vector source, reconstructed from the supplied screenshot.
+- **Revision:** v1 (current).
+- **Usage notes:** Reproduces the icon tile appearance shown in the 2027-01-02 name shortlist screenshot. This is a concept tile, not a final app launcher icon.
+- **Related assets:** None recorded.
+- **Project associations:** Note App Name Concepts.
+
+### IC-0123 — Layers (NoteNest)
+
+- **Status:** Approved
+- **Description:** Screenshot-matched concept tile for NoteNest: three stacked horizontal layers.
+- **Tags:** layers, notenest, note-app-name-concept, svg, launcher-concept
+- **Repository path:** `resources/projects/note-app-name-concepts/icons/notenest.svg`
+- **Internal location:** Complete standalone SVG file.
+- **Format:** SVG
+- **Technical details:** 96 × 96 viewBox; rounded-square coloured tile background (#315e53); white 4-unit stroke icon; rounded caps and joins.
+- **Creation method:** Native SVG vector source, reconstructed from the supplied screenshot.
+- **Revision:** v1 (current).
+- **Usage notes:** Reproduces the icon tile appearance shown in the 2027-01-02 name shortlist screenshot. This is a concept tile, not a final app launcher icon.
+- **Related assets:** None recorded.
+- **Project associations:** Note App Name Concepts.
+
+### IC-0124 — Library (NoteVault)
+
+- **Status:** Approved
+- **Description:** Screenshot-matched concept tile for NoteVault: three upright books.
+- **Tags:** library, notevault, note-app-name-concept, svg, launcher-concept
+- **Repository path:** `resources/projects/note-app-name-concepts/icons/notevault.svg`
+- **Internal location:** Complete standalone SVG file.
+- **Format:** SVG
+- **Technical details:** 96 × 96 viewBox; rounded-square coloured tile background (#594875); white 4-unit stroke icon; rounded caps and joins.
+- **Creation method:** Native SVG vector source, reconstructed from the supplied screenshot.
+- **Revision:** v1 (current).
+- **Usage notes:** Reproduces the icon tile appearance shown in the 2027-01-02 name shortlist screenshot. This is a concept tile, not a final app launcher icon.
+- **Related assets:** None recorded.
+- **Project associations:** Note App Name Concepts.
+
+### IC-0125 — Notebook Pen (NoteCraft)
+
+- **Status:** Approved
+- **Description:** Screenshot-matched concept tile for NoteCraft: spiral-bound notepad with pencil.
+- **Tags:** notebook-pen, notecraft, note-app-name-concept, svg, launcher-concept
+- **Repository path:** `resources/projects/note-app-name-concepts/icons/notecraft.svg`
+- **Internal location:** Complete standalone SVG file.
+- **Format:** SVG
+- **Technical details:** 96 × 96 viewBox; rounded-square coloured tile background (#79543d); white 4-unit stroke icon; rounded caps and joins.
+- **Creation method:** Native SVG vector source, reconstructed from the supplied screenshot.
+- **Revision:** v1 (current).
+- **Usage notes:** Reproduces the icon tile appearance shown in the 2027-01-02 name shortlist screenshot. This is a concept tile, not a final app launcher icon.
+- **Related assets:** None recorded.
+- **Project associations:** Note App Name Concepts.
+
+### IC-0126 — Book Open (NoteSphere)
+
+- **Status:** Approved
+- **Description:** Screenshot-matched concept tile for NoteSphere: open book with central spine.
+- **Tags:** book-open, notesphere, note-app-name-concept, svg, launcher-concept
+- **Repository path:** `resources/projects/note-app-name-concepts/icons/notesphere.svg`
+- **Internal location:** Complete standalone SVG file.
+- **Format:** SVG
+- **Technical details:** 96 × 96 viewBox; rounded-square coloured tile background (#344f6b); white 4-unit stroke icon; rounded caps and joins.
+- **Creation method:** Native SVG vector source, reconstructed from the supplied screenshot.
+- **Revision:** v1 (current).
+- **Usage notes:** Reproduces the icon tile appearance shown in the 2027-01-02 name shortlist screenshot. This is a concept tile, not a final app launcher icon.
+- **Related assets:** None recorded.
+- **Project associations:** Note App Name Concepts.
+
+### IC-0127 — Archive (MemoBase)
+
+- **Status:** Approved
+- **Description:** Screenshot-matched concept tile for MemoBase: archive storage box with front handle.
+- **Tags:** archive, memobase, note-app-name-concept, svg, launcher-concept
+- **Repository path:** `resources/projects/note-app-name-concepts/icons/memobase.svg`
+- **Internal location:** Complete standalone SVG file.
+- **Format:** SVG
+- **Technical details:** 96 × 96 viewBox; rounded-square coloured tile background (#55564a); white 4-unit stroke icon; rounded caps and joins.
+- **Creation method:** Native SVG vector source, reconstructed from the supplied screenshot.
+- **Revision:** v1 (current).
+- **Usage notes:** Reproduces the icon tile appearance shown in the 2027-01-02 name shortlist screenshot. This is a concept tile, not a final app launcher icon.
+- **Related assets:** None recorded.
+- **Project associations:** Note App Name Concepts.
+
 ### Standalone resource template
 
 ~~~markdown
