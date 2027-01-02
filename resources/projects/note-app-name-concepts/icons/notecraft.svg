@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96">
+  <title>NoteCraft — Notebook Pen</title>
+  <rect x="4" y="4" width="88" height="88" rx="20" fill="#79543d"/>
+  <g fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M30 25h34a4 4 0 0 1 4 4v29M30 25v49a4 4 0 0 0 4 4h15"/><path d="M39 18v12M51 18v12M63 18v12M39 43h20M39 54h13"/><path d="M53 72l18-18a6 6 0 0 1 9 9L62 81l-12 3z"/></g>
+</svg>
