@@ -397,8 +397,7 @@ Each actual resource has exactly one heading and one entry. Entries are sorted b
 
 ### IC-0025 — Close
 
-- **Status:** Approved
-- **Description:** outline icon selected for the Things to Buy interface concepts.
+- **Status:** Approved- **Description:** outline icon selected for the Things to Buy interface concepts.
 - **Tags:** x, close, cancel, dismiss, things-to-buy, svg, outline
 - **Repository path:** `resources/projects/things-to-buy/icons/things-to-buy-icons.svg`
 - **Internal location:** Lines 89–93; markers `ASSET: IC-0025 START/END`; symbol ID `ic-0025-x`.
@@ -797,8 +796,7 @@ Each actual resource has exactly one heading and one entry. Entries are sorted b
 - **Technical details:** PNG raster launcher artwork; original pixel dimensions are preserved and checked from the file header.
 - **Creation method:** Native raster image source; original pixel data retained.
 - **Revision:** v1 (current).
-- **Usage notes:** Use as the IOU Droid launcher artwork. Preserve original image proportions; preview scaling is display-only.
-- **Related assets:** None recorded.
+- **Usage notes:** Use as the IOU Droid launcher artwork. Preserve original image proportions; preview scaling is display-only.- **Related assets:** None recorded.
 - **Project associations:** IOU Droid.
 
 ### IC-0052 — Arrow Left
@@ -1197,8 +1195,7 @@ Each actual resource has exactly one heading and one entry. Entries are sorted b
 - **Description:** Icon representing Lock, used in IOU Droid interface.
 - **Tags:** lock, icon, iou-droid
 - **Repository path:** `resources/projects/iou-droid/icons/iou-droid-icons.txt`
-- **Internal location:** Lines 185–190; bundle resource ID `IC-0078`.
-- **Format:** SVG
+- **Internal location:** Lines 185–190; bundle resource ID `IC-0078`.- **Format:** SVG
 - **Technical details:** 24 × 24 viewBox; vector path source.
 - **Creation method:** Native SVG vector source stored directly or in a marked text bundle; geometry retained.
 - **Revision:** v1 (current).
@@ -1597,7 +1594,6 @@ Each actual resource has exactly one heading and one entry. Entries are sorted b
 - **Project associations:** IOU Droid.
 
 ### IC-0105 — Radiobox Blank
-
 - **Status:** Approved
 - **Description:** Filled "radiobox-blank" symbol used in the IOU Droid interface.
 - **Tags:** radiobox, blank, svg, iou-droid
@@ -1789,6 +1785,67 @@ Each actual resource has exactly one heading and one entry. Entries are sorted b
 - **Usage notes:** Scale the letters down before adaptive launcher use to avoid mask clipping.
 - **Related assets:** None recorded.
 - **Project associations:** None.
+
+
+### IC-0118 — Notebook Tabs
+
+- **Status:** Approved
+- **Description:** A compact notebook with a distinct side binding and top tab, representing a versatile note workspace.
+- **Tags:** notebook-tabs, notebook, notes, tabs, noteforge, app-name-concept, svg, outline
+- **Repository path:** `resources/projects/note-app-name-concepts/icons/note-app-name-icons.svg`
+- **Internal location:** Symbol `ic-0118-notebook-tabs`; markers `ASSET: IC-0118 START/END`.
+- **Format:** SVG collection
+- **Technical details:** 24 × 24 viewBox; no fill; `currentColor` stroke, width 2; rounded line caps and joins.
+- **Creation method:** Native SVG vector source.
+- **Revision:** v1 (current).
+- **Usage notes:** Concept icon paired with NoteForge. Recolour through the consuming UI.
+- **Related assets:** None recorded.
+- **Project associations:** Note App Name Concepts.
+
+### IC-0119 — Layers
+
+- **Status:** Approved
+- **Description:** Three stacked layers representing a home for different kinds of notes and information.
+- **Tags:** layers, stacked, collection, notes, notenest, app-name-concept, svg, outline
+- **Repository path:** `resources/projects/note-app-name-concepts/icons/note-app-name-icons.svg`
+- **Internal location:** Symbol `ic-0119-layers`; markers `ASSET: IC-0119 START/END`.
+- **Format:** SVG collection
+- **Technical details:** 24 × 24 viewBox; no fill; `currentColor` stroke, width 2; rounded line caps and joins.
+- **Creation method:** Native SVG vector source.
+- **Revision:** v1 (current).
+- **Usage notes:** Concept icon paired with NoteNest. Recolour through the consuming UI.
+- **Related assets:** None recorded.
+- **Project associations:** Note App Name Concepts.
+
+### IC-0120 — Library Big
+
+- **Status:** Approved
+- **Description:** A larger library/building mark with multiple book bays, representing an organised information vault.
+- **Tags:** library-big, library, books, vault, notes, notevault, app-name-concept, svg, outline
+- **Repository path:** `resources/projects/note-app-name-concepts/icons/note-app-name-icons.svg`
+- **Internal location:** Symbol `ic-0120-library-big`; markers `ASSET: IC-0120 START/END`.
+- **Format:** SVG collection
+- **Technical details:** 24 × 24 viewBox; no fill; `currentColor` stroke, width 2; rounded line caps and joins.
+- **Creation method:** Native SVG vector source.
+- **Revision:** v1 (current).
+- **Usage notes:** Concept icon paired with NoteVault. Recolour through the consuming UI.
+- **Related assets:** IC-0013 — Library, a separate existing bookshelf icon.
+- **Project associations:** Note App Name Concepts.
+
+### IC-0121 — Book Open
+
+- **Status:** Approved
+- **Description:** An open book symbol representing a broad space for notes, knowledge and personal information.
+- **Tags:** book-open, open-book, knowledge, notes, notesphere, app-name-concept, svg, outline
+- **Repository path:** `resources/projects/note-app-name-concepts/icons/note-app-name-icons.svg`
+- **Internal location:** Symbol `ic-0121-book-open`; markers `ASSET: IC-0121 START/END`.
+- **Format:** SVG collection
+- **Technical details:** 24 × 24 viewBox; no fill; `currentColor` stroke, width 2; rounded line caps and joins.
+- **Creation method:** Native SVG vector source.
+- **Revision:** v1 (current).
+- **Usage notes:** Concept icon paired with NoteSphere. Recolour through the consuming UI.
+- **Related assets:** None recorded.
+- **Project associations:** Note App Name Concepts.
 
 ### Standalone resource template
 
