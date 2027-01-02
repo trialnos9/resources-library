@@ -2,11 +2,11 @@
 
 ## Screenshot-matched concept icon tiles
 
-The six individual SVG files in this folder reproduce the icon tiles shown in the supplied name-shortlist screenshot. They are standalone 96 × 96 SVGs with the coloured rounded-square background and white line icon included.
+The six concept icon designs are standalone 96 × 96 SVGs with the coloured rounded-square background and white line icon included. The NoteForge artwork is now maintained in its dedicated project folder; the other five concept SVGs remain here.
 
 | App name | Icon | Resource ID | File |
 |---|---|---:|---|
-| NoteForge | Spiral notebook | IC-0122 | `noteforge.svg` |
+| NoteForge | Spiral notebook with N monogram | IC-0122 | `resources/projects/noteforge/icons/noteforge.svg` |
 | NoteNest | Stacked layers | IC-0123 | `notenest.svg` |
 | NoteVault | Three upright books | IC-0124 | `notevault.svg` |
 | NoteCraft | Spiral notepad and pen | IC-0125 | `notecraft.svg` |
@@ -35,4 +35,4 @@ The six original Lucide SVG glyphs corresponding to the name-concept icon themes
 | book-open | IC-0132 | `resources/icons/svg/lucide-book-open.svg` |
 | archive | IC-0133 | `resources/icons/svg/lucide-archive.svg` |
 
-The original standalone coloured app concept tiles remain IC-0122–IC-0127 in this project's `icons/` folder. Each Lucide glyph uses its own permanent ID and independent source file.
+IC-0122 is maintained in `resources/projects/noteforge/icons/` as the current NoteForge app identity mark. IC-0123–IC-0127 remain in this concept project's `icons/` folder. Each Lucide glyph uses its own permanent ID and independent source file.
