@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Note app name concepts: four new icons; reused existing assets are documented in the project README. -->
+<svg xmlns="http://www.w3.org/2000/svg">
+  <!-- ASSET: IC-0118 START | notebook-tabs -->
+  <symbol id="ic-0118-notebook-tabs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M6 4h12a2 2 0 0 1 2 2v14H6a3 3 0 0 1-3-3V6a2 2 0 0 1 2-2h1z"/>
+    <path d="M6 4v16"/>
+    <path d="M3 8h3M3 12h3M3 16h3"/>
+    <path d="M14 4v4h4"/>
+  </symbol>
+  <!-- ASSET: IC-0118 END -->
+
+  <!-- ASSET: IC-0119 START | layers -->
+  <symbol id="ic-0119-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m12 2 10 5-10 5L2 7l10-5z"/>
+    <path d="m2 12 10 5 10-5"/>
+    <path d="m2 17 10 5 10-5"/>
+  </symbol>
+  <!-- ASSET: IC-0119 END -->
+
+  <!-- ASSET: IC-0120 START | library-big -->
+  <symbol id="ic-0120-library-big" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 20h18"/>
+    <path d="M5 20V8l3-4 3 4v12"/>
+    <path d="M13 20V6l3-2 3 2v14"/>
+    <path d="M7 11h2M15 9h2"/>
+  </symbol>
+  <!-- ASSET: IC-0120 END -->
+
+  <!-- ASSET: IC-0121 START | book-open -->
+  <symbol id="ic-0121-book-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 7v14"/>
+    <path d="M3 18V5a2 2 0 0 1 2-2h3a4 4 0 0 1 4 4 4 4 0 0 1 4-4h3a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2h-3a4 4 0 0 0-4 4 4 4 0 0 0-4-4H5a2 2 0 0 1-2-2z"/>
+  </symbol>
+  <!-- ASSET: IC-0121 END -->
+</svg>
