@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96">
+  <title>NoteVault — Library</title>
+  <rect x="4" y="4" width="88" height="88" rx="20" fill="#594875"/>
+  <g fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M27 24h9v50h-9zM42 24h9v50h-9z"/><path d="M56 25l8-2 14 47-8 3z"/></g>
+</svg>
