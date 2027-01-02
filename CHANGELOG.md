@@ -332,3 +332,8 @@ Location: `android-app/`.
 2026-12-23 00:12 UTC
 Added 23 interface icons for IOU Droid (IC-0088 to IC-0110), completing the 50 icons the app uses. Compared path geometry with the existing vector sources; no duplicates found.
 Location: `resources/projects/iou-droid/icons/iou-droid-icons.txt`; `CATALOG.md`; `resources/projects/iou-droid/README.md`.
+
+
+2027-01-02 UTC
+Promoted the NoteForge notebook icon to the dedicated NoteForge project. Revised IC-0122 to v2 by adding a compact N monogram to the notebook cover, moved its canonical SVG to `resources/projects/noteforge/icons/noteforge.svg`, and updated project guidance and catalogue associations. The original v1 remains available in Git history. Added the NoteForge project resource README.
+Locations: `resources/projects/noteforge/README.md`, `resources/projects/noteforge/icons/noteforge.svg`, `resources/projects/note-app-name-concepts/README.md`, `CATALOG.md`.
