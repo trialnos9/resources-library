@@ -378,7 +378,7 @@ Each actual resource has exactly one heading and one entry. Entries are sorted b
 - **Revision:** v1 (current).
 - **Usage notes:** Extract the `<symbol>` with ID `ic-0023-undo-2` for standalone SVG or Android Vector Drawable use. Preserve its 24 × 24 viewBox and native SVG geometry.
 - **Related assets:** None registered.
-- **Project associations:** Things to Buy.
+- **Project associations:** Things to Buy; Fast Notepad.
 
 ### IC-0024 — Shopping Basket
 
@@ -397,8 +397,7 @@ Each actual resource has exactly one heading and one entry. Entries are sorted b
 
 ### IC-0025 — Close
 
-- **Status:** Approved
-- **Description:** outline icon selected for the Things to Buy interface concepts.
+- **Status:** Approved- **Description:** outline icon selected for the Things to Buy interface concepts.
 - **Tags:** x, close, cancel, dismiss, things-to-buy, svg, outline
 - **Repository path:** `resources/projects/things-to-buy/icons/things-to-buy-icons.svg`
 - **Internal location:** Lines 89–93; markers `ASSET: IC-0025 START/END`; symbol ID `ic-0025-x`.
@@ -797,8 +796,7 @@ Each actual resource has exactly one heading and one entry. Entries are sorted b
 - **Technical details:** PNG raster launcher artwork; original pixel dimensions are preserved and checked from the file header.
 - **Creation method:** Native raster image source; original pixel data retained.
 - **Revision:** v1 (current).
-- **Usage notes:** Use as the IOU Droid launcher artwork. Preserve original image proportions; preview scaling is display-only.
-- **Related assets:** None recorded.
+- **Usage notes:** Use as the IOU Droid launcher artwork. Preserve original image proportions; preview scaling is display-only.- **Related assets:** None recorded.
 - **Project associations:** IOU Droid.
 
 ### IC-0052 — Arrow Left
@@ -1197,8 +1195,7 @@ Each actual resource has exactly one heading and one entry. Entries are sorted b
 - **Description:** Icon representing Lock, used in IOU Droid interface.
 - **Tags:** lock, icon, iou-droid
 - **Repository path:** `resources/projects/iou-droid/icons/iou-droid-icons.txt`
-- **Internal location:** Lines 185–190; bundle resource ID `IC-0078`.
-- **Format:** SVG
+- **Internal location:** Lines 185–190; bundle resource ID `IC-0078`.- **Format:** SVG
 - **Technical details:** 24 × 24 viewBox; vector path source.
 - **Creation method:** Native SVG vector source stored directly or in a marked text bundle; geometry retained.
 - **Revision:** v1 (current).
@@ -1597,7 +1594,6 @@ Each actual resource has exactly one heading and one entry. Entries are sorted b
 - **Project associations:** IOU Droid.
 
 ### IC-0105 — Radiobox Blank
-
 - **Status:** Approved
 - **Description:** Filled "radiobox-blank" symbol used in the IOU Droid interface.
 - **Tags:** radiobox, blank, svg, iou-droid
@@ -1686,33 +1682,351 @@ Each actual resource has exactly one heading and one entry. Entries are sorted b
 - **Related assets:** None recorded.
 - **Project associations:** IOU Droid.
 
-## Background assets
+### IC-0111 — Click Counter Pocket Clicker
 
-No registered background resources yet. Add entries here when actual resources are approved.
+- **Status:** Approved
+- **Description:** Pocket Clicker launcher icon: compact charcoal handheld counter with a mint display reading 159 in consistent rounded seven-segment numerals and an amber increment button.
+- **Tags:** click-counter, launcher-icon, app-icon, pocket-clicker, handheld-counter, 159, seven-segment, android-vector-drawable
+- **Repository path:** `resources/projects/click-counter/icons/pocket-clicker-159.xml`
+- **Internal location:** Standalone file; entire file.
+- **Format:** Android Vector Drawable XML.
+- **Technical details:** 108 × 108 dp viewport; charcoal rounded housing, mint display, dark green rounded numeral strokes, amber circular plus button.
+- **Creation method:** Native Android Vector Drawable XML, hand-authored vector paths and rounded strokes.
+- **Revision:** v4 (current); v3 is retained in `click-counter-icons-v3.txt`; v1 and v2 remain preserved in their original bundles.
+- **Usage notes:** Selected as the current Click Counter launcher icon. Display numeral is the fixed sample value 159; it is decorative artwork, not a live counter value.
+- **Related assets:** IC-0112 and IC-0113 remain alternate Click Counter identity concepts.
+- **Project associations:** Click Counter.
+- **Previous revision path:** `resources/projects/click-counter/icons/click-counter-icons-v3.txt` (v3); `click-counter-icons-v2.txt` (v2); `click-counter-icons.txt` (v1).
+### IC-0112 — Click Counter Digital Counter
 
-## Font assets
+- **Status:** Approved
+- **Description:** Original approved digital counter icon: dark rounded enclosure, three bright blue display windows with white 888 numerals, and a red circular plus control.
+- **Tags:** click-counter, launcher-icon, app-icon, digital-display, digits, 888, increment, android-vector-drawable
+- **Repository path:** `resources/projects/click-counter/icons/click-counter-icons-v3.txt`
+- **Internal location:** Lines 20-34; bundle resource ID `IC-0112`; `RESOURCE` / `BEGIN-CONTENT` / `END-CONTENT` boundaries.
+- **Format:** Android Vector Drawable XML, stored in a neutral mixed-format text bundle.
+- **Technical details:** 108 × 108 dp; charcoal enclosure, black inset display, three blue windows, white 888 numerals, and red circular plus control.
+- **Creation method:** Native Android Vector Drawable XML, hand-authored vector paths.
+- **Revision:** v3 (current); v1 and v2 are retained unchanged in previous revision bundles.
+- **Usage notes:** Extract the complete XML between the item’s `BEGIN-CONTENT` and `END-CONTENT` markers. This revision restores the owner's original approved screenshot design.
+- **Related assets:** IC-0111 and IC-0113 are alternate Click Counter identity concepts.
+- **Project associations:** Click Counter.
+- **Previous revision path:** `resources/projects/click-counter/icons/click-counter-icons-v2.txt` (v2); `click-counter-icons.txt` (v1).
+### IC-0113 — Click Counter Tally Marks
 
-No registered font resources yet. Add entries here when actual font resources are approved.
+- **Status:** Approved
+- **Description:** Original approved tally icon: blue rounded panel with four white vertical tally strokes, a red diagonal fifth stroke, and a red circular plus control at lower right.
+- **Tags:** click-counter, launcher-icon, app-icon, tally-marks, counting, fifth-mark, increment, android-vector-drawable
+- **Repository path:** `resources/projects/click-counter/icons/click-counter-icons-v3.txt`
+- **Internal location:** Lines 36-49; bundle resource ID `IC-0113`; `RESOURCE` / `BEGIN-CONTENT` / `END-CONTENT` boundaries.
+- **Format:** Android Vector Drawable XML, stored in a neutral mixed-format text bundle.
+- **Technical details:** 108 × 108 dp; light outer field, blue rounded panel, four white tally strokes, red diagonal fifth stroke, and red circular plus control.
+- **Creation method:** Native Android Vector Drawable XML, hand-authored vector paths.
+- **Revision:** v3 (current); v1 and v2 are retained unchanged in previous revision bundles.
+- **Usage notes:** Extract the complete XML between the item’s `BEGIN-CONTENT` and `END-CONTENT` markers. This revision restores the owner's original approved screenshot design.
+- **Related assets:** IC-0111 and IC-0112 are alternate Click Counter identity concepts.
+- **Project associations:** Click Counter.
+- **Previous revision path:** `resources/projects/click-counter/icons/click-counter-icons-v2.txt` (v2); `click-counter-icons.txt` (v1).
+### IC-0114 — Fast Notepad Trash
 
-## Illustration assets
+- **Status:** Approved
+- **Description:** Solid outline trash-can icon used for moving notes to Trash and identifying the trash action in Fast Notepad.
+- **Tags:** fast-notepad, trash, delete, recycle-bin, android-vector-drawable
+- **Repository path:** `resources/projects/fast-notepad/icons/fast-notepad-icons.txt`
+- **Internal location:** Lines 3-9; bundle resource ID `IC-0114`; `RESOURCE` / `BEGIN-CONTENT` / `END-CONTENT` boundaries.
+- **Format:** Android Vector Drawable XML, stored in a project-specific text bundle.
+- **Technical details:** 24 × 24 dp vector; solid trash-can silhouette.
+- **Creation method:** Native Android Vector Drawable.
+- **Revision:** v1 (current).
+- **Usage notes:** Extract the complete XML between the resource markers. The application tint controls the displayed color.
+- **Related assets:** IC-0115 and IC-0116 are the Empty Trash design and its rotated variant.
+- **Project associations:** Fast Notepad.
 
-No registered illustration resources yet. Add entries here when actual resources are approved.
+### IC-0115 — Fast Notepad Empty Trash
 
-## UI component assets
+- **Status:** Approved
+- **Description:** Detailed empty-trash icon used for the Empty action in Fast Notepad.
+- **Tags:** fast-notepad, empty-trash, delete, recycle-bin, android-vector-drawable
+- **Repository path:** `resources/projects/fast-notepad/icons/fast-notepad-icons.txt`
+- **Internal location:** Lines 11-19; bundle resource ID `IC-0115`; `RESOURCE` / `BEGIN-CONTENT` / `END-CONTENT` boundaries.
+- **Format:** Android Vector Drawable XML, stored in a project-specific text bundle.
+- **Technical details:** 24 × 24 dp vector; filled stylized open trash-can artwork.
+- **Creation method:** Native Android Vector Drawable.
+- **Revision:** v1 (current).
+- **Usage notes:** Extract the complete XML between the resource markers. This is the unrotated original.
+- **Related assets:** IC-0116 is the same artwork rotated 90° clockwise.
+- **Project associations:** Fast Notepad.
 
-No registered UI component resources yet. Add entries here when actual resources are approved.
+### IC-0116 — Fast Notepad Empty Trash (Rotated 90 Degrees)
 
-## Sound assets
+- **Status:** Approved
+- **Description:** The IC-0115 Empty Trash icon rotated 90° clockwise for the permanent-delete action in Fast Notepad's multi-selection bar.
+- **Tags:** fast-notepad, empty-trash, delete-selected, rotated, android-vector-drawable
+- **Repository path:** `resources/projects/fast-notepad/icons/fast-notepad-icons.txt`
+- **Internal location:** Lines 21-31; bundle resource ID `IC-0116`; `RESOURCE` / `BEGIN-CONTENT` / `END-CONTENT` boundaries.
+- **Format:** Android Vector Drawable XML, stored in a project-specific text bundle.
+- **Technical details:** 24 × 24 dp vector; IC-0115 artwork inside a group rotated 90° clockwise around the 12,12 pivot.
+- **Creation method:** Native Android Vector Drawable.
+- **Revision:** v1 (current).
+- **Usage notes:** Use for permanent deletion of selected Trash items; keep IC-0115 as the unrotated Empty Trash action.
+- **Related assets:** IC-0115 is the source artwork; IC-0023 is the Undo/Restore icon used beside it.
+- **Project associations:** Fast Notepad.
+### IC-0117 — Ultra Legend Logo (UL Monogram)
 
-No registered sound resources yet. Add entries here when actual resources are approved.
+- **Status:** Approved
+- **Description:** White U framing a gold L on a near-black rounded square.
+- **Tags:** ultra-legend, ul, monogram, logo, initials, brand, gold, dark, android-vector
+- **Repository path:** `resources/icons/android-vector/20270101T202350Z (ul-monogram).xml`
+- **Internal location:** Standalone file.
+- **Format:** Android Vector Drawable XML
+- **Technical details:** 108dp x 108dp; viewport 108 x 108; three filled paths; no strokes or groups.
+- **Creation method:** Hand-authored Android Vector Drawable XML.
+- **Revision:** v1 (current).
+- **Usage notes:** Scale the letters down before adaptive launcher use to avoid mask clipping.
+- **Related assets:** None recorded.
+- **Project associations:** None.
 
-## Project-specific resources
 
-Project-specific resources are catalogued by their normal permanent IDs above. The project association identifies the owning project, while the repository path identifies the exact project folder and source file. Project folders may contain a README and related bundle files; these do not replace individual catalogue entries.
+### IC-0118 — Notebook Tabs
 
-## Entry templates
+- **Status:** Approved
+- **Description:** A compact notebook with a distinct side binding and top tab, representing a versatile note workspace.
+- **Tags:** notebook-tabs, notebook, notes, tabs, noteforge, app-name-concept, svg, outline
+- **Repository path:** `resources/projects/note-app-name-concepts/icons/note-app-name-icons.svg`
+- **Internal location:** Symbol `ic-0118-notebook-tabs`; markers `ASSET: IC-0118 START/END`.
+- **Format:** SVG collection
+- **Technical details:** 24 × 24 viewBox; no fill; `currentColor` stroke, width 2; rounded line caps and joins.
+- **Creation method:** Native SVG vector source.
+- **Revision:** v1 (current).
+- **Usage notes:** Concept icon paired with NoteForge. Recolour through the consuming UI.
+- **Related assets:** None recorded.
+- **Project associations:** Note App Name Concepts.
 
-Copy the appropriate field structure below and replace every placeholder. Do not copy the example heading as a real ID.
+### IC-0119 — Layers
+
+- **Status:** Approved
+- **Description:** Three stacked layers representing a home for different kinds of notes and information.
+- **Tags:** layers, stacked, collection, notes, notenest, app-name-concept, svg, outline
+- **Repository path:** `resources/projects/note-app-name-concepts/icons/note-app-name-icons.svg`
+- **Internal location:** Symbol `ic-0119-layers`; markers `ASSET: IC-0119 START/END`.
+- **Format:** SVG collection
+- **Technical details:** 24 × 24 viewBox; no fill; `currentColor` stroke, width 2; rounded line caps and joins.
+- **Creation method:** Native SVG vector source.
+- **Revision:** v1 (current).
+- **Usage notes:** Concept icon paired with NoteNest. Recolour through the consuming UI.
+- **Related assets:** None recorded.
+- **Project associations:** Note App Name Concepts.
+
+### IC-0120 — Library Big
+
+- **Status:** Approved
+- **Description:** A larger library/building mark with multiple book bays, representing an organised information vault.
+- **Tags:** library-big, library, books, vault, notes, notevault, app-name-concept, svg, outline
+- **Repository path:** `resources/projects/note-app-name-concepts/icons/note-app-name-icons.svg`
+- **Internal location:** Symbol `ic-0120-library-big`; markers `ASSET: IC-0120 START/END`.
+- **Format:** SVG collection
+- **Technical details:** 24 × 24 viewBox; no fill; `currentColor` stroke, width 2; rounded line caps and joins.
+- **Creation method:** Native SVG vector source.
+- **Revision:** v1 (current).
+- **Usage notes:** Concept icon paired with NoteVault. Recolour through the consuming UI.
+- **Related assets:** IC-0013 — Library, a separate existing bookshelf icon.
+- **Project associations:** Note App Name Concepts.
+
+### IC-0121 — Book Open
+
+- **Status:** Approved
+- **Description:** An open book symbol representing a broad space for notes, knowledge and personal information.
+- **Tags:** book-open, open-book, knowledge, notes, notesphere, app-name-concept, svg, outline
+- **Repository path:** `resources/projects/note-app-name-concepts/icons/note-app-name-icons.svg`
+- **Internal location:** Symbol `ic-0121-book-open`; markers `ASSET: IC-0121 START/END`.
+- **Format:** SVG collection
+- **Technical details:** 24 × 24 viewBox; no fill; `currentColor` stroke, width 2; rounded line caps and joins.
+- **Creation method:** Native SVG vector source.
+- **Revision:** v1 (current).
+- **Usage notes:** Concept icon paired with NoteSphere. Recolour through the consuming UI.
+- **Related assets:** None recorded.
+- **Project associations:** Note App Name Concepts.
+
+### IC-0122 — NoteForge Notebook Mark
+
+- **Status:** Approved
+- **Description:** NoteForge app identity mark: a white outlined spiral notebook with a compact N monogram on its cover, set on a slate-blue rounded-square tile.
+- **Tags:** noteforge, notebook, app-icon, launcher-icon, monogram, svg
+- **Repository path:** `resources/projects/noteforge/icons/noteforge.svg`
+- **Internal location:** Complete standalone SVG file.
+- **Format:** SVG
+- **Technical details:** 96 × 96 viewBox; rounded-square background (#263f56); white notebook outline and binding marks at 4-unit stroke; centred N monogram at 2.8-unit stroke; rounded caps and joins.
+- **Creation method:** Native SVG vector source.
+- **Revision:** v2 (current); v1 retained in Git history.
+- **Usage notes:** Canonical NoteForge identity artwork. Android launcher Vector Drawable adaptation is stored in the NoteForge app repository as `app/src/main/res/drawable/ic_app_logo.xml`.
+- **Related assets:** IC-0128 — Lucide Notebook Tabs (independent glyph, not the same artwork).
+- **Project associations:** NoteForge; originally explored in Note App Name Concepts.
+
+### IC-0123 — Layers (NoteNest)
+
+- **Status:** Approved
+- **Description:** Screenshot-matched concept tile for NoteNest: three stacked horizontal layers.
+- **Tags:** layers, notenest, note-app-name-concept, svg, launcher-concept
+- **Repository path:** `resources/projects/note-app-name-concepts/icons/notenest.svg`
+- **Internal location:** Complete standalone SVG file.
+- **Format:** SVG
+- **Technical details:** 96 × 96 viewBox; rounded-square coloured tile background (#315e53); white 4-unit stroke icon; rounded caps and joins.
+- **Creation method:** Native SVG vector source, reconstructed from the supplied screenshot.
+- **Revision:** v1 (current).
+- **Usage notes:** Reproduces the icon tile appearance shown in the 2027-01-02 name shortlist screenshot. This is a concept tile, not a final app launcher icon.
+- **Related assets:** None recorded.
+- **Project associations:** Note App Name Concepts.
+
+### IC-0124 — Library (NoteVault)
+
+- **Status:** Approved
+- **Description:** Screenshot-matched concept tile for NoteVault: three upright books.
+- **Tags:** library, notevault, note-app-name-concept, svg, launcher-concept
+- **Repository path:** `resources/projects/note-app-name-concepts/icons/notevault.svg`
+- **Internal location:** Complete standalone SVG file.
+- **Format:** SVG
+- **Technical details:** 96 × 96 viewBox; rounded-square coloured tile background (#594875); white 4-unit stroke icon; rounded caps and joins.
+- **Creation method:** Native SVG vector source, reconstructed from the supplied screenshot.
+- **Revision:** v1 (current).
+- **Usage notes:** Reproduces the icon tile appearance shown in the 2027-01-02 name shortlist screenshot. This is a concept tile, not a final app launcher icon.
+- **Related assets:** None recorded.
+- **Project associations:** Note App Name Concepts.
+
+### IC-0125 — Notebook Pen (NoteCraft)
+
+- **Status:** Approved
+- **Description:** Screenshot-matched concept tile for NoteCraft: spiral-bound notepad with pencil.
+- **Tags:** notebook-pen, notecraft, note-app-name-concept, svg, launcher-concept
+- **Repository path:** `resources/projects/note-app-name-concepts/icons/notecraft.svg`
+- **Internal location:** Complete standalone SVG file.
+- **Format:** SVG
+- **Technical details:** 96 × 96 viewBox; rounded-square coloured tile background (#79543d); white 4-unit stroke icon; rounded caps and joins.
+- **Creation method:** Native SVG vector source, reconstructed from the supplied screenshot.
+- **Revision:** v1 (current).
+- **Usage notes:** Reproduces the icon tile appearance shown in the 2027-01-02 name shortlist screenshot. This is a concept tile, not a final app launcher icon.
+- **Related assets:** None recorded.
+- **Project associations:** Note App Name Concepts.
+
+### IC-0126 — Book Open (NoteSphere)
+
+- **Status:** Approved
+- **Description:** Screenshot-matched concept tile for NoteSphere: open book with central spine.
+- **Tags:** book-open, notesphere, note-app-name-concept, svg, launcher-concept
+- **Repository path:** `resources/projects/note-app-name-concepts/icons/notesphere.svg`
+- **Internal location:** Complete standalone SVG file.
+- **Format:** SVG
+- **Technical details:** 96 × 96 viewBox; rounded-square coloured tile background (#344f6b); white 4-unit stroke icon; rounded caps and joins.
+- **Creation method:** Native SVG vector source, reconstructed from the supplied screenshot.
+- **Revision:** v1 (current).
+- **Usage notes:** Reproduces the icon tile appearance shown in the 2027-01-02 name shortlist screenshot. This is a concept tile, not a final app launcher icon.
+- **Related assets:** None recorded.
+- **Project associations:** Note App Name Concepts.
+
+### IC-0127 — Archive (MemoBase)
+
+- **Status:** Approved
+- **Description:** Screenshot-matched concept tile for MemoBase: archive storage box with front handle.
+- **Tags:** archive, memobase, note-app-name-concept, svg, launcher-concept
+- **Repository path:** `resources/projects/note-app-name-concepts/icons/memobase.svg`
+- **Internal location:** Complete standalone SVG file.
+- **Format:** SVG
+- **Technical details:** 96 × 96 viewBox; rounded-square coloured tile background (#55564a); white 4-unit stroke icon; rounded caps and joins.
+- **Creation method:** Native SVG vector source, reconstructed from the supplied screenshot.
+- **Revision:** v1 (current).
+- **Usage notes:** Reproduces the icon tile appearance shown in the 2027-01-02 name shortlist screenshot. This is a concept tile, not a final app launcher icon.
+- **Related assets:** None recorded.
+- **Project associations:** Note App Name Concepts.
+
+
+### IC-0128 — Lucide Notebook Tabs
+
+- **Status:** Approved
+- **Description:** Original Lucide outline icon, notebook-tabs, stored independently as a standalone SVG.
+- **Tags:** lucide, notebook-tabs, notebook, notes, svg, outline
+- **Repository path:** `resources/icons/svg/lucide-notebook-tabs.svg`
+- **Internal location:** Complete standalone SVG file.
+- **Format:** SVG
+- **Technical details:** 24 × 24 viewBox; no fill; currentColor stroke, width 2; rounded caps and joins.
+- **Creation method:** Original Lucide SVG source.
+- **Revision:** v1 (current).
+- **Usage notes:** Standalone glyph only; no coloured tile or app-specific background.
+- **Related assets:** IC-0122 — NoteForge concept tile; independent artwork.
+- **Project associations:** Note App Name Concepts; Lucide icon set.
+
+### IC-0129 — Lucide Layers
+
+- **Status:** Approved
+- **Description:** Original Lucide outline icon, layers, stored independently as a standalone SVG.
+- **Tags:** lucide, layers, stacked, svg, outline
+- **Repository path:** `resources/icons/svg/lucide-layers.svg`
+- **Internal location:** Complete standalone SVG file.
+- **Format:** SVG
+- **Technical details:** 24 × 24 viewBox; no fill; currentColor stroke, width 2; rounded caps and joins.
+- **Creation method:** Original Lucide SVG source.
+- **Revision:** v1 (current).
+- **Usage notes:** Standalone glyph only; no coloured tile or app-specific background.
+- **Related assets:** IC-0123 — NoteNest concept tile; independent artwork.
+- **Project associations:** Note App Name Concepts; Lucide icon set.
+
+### IC-0130 — Lucide Library Big
+
+- **Status:** Approved
+- **Description:** Original Lucide outline icon, library-big, stored independently as a standalone SVG.
+- **Tags:** lucide, library-big, library, books, svg, outline
+- **Repository path:** `resources/icons/svg/lucide-library-big.svg`
+- **Internal location:** Complete standalone SVG file.
+- **Format:** SVG
+- **Technical details:** 24 × 24 viewBox; no fill; currentColor stroke, width 2; rounded caps and joins.
+- **Creation method:** Original Lucide SVG source.
+- **Revision:** v1 (current).
+- **Usage notes:** Standalone glyph only; no coloured tile or app-specific background.
+- **Related assets:** IC-0124 — NoteVault concept tile; independent artwork.
+- **Project associations:** Note App Name Concepts; Lucide icon set.
+
+### IC-0131 — Lucide Notebook Pen
+
+- **Status:** Approved
+- **Description:** Original Lucide outline icon, notebook-pen, stored independently as a standalone SVG.
+- **Tags:** lucide, notebook-pen, notebook, pencil, svg, outline
+- **Repository path:** `resources/icons/svg/lucide-notebook-pen.svg`
+- **Internal location:** Complete standalone SVG file.
+- **Format:** SVG
+- **Technical details:** 24 × 24 viewBox; no fill; currentColor stroke, width 2; rounded caps and joins.
+- **Creation method:** Original Lucide SVG source.
+- **Revision:** v1 (current).
+- **Usage notes:** Standalone glyph only; no coloured tile or app-specific background.
+- **Related assets:** IC-0125 — NoteCraft concept tile; independent artwork.
+- **Project associations:** Note App Name Concepts; Lucide icon set.
+
+### IC-0132 — Lucide Book Open
+
+- **Status:** Approved
+- **Description:** Original Lucide outline icon, book-open, stored independently as a standalone SVG.
+- **Tags:** lucide, book-open, open-book, knowledge, svg, outline
+- **Repository path:** `resources/icons/svg/lucide-book-open.svg`
+- **Internal location:** Complete standalone SVG file.
+- **Format:** SVG
+- **Technical details:** 24 × 24 viewBox; no fill; currentColor stroke, width 2; rounded caps and joins.
+- **Creation method:** Original Lucide SVG source.
+- **Revision:** v1 (current).
+- **Usage notes:** Standalone glyph only; no coloured tile or app-specific background.
+- **Related assets:** IC-0126 — NoteSphere concept tile; independent artwork.
+- **Project associations:** Note App Name Concepts; Lucide icon set.
+
+### IC-0133 — Lucide Archive
+
+- **Status:** Approved
+- **Description:** Original Lucide outline icon, archive, stored independently as a standalone SVG.
+- **Tags:** lucide, archive, storage, box, svg, outline
+- **Repository path:** `resources/icons/svg/lucide-archive.svg`
+- **Internal location:** Complete standalone SVG file.
+- **Format:** SVG
+- **Technical details:** 24 × 24 viewBox; no fill; currentColor stroke, width 2; rounded caps and joins.
+- **Creation method:** Original Lucide SVG source.
+- **Revision:** v1 (current).
+- **Usage notes:** Standalone glyph only; no coloured tile or app-specific background.
+- **Related assets:** IC-0127 — MemoBase concept tile; independent artwork.
+- **Project associations:** Note App Name Concepts; Lucide icon set.
 
 ### Standalone resource template
 
